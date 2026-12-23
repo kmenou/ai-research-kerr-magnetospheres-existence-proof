@@ -1,0 +1,167 @@
+\section{Control at radial infinity}\label{lift}
+In this section we also use contour heights $t_c$ with $|t_c|\le\tau$, of either sign down to zero, in place of $\tau$ in \eqref{curves}. We use them only at $x\le e/204$, where $H_j>.998$ for both $j$. All estimates in this section use $\tau\le .0859375$. Let
+\begin{align*}
+ \Delta_X&=v-E_o,\qquad V_X^o=u-U_o,\qquad k_X^o=|\Delta_X|+|w|,\qquad
+     \nu=A/y,\\
+ \sn{f}_{2,o}^2&=\sup_{j,t_c}\int_{\cte}(p/A)|f|^2\dd\xi\dd\ell,\qquad
+ \sn{f}_{\infty,o}^2=\sup_{j,t_c,y}\int_{\cte}(y/A)|f|^2\dd\xi,\\
+ \XX_X&=\sn{(V_X^o,\Delta_X,w)}_{2,o},\qquad
+       \BB_X^o=\sn{k_X^o}_{\infty,o}.
+\end{align*}
+For $\nu$ on the exterior,
+\begin{equation}
+ \sn{\nu}_{2,o}\le .143,\quad\sn{\nu^2}_{2,o}\le.00083,\qquad
+ \sn{\nu}_{\infty,o}\le .101,\quad \sn{\nu^2}_{\infty,o}\le .00059 .
+                                                               \label{nus}
+\end{equation}
+Indeed $A\le2.02 x/e$ and $\int_{-\infty}^0 y\dd\ell=2$. Since $|k_X-k_X^o|\le 1.13 Z^2\Sigma_E$ there, it suffices to control $\BB_X^o$. In particular
+\begin{equation}
+                  \BB_X\le1.42\BB_X^o+\M_X.                   \label{Bm}
+\end{equation}
+
+We use the unreduced $\Pi$ for this energy and may take any equivalent weak source. Set
+\begin{align*}
+ \widehat F&= F_{\rm s}/(bp),\qquad
+   S_2=\sn{\widehat F}_{2,o},\quad S_\infty=\sn{\widehat F}_{\infty,o},\\
+ S_c&=\sup_{x\le e/204,\ x>ey/204}\frac{|\widehat F|}{1+\nu^2}.
+\end{align*}
+The supremum in $S_c$ uses the same family of curves. The first source, before angular smoothing, has just $F_0=-\Ec$ of the reference. For $\sup |r_D|\le r_0$ we can take
+\begin{equation}
+         S_2\le.0062 r_0,\quad S_\infty\le .0044 r_0,\quad
+                                    S_c\le 7.5 r_0.           \label{Sinit}
+\end{equation}
+
+\subsection{Limiting operator}
+Use outer coefficients of the \emph{reference}
+\[
+ d_0=\la^2/q_o,\qquad d_2=\la^2 q_o G_o,\qquad
+                   G_o=S_o,\qquad d_2/d_0=G_o q_o^2.
+\]
+In particular
+\begin{equation}
+ .06<d_0<.51,\quad .055<d_2<.29,\quad
+       .80<16d_0/(2-p)^3<1.30,\quad d_2/d_0>.4.             \label{dd}
+\end{equation}
+Here use \eqref{regular}, \eqref{angular}, $d_2=O^2 G_o/q_o$ and the scalar check in Section~\ref{certificate}, which includes the bound $d_2<.29$. Write
+\begin{equation}
+ -(\Pi-F_{\rm s})/(bp)=(0,d_0\Delta_X,d_2w)+\mathcal R_X^o .  \label{splitend}
+\end{equation}
+In this section suppose \eqref{small}, $\XX_V\le10^{-3}$ and $\BB_V^o\le10^{-7}$ hold for the background on the relevant domain. Superscript $o$ on $\mathcal R_X^o$ denotes a vector error, distinct from the scalar $\RR$ in the density.
+
+\begin{lem}\label{errlim}
+On the exterior
+\begin{align}
+ |\mathcal R_X^o|
+ \le{}&|\widehat F|+(8000\nu^2+160 k_V^o)\M_X+
+                                      10^{-7} k_X^o .         \label{Rlim}
+\end{align}
+On $x\le e/204,\ x>ey/204$ the whole vector on the left of \eqref{splitend} is bounded by $(6000\M_X+S_c)(1+\nu^2)$. For a quadratic remainder at increment $T$ one can take
+\begin{align}
+ S_2 &\le 3\cdot10^4\M_T^2+400\M_T\XX_T,\qquad
+ S_\infty\le 3\cdot10^4\M_T^2+400\M_T\BB_T^o,\qquad
+ S_c\le 1.5\cdot10^6 \M_T^2.                                   \label{Srem}
+\end{align}
+Here $F_{\rm s}$ uses the unreduced gradient and the background bounds are to hold along the segment.
+\end{lem}
+
+\begin{proof}
+Several of the factors in \eqref{signed} simplify on $x\le e/204$. On this part $A\le.01$ and $|\be|\le1.35 A^2$. In particular $|\be'|\le3A^2$ by $|r\al|\le1.1$. We can use
+\[
+ |\omega_c|\le.0013,\qquad
+ |\omega_D|\le4.6 A^2,\qquad |\omega_{DD}|\le9.5 A^2,
+ \qquad |(\omega_c)_X|\le1.005\M_X .
+\]
+On the exterior, $|\omega_c|\le13.01\nu^2+|w_V|$ by \eqref{referenceend} and the change in $t$. The linearization of the part with coefficient $\al^2/(bp)$ including $R_0$ in \eqref{signed} costs at most $56a_X\nu^2/b$ in Euclidean norm. In fact the two static components each cost $37a_X$ before this normalization. In the quadratic gradient use the last display with the table. The three additional bounds are $.1,.1,6.2$ times $a_X$ respectively.
+
+Write $j_s=-J_s/16$ and $j_r=-J_r/16$. Use $|j_s|\le1.25$ and first partials bounded by $5.625,9.875$ respectively. We have
+\begin{align*}
+ |q-r_z\qb|&\le 8.1 A^2+|\Delta_V|,& |(r_z-e_o)E|&\le9 A^2 \M_X,\\
+ |j_s-d_0|&\le35 A^2+68\M_V,& |z(1-z)|&\le4.8 A^2.
+\end{align*}
+For the first line use $|q_o-q_i|\le.568$ and \eqref{referenceend}. For $j_s$ change the reference bulk $q$ to $q_o$, then put $z=0$. Thus the load row after subtraction of $d_0\Delta_X$ costs at most $(1250\nu^2+68 k_V^o)\M_X+10^{-8}|\Delta_X|$.
+
+For $P=-R_1/16=\mu^2G/q$ the table gives
+\[
+ |P|\le.5,\quad |P_{(1)}|\le5.44,\quad |P_{(2)}|\le53,\qquad
+ |P-d_2|\le25 A^2+66\M_V.
+\]
+Parenthesized indices are arbitrary partials. For the last bound, at the reference integrate $|t'|=|s C/h|\le27 p A^2$ along the contour toward infinity. This gives $|F-F_o|\le15 A^2$ by the two estimates on $eA/x$, hence $|G-G_o|\le40 A^2$. Substitute these bounds and $|\mu^2-O^2|<1.33A^2$ in $P$.
+
+In $\nabla(P\omega_c^2/2)$ the radial entry gives
+$P w+P\omega_D u+P_X\omega_c$. The last two terms cost at most $(18.4\nu^2+65.28|\omega_c|)\M_X$. Each of the differentiated terms $P_D\omega_c^2/2$ and $P_q\omega_c^2/2$ costs at most $5.9|\omega_c|\M_X$. The extra term from $P\omega_c\omega_D$ costs less than $3\nu^2\M_X$. Summation proves \eqref{Rlim}. Off the exterior use the direct $L_1$ bound and the same table without cancellation.
+
+For the nonlinear remainder, the part with coefficient $\al^2/(bp)$ costs at most $1.4\cdot10^6\nu^2\M_T^2$ from the bound $2500$ in the proof of Lemma~\ref{twovar}. For the part with $L_1,R_1$ use the estimate there for the $Y^2$ bracket with
+\[
+ Z\le11\nu,\qquad k_T\le k_T^o+2.7\nu\M_T,\qquad
+ k_{V+sT}\le k_V^o+k_T^o+2.7\nu(\M_V+\M_T).
+\]
+The required bound on $q-r_z\qb$ follows for all heights here from the outer estimates above. Including the division by $16$ and the Taylor factor $1/2$ gives the bound
+\[
+ (1.6\cdot10^5\nu+2.8\cdot10^4 k_V^o)\M_T^2+220 k_T^o\M_T .
+\]
+Off the exterior one may use $2500$ as an unweighted second derivative bound on this bracket by the direct $L_1$ estimates and $|\omega_c|\le.0013$. Now apply \eqref{nus}.
+\end{proof}
+
+
+\subsection{Weight with an angular derivative}
+\begin{lem}[Finite exterior energy]\label{finite}
+Suppose the linear solution has bounded $\M_X$ on the domain of the estimate, with the wall condition and the local regularity in Section~\ref{fred}. It suffices here to have an equation on these exterior contours, with the prescribed slope arguments $E$. Then
+\begin{equation}
+             \XX_X\le4000\M_X+300 S_2 .                      \label{Xlift}
+\end{equation}
+No rate of approach to either radial trace is required in this lemma. The same calculation gives squared integrability throughout the region between the contours.
+\end{lem}
+\begin{proof}
+Use
+\[
+ \rho_c=1+\int_\ell^0\frac{.06}{p(s)d_0(s)}\dd s,\qquad
+                        W_c=p\rho_c .
+\]
+By \eqref{dd}, $0<W_c\le1$, $W_c d_0\ge.06(.8/1.3)$ and $W_c d_2>.0147$. Indeed $d_0(\ell)/d_0(s)\ge .8/1.3$ when $\ell\le s$. The particular derivative $\dot\rho_c=-.06/(p d_0)$ allows integration by parts with a constant in place of the variable angular coefficient. Put
+\[
+    K_c=\min(1,\max(0,2-408 x/(ey))),\qquad
+    \Lambda=\exp[-1.001\max(0,\xi-r_c)]
+\]
+with a large cutoff radius $r_c$. We take $x<10^{-5}$ wherever $\Lambda<1$. To abbreviate write $U_c=V_X^o$, $\Delta=\Delta_X$, $M=\M_X$. Thus $\dot U_c=\Delta$, $\pd_\xi U_c=Jw/y$, and $U_c$ vanishes on the wall. For the weak equation with flux \eqref{splitend} use measure $p^2 J/\al$ and test
+\[
+             \psi=K_c^2\Lambda\rho_c\,\frac{\al}{J A}\,
+                                                     \overline{U_c}.
+\]
+We take the real part. With $\Lambda$ present even bounded functions can be used at infinity. This is justified by compact cutoffs and dominated convergence for the principal terms, and Cauchy--Schwarz for the source. The cutoff near the axis can be removed in the same way since $p\Lambda/A$ is integrable over the exterior. Across a corner of the Lipschitz cutoff use the weak derivative.
+
+For explicit bounds on this exterior one can use
+\begin{align*}
+ |J-1|&<.00025,\qquad |\pd_\xi J|<.0005,\qquad
+ |\pd_\xi\log(\al/(J A))|<.004,\\
+ |A^{-1}\pd_\xi A+1|&<.001\quad(x<10^{-5}).
+\end{align*}
+For instance $H_j'=(1-H_j^2)\coth\xi$ and $1-H_j^2\le.0021$. Also
+\[
+     \chi=\coth\z-2+2(r+a^2+r e\exp(-\z))/R .
+\]
+Here $|\coth\z-1|\le.000029$, $|2r/R|<.0202$ with argument of modulus less than $.101$, and the other two fractions together cost less than $.00035$. Use $\pd_\xi\log(\al/A)=\iu\im(\chi J)$, with the same estimates at the smaller $x$ for the last inequality.
+
+Denote by $I$ the norm of $K_c (U_c,\Delta,w)$ with weight $\Lambda p/A$ along this curve, integrated in both variables. The principal angular and radial terms with $K_c^2$, in this weight, are
+\[
+ W_c d_0 |\Delta|^2,\qquad W_c d_2 \re(\bar J/J)|w|^2 .
+\]
+The angular cross term from $\dot\rho_c$ has integrand $-.06 K_c^2\re(\overline{U_c}\Delta)$. Its integral by parts gives $.03 K_c^2 |U_c|^2$ and a nonnegative contribution from $\dot K_c$. Differentiating the phase $\al/(JA)$ in the radial term costs less than $.0006 I^2$.
+
+For the term from $\pd_\xi\Lambda$ consider the region $\xi>r_c$. The integrand, apart from the weight $\Lambda p/A$, is
+\[
+ -1.001 K_c^2 W_c d_2 y^2\,\re\left(J^{-2}
+                                \overline{U_c}\pd_\xi U_c\right).
+\]
+The imaginary part of $J^{-2}$ costs less than $.0001 I^2$. Integrate the real part by parts in $\xi$. The boundary at $r_c$ and the term from $\pd_\xi K_c$ are nonnegative. The logarithmic derivative of $\Lambda/A$ has modulus at most $.002$ here and $|\pd_\xi\re(J^{-2})|<.0011$. The possible loss is less than $.00046 I^2$. Thus at least $.012 I^2$ remains before terms from the two derivatives of $K_c$ in the test and from $\mathcal R_X^o$.
+
+On the transition $ey/408\le x\le ey/204$ the integral of $p/A$ is at most $220$ since $A\ge 1.95 x/e$. Here $|U_c|\le16M$, $|\Delta|\le2M$, $|w|\le M$, $|\dot K_c|\le1$, $|\pd_\xi K_c|\le2$. The two derivatives of $K_c$ in the test cost at most $11500 M^2$ for the principal flux. For $\mathcal R_X^o$ use Cauchy--Schwarz. The norm of $K_c\mathcal R_X^o$ in weight $\Lambda p/A$ is bounded by
+\[
+                S_2+7 M+10^{-6} I
+\]
+by \eqref{Rlim}, \eqref{nus} and the hypothesis on $\XX_V$. The other factor from the test is at most $3I+1400M$ by $W_c\le1$, $p|\dot\rho_c|\le1$ and the transition bounds. In particular
+\[
+     .012 I^2\le11500 M^2+(S_2+7 M+10^{-6}I)(3I+1400M).
+\]
+This implies $I\le1200 M+300(S_2+7M)$. Let $r_c\to\infty$ and include the transition, which adds less than $245 M$. We obtain \eqref{Xlift} uniformly, as claimed. Integration over $t_c$ gives the last statement since $H_j$ is bounded above and below here.
+\end{proof}
+

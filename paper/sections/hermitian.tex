@@ -1,0 +1,87 @@
+\section{An energy on the deformed curves}\label{energy}
+The main difficulty is to control the two free functions of label along with the field. We use reality of these two functions in a Schur complement. Let $\Am,\Bm$ be the three-by-three Hessian and the three-by-two mixed matrix of $p\Tc/\al$, using $(D,q,D')$ and the two slopes at $D_\star$. Thus this time the radial variable has no factor $y$. Define
+\begin{align}
+ \Cm&=-\frac{p^2 L^2}{\al}\diag\left(\frac{1-z}{q_o},\frac z{q_i}\right),
+ \qquad
+ \mathcal P=\phi\diag(1,1,\bar J/J)+\frac{\pd_\xi\phi}{J} e_2 e_0\tr ,
+                                                               \label{CM}\\
+ M&=\begin{pmatrix}
+ J\mathcal P\tr\Am & J\mathcal P\tr\Bm-\overline{J\Bm}\\
+ 0&J\Cm
+ \end{pmatrix},\qquad
+ \Qm=\frac{\iu}{4\tau}(M-M^\dagger) .                        \label{complex}
+\end{align}
+Indices $0,1,2$ here label the value, angular derivative, and radial derivative. To the lower diagonal block of $\Qm$ add
+\begin{equation}
+ p^2 b\pd_\xi\left[\ar\diag\left(
+ \frac{a_0+a_1\zzr}{1+2.3 p},-\frac{i_0+i_1\zzr}{1+4p}\right)\right] .    \label{tilt}
+\end{equation}
+Use the following coefficients separately on the two contours.
+\[
+\begin{array}{c|rrrr}
+j&a_0&a_1&i_0&i_1\\\hline
+15/16&1.55&2&2.65&2.05\\
+27/16&2.75&1.10&2.35&-.30
+\end{array}
+\]
+Call the resulting matrix $\Qm_+$. This change is free upon radial integration since $E$ does not depend on the radius. It redistributes the quadratic terms in the load variations between the two ends.
+
+\begin{prop}[Interval inequality]\label{pivots}
+On both curves, at every positive label and finite $\xi$, for every complex $X$ and real $E$,
+\begin{equation}
+  (X,E)^\dagger\Qm_+(X,E)\ \ge\
+     p A W\left(.08|\widehat P|^2+ U^2 E\tr T_E E\right),
+                                                               \label{point}
+\end{equation}
+where $\widehat P$ is formed from the entries of $X$ as for $Xu$.
+\end{prop}
+This is a finite calculation on compact boxes described in Section~\ref{certificate}. The variation of radius inside each box and the complete ranges of $p,\tau$ are included. The inequality need not hold for independent \emph{complex} slopes. We now explain its role.
+
+Use $\sum_\Gamma$ for the sum over $j=15/16,27/16$ with $0\le\xi<\infty$, and set
+\begin{align}
+ \HH^2&=\sum_\Gamma\int p A W
+       \left(.08|\widehat P|^2+ U^2 E\tr T_E E\right)\dd\ell\dd\xi,
+ &
+ \nz{f}{d}^2&=\sum_\Gamma\int \ddc |f|^2\dd\ell\dd\xi,
+ &
+ \N(F_{\rm s})&=\nz{F_{\rm s}/\gamma^2}{d}.                 \label{H}
+\end{align}
+These are evaluated at the indicated $\tau$. We first give the estimate for solutions on slightly larger domains. The finiteness required in using integration by parts will also be proved for the solutions of the linear equation.
+
+\begin{prop}[Contour estimate]\label{est}
+Suppose that the linearized equation at $D_\star$ is solved with weak source $F_{\rm s}$. The solution is real, even and holomorphic in the radial variable, has the two signed slope traces $E_i,E_o$, and satisfies $u(\z,0)=0$. Assume the positive regularity specified in Section~\ref{fred} on a slightly larger domain and finite exterior energy as in Lemma~\ref{finite}. Then
+\begin{equation}
+    \HH\le (10/\tau)\,\N(F_{\rm s}),\qquad
+    \nz{(Zu,v-R_E E,w)}{d}\le3.67\HH .                         \label{hgain}
+\end{equation}
+\end{prop}
+\begin{proof}
+Here the test is $\psi=\phi\bar u-u$ on the contour, with radial derivative meaning $J^{-1}\pd_\xi$. Consequently
+\[
+                       X\psi=\mathcal P\overline{Xu}-Xu .
+\]
+At $\xi=0$ it vanishes in value since $g=0$ and $u$ is real on the imaginary axis. It also vanishes at the wall. The weak equation on the contour follows by the chain rule from the holomorphic strong equation. It is valid for this test even though the test uses conjugation on the curve. If using a distributional representation of the source, one needs just its identity on compact tests on the curve.
+
+Take $-\im/(2\tau)$ of the integrated left side. Inside this operation one may add
+\begin{equation}
+ \int J\left((Xu)\tr\Am Xu+2(Xu)\tr\Bm E+E\tr\Cm E\right)
+                       \dd\ell\dd\xi .                       \label{nullidentity}
+\end{equation}
+In fact this integral is real. The differential in $\z$ is holomorphic and real on the real line. Its coefficient is odd by parity. At $\z=0$ the possible singular part in the sum is proportional to $-(v-E_i)^2/\al$, which is removable. This follows by setting $\mu=\la q_i$ and $q=q_i$ in the singular terms, with $u',C=O(\z)$ there. Thus the imaginary-axis connector gives a real integral. At infinity the potentially growing part at fixed positive label consists of the squares of $v-E_o$ and $y u'$ times $O(p^2/A)$. Indeed $q-q_o,C,z=O(A^2)$ there. All other terms are integrable under the stated bounds. These facts justify the contour change by truncation and the end estimates given below.
+
+For precision one may first keep the labels bounded below in \eqref{nullidentity}. To pass to the axis, in the region $A\ge c_1 y$ with any fixed $c_1>0$ at the outer end the sum is $O(p A)$ for bounded scaled jets and slopes. Elsewhere use the exterior squared estimates just described. On the bounded part of the real axis the removed pole is uniform in label by interior Cauchy bounds and evenness. For the connector at infinity take a sequence of vertical sides on which the absolute integrals tend to zero, possible by the same integrability on all intermediate heights. For weak testing, take radial cutoffs. The cutoff errors vanish by the squared estimates and Cauchy--Schwarz. At a lower angular cutoff the test and scaled flux are square integrable in dual weights, by the estimates for $\psi$ below and the same exterior decomposition of the first variation. This also permits cutoff removal when the angular identities are given with piecewise smooth coefficients.
+
+Adding \eqref{nullidentity} cancels the pure $Xu$ term without a conjugate. The one term $J(Xu)\tr\Bm E$ remaining without a conjugate may be replaced inside the imaginary part by $-\overline{J(Xu)\tr\Bm}E$. This gives \eqref{complex} exactly. Integrate \eqref{tilt} and use Proposition~\ref{pivots} to obtain
+\[
+  \HH^2\le \frac{1.009}{2\tau}\N(F_{\rm s})\,
+                                      \nz{X_y\psi}{d}.
+\]
+Here $\psi$ denotes the test on each of the two curves. The second bound of \eqref{hgain} follows directly from $W>.93$. Moreover
+\[
+ \frac{|\dot\psi|}Z\le 2|\widehat P_1|+2\tau g |R_E E|/Z,\qquad
+ \frac{y|\psi'|}Z\le2|\widehat P_2|+
+                               2\tau y|g'|\,|u|/Z.
+\]
+By \eqref{am}, $g |R_E E|/Z\le3.5U|T_E^{1/2}E|$. This gives $\nz{\dot\psi}{d}\le7.6\HH$, $\nz{y\psi'}{d}\le7.8\HH$. Angular Hardy gives $\nz{\psi}{d}\le2\nz{\dot\psi}{d}$ because $\ddc$ is a positive sum of multiples of $p,p^2$. In general, for $f(0)=0$ in log label, integration by parts or convolution gives $\sn{f}_{L^2(p^s\dd\ell)}\le(2/s)\sn{\dot f}_{L^2(p^s\dd\ell)}$ for $s>0$, also on a subinterval ending at the wall. Combining these three estimates proves the first bound of \eqref{hgain}.
+\end{proof}
+

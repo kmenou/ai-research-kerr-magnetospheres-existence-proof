@@ -1,0 +1,51 @@
+% Every identity below is checked in exact arithmetic by independent/reduction.py.
+\section{From Maxwell's equations to one equation for the angle}\label{maxwell}
+This section derives the boundary value problem from \eqref{ffe}. All identities are elementary, and the program \fn{independent/reduction.py} checks them in exact arithmetic.
+
+\subsection{The field and the stream equation}
+Write $R=r^2+a^2$. In the coordinates $(T,r,t,\phi)$ with $t=1-\cos\theta$ the volume density of the Kerr metric is $\Sigma$, and
+\begin{equation}
+ \Sigma\,g^{-1}=\Delta\,\pd_r^2+s\,\pd_t^2+\frac{(\pd_\phi+a s\,\pd_T)^2}{s}-\frac{(R\,\pd_T+a\,\pd_\phi)^2}{\Delta}.   \label{carter}
+\end{equation}
+Consider the two-form \eqref{field}, where for the moment the coefficient of $\dd r\wedge\dd t$ is an arbitrary function written as $\Sigma H/(\Delta s)$. It is closed when $\Om=\Om(p)$. With $\eta=\dd\phi-\Om\dd T$ and $c=1-a s\Om$, \eqref{carter} gives
+\begin{equation}
+ |\eta|^2=\frac{\kappa}{\Delta s},\qquad \kappa=\frac{\Delta c^2-s(a-R\Om)^2}{\Sigma}.          \label{etanorm}
+\end{equation}
+The light surfaces are the zeros of $\kappa$. Put $J_a=\nabla^b\F_{ab}$.
+
+The toroidal component of the force is $\pm\,\pd(p,H)/\pd(r,t)$ divided by $\Sigma$. It vanishes when $H=H_{\rm pol}(p)$ is a function of the flux, and then so does the component along $\pd_T$. The two remaining components are, up to a common sign, $\Sigma^{-1}\mathcal U\,\pd_r p$ and $\Sigma^{-1}\mathcal U\,\pd_t p$. Here $\mathcal U$ is the Euler--Lagrange expression of
+\begin{equation}
+ \frac{\kappa(\Delta\,p_r^2+s\,p_t^2)-\Sigma H_{\rm pol}^2}{2\Delta s}\,\dd r\,\dd t ,          \label{routh}
+\end{equation}
+in which the functions $\Om$ and $H_{\rm pol}$ are fixed and are differentiated through their argument $p$. Hence \eqref{field} is force-free as soon as $\mathcal U=0$. This is the stream equation. The energy leaving through a sphere per unit time is found from $\F^{rt}=H_{\rm pol}/\Sigma$ and $\F_{Tt}=\Om p_t$. The outward flux of energy is $-\Sigma\,T^r{}_T=-\Om H_{\rm pol}\,p_t$ per unit $t$ and $\phi$, so that
+\begin{equation}
+  \power=-2\pi\int_0^1\Om H_{\rm pol}\dd p .                    \label{powerdef}
+\end{equation}
+It does not depend on the radius. Finally $\dd p$ and $\eta$ are orthogonal, and
+\begin{equation}
+ \tfrac12\F_{ab}\F^{ab}=\frac1{\Delta s}\left(\frac{\kappa(\Delta p_r^2+s p_t^2)}{\Sigma}+H_{\rm pol}^2\right).      \label{invariant}
+\end{equation}
+
+\subsection{Regularity at the two ends}
+On the future horizon use the ingoing coordinates with $\dd v=\dd T+(R/\Delta)\dd r$ and $\dd\phi_{\rm in}=\dd\phi+(a/\Delta)\dd r$. In them the coefficient of $\dd r\wedge\dd t$ is
+\[
+      \frac1\Delta\left(p_t(a-R\Om)+\frac{\Sigma H_{\rm pol}}s\right).
+\]
+It is regular only if the bracket vanishes at $r=r_+$, where $R=2r_+$. This is the first condition in \eqref{ends}. With the retarded coordinates, which have the opposite signs of $R/\Delta$ and $a/\Delta$, the first term changes sign. The coefficient is $O(r^{-2})$ at infinity only if $H_{\rm pol}+s\Om p_t\to0$, which is the second condition.
+
+\subsection{The angle as unknown}
+Suppose that $p$ increases strictly in $t$ at each radius. Take $p$ and $\z\ge0$ with $r=1+e\cosh\z$ as coordinates and $t$ as unknown. Then $\Delta=\al^2R^2$, $\dd r=\al R\dd\z$, $\Sigma=Rh$ and $a-R\Om=R\,d\,\mu$ in the notation of the next section, which also defines $D$, $q$, $C$ and $\K$. Differentiation gives $\pd D/\pd t=h/s$ at fixed radius. Therefore
+\begin{equation}
+ \pd_p t=\frac{qS}h,\qquad \pd_\z t\big|_p=\frac{sC}h,\qquad p_t=\frac h{qS},\qquad \kappa=\frac{RS\,\K}{h}.                       \label{inversion}
+\end{equation}
+Inserting these in \eqref{routh} gives the density $(p/\al)\Tc\dd\ell\dd\z$ with $\Tc$ from \eqref{density}. At the ends, \eqref{inversion} turns \eqref{ends} into
+\[
+      H_{\rm pol}=-\frac{p\,\Om}{q_o}=-\frac{p\,(\Omh-\Om)}{q_i},
+\]
+so $\Om=L q_o$ and $H_{\rm pol}=-pL$ with $L=\Omh/(q_o+q_i)$. Both load functions are thus determined by the two end slopes. If $q_o,q_i>0$, then $0<\Om<\Omh$ and $H_{\rm pol}<0$, and the energy flux is outward on every surface. The invariant \eqref{invariant} becomes
+\begin{equation}
+   \tfrac12\F_{ab}\F^{ab}=\frac{\K\RR+pL^2q^2}{\al^2R^2S q^2}.           \label{invinverse}
+\end{equation}
+
+Conversely, let $D$ solve the equation $\Ec=0$ of the next section with $q>0$ and with the stated behavior at the wall, at the axis and at both ends. Then $t$ increases strictly in $p$ at each radius, its inverse $p(r,t)$ satisfies the stream equation with the loads just given, and \eqref{field} is a force-free field. This is the form in which Theorem~\ref{main} is proved.
+

@@ -1,0 +1,8 @@
+Wall and derivative polynomials checked.
+Real magnetic sign margins checked.
+t(z,p) [0.99999015625000009974341 +/- 3.00e-24]
+Omega(p) [0.1249999999963881114 +/- 3.36e-20]
+H(p) [-0.1249999999843824080 +/- 4.14e-20]
+p(z,t) [0.9999898412698411636126 +/- 8.17e-23]
+power[p,1] [9.8174770419646772451e-7 +/- 7.51e-27]
+Example balls and edge tests passed at three spins and three radii.

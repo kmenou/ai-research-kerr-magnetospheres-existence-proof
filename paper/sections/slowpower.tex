@@ -1,0 +1,89 @@
+
+\section{Increasing power on the slow branch}\label{slowpower}
+We prove the sign for the physical luminosity itself. At fixed flux it is meaningful even on the interval open at zero. On each ordinary chart differentiate in $\varpi$ from \eqref{slowchart}. On T use $\varpi=\log(d/d_T)$. In either case
+\[
+  1\le \pd_\varpi\log d\le2.75,\qquad 0<\pd_\varpi b<.15
+\]
+by $1/2\le s_s\le.70$, the actual parameters on A and $d\le1/64$ elsewhere. We will show
+\begin{equation}
+  |\PP-\PP_\star|<3\cdot10^{-20},\quad
+  |\pd_\varpi(\PP-\PP_\star)|<10^{-8},\qquad
+            \pd_\varpi\log\power>.30.                         \label{slowPsign}
+\end{equation}
+Recall $\PP=12\power/(\pi b)$. In particular there can be no lower-spin maximum of $\PP$ above the peak already found if $\PP_\star$ stays below that value by the first margin. We give a separate check of this last comparison below.
+
+\subsection{First derivative of the error}
+Use $\tau=.05225$ and keep the center domain, contours and weights fixed, exactly as in \eqref{transport}. The arguments for \eqref{polarq} and Section~\ref{analytic} apply on every compact subinterval with the preceding changes of strip heights, with the chosen height strictly inside the interval in \eqref{slowlim}. In particular they provide real analyticity locally in positive spin. We use two different radii for the coefficient estimate and the source estimate.
+
+\pg{Coefficient estimate}
+In \fn{proof/spinbounds.py} the following bounds for the physical rows are checked at spin weight $1.04$, with the corresponding spatial weights above. On T use the factor $1.001$ and derivative factor $2.01$ on the lone term. The symbol $\partial_s$ means the explicit parameter derivative at fixed polynomial coordinates.
+\[
+\begin{gathered}
+ |u_r|+|X^2 V_r|<.060,\qquad
+ |\partial_s u_r|+|\partial_s(X^2 V_r)|<.30,\\
+ |X^2B_r|<.065,\quad |XB_r|<.095,\quad |V_r|<3 ,
+\end{gathered}
+\]
+and the same holds for the corresponding angular rows. The inequalities mean sums of the indicated masses. On the real interval both derivatives of $F_o,w_{t,o}$ have modulus below $.014$ and both derivatives of $F_i,w_{t,i}$ have modulus below $.17$.
+
+For $|\delta|\le.0005$ one has $|\pd_\varpi b|<.15$, $|b_\delta/b-1|<.003$, using the rational formulas, or the exponential on T. The disk is in the specified spin ellipse. The estimates for the metric in Section~\ref{movehess} and the preceding subsection apply with $|b_\delta-b|<.000075$. In particular $|\pd_\varpi\log X|<.17$ from $\pd_b\log X=(1-X)/(1-b)$. On $|\im\z|\le.05235$ the radial variables remain inside the indicated ellipses. Indeed $|\pd_b\Theta|<.90$, $|\pd_b\Theta_u|<1.81$, and $\exp(.18\cdot.05235+.00014)<1.019$. Thus the changes of $F,w_t$ are less than $.00016$ by the bounds above. These variations and the small changes of $\be,z,\al$ give \eqref{move} with room. For $C$ one can use $|C_\delta|\le1.1(1.05)2\cdot.095\cdot1.002 A$ directly by the physical row formula. For the addition $s_1 V$ use $\M_V<8\cdot10^{-13}$, with the unweighted derivative bounded on our pair by Cauchy on circles of radius $.28\cdot.00010$.
+
+We claim that
+\begin{equation}
+              \widehat\N(\Pi_{\delta,X})\le
+                       2\cdot10^5\widehat\HH_X .              \label{slowmixed}
+\end{equation}
+Here $\Pi_{\delta,X}$ is the variation of $\Phi_\delta$ at $s_1V$ in direction $X$, in the original gradient convention. The partial derivative table after \eqref{mixedM} applies. For the end derivative gain in $B_0,R_0$ use $|a_\delta d_\delta|\le2.02 b$ against $.61$, giving the same choice of $b_X$ as in \eqref{slowprod}. In units of $\widehat\HH_X$, with the weighted two-norm divided by $\sqrt d$, the bounds replacing the six entries before the estimate of $L_1$ are
+\begin{align*}
+ \Vert ZY\Sigma_E\Vert&\le37,&
+ \Vert Z^2 b_X\Vert&\le81,&
+ \Vert Y^2 Z a_X\Vert&\le93,\\
+ \Vert Y^2 Z(|v|+\Sigma_E)\Vert&\le93,&
+ \Vert k_X\Vert&\le5.2,&
+ \Vert Y^2 k_V a_X\Vert&<.00001.
+\end{align*}
+These follow from \eqref{slowrecover}, \eqref{slowprod} and \eqref{slowlim}. In the proof of \eqref{mixedH} use the direct bound for $L_1$ on $Z\ge.029$. Off the exterior one has this lower bound. On the exterior $|X_\delta|<2.3 A$ and $|z_\delta|<5 A^2$ by \eqref{move} with the smaller displacement and $x/e\le.207/204$, and $|q_\delta-q_{o,\delta}|<80 A^2$ for the trial by the masses of $V_r,W_r$. Thus for $Z<.029$ the estimate with $32,74,662,155$ in that proof still applies. For $Z\ge.029$ replace $662$ by $800$ to cover $23/.029$. The resulting cost for $L_1$ is below $78000$. The static entries cost $96\cdot81$. For each kinetic expression the same bound with $446,70,3$ applies by $A\le.226 Z$ and the bounds on $\omega_c,\omega_D,\omega_{DD}$ used there. For the $Z^2$ term use $.20\cdot81$ as the first product norm and for the $Y^2$ term $.67\cdot93+.00001$. In each of the remaining two products use $5.2+.43\cdot44$ and $44$. Their combined cost including the first products is less than $41000$. Multiplying all costs by $1.04$ proves \eqref{slowmixed}.
+
+
+\pg{Source estimate}
+For $|\delta|\le10^{-5}$ the factor for complex spin in the interpolation can be taken as four. Here is a direct verification. The $\varpi$ disk lies in the ellipse of parameter $1.005$. On T the change in $2t_s-1$ is less than $.000041$, so use $1.010$. A polynomial of degree $n$ grows by at most $R^n$ from the interval to its $R$ ellipse, by the maximum principle applied after division by the $n$th power of the Joukowski parameter. This holds in each coefficient norm by duality. On ordinary intervals $n_s\le200$, $R_s>1.5$, so $1.005^{n_s}<2.72$, and replacing $1/R_s$ by $1.005/R_s$ in the tail costs less than three. Apply this to the interpolant of the first $n_s$ terms, or directly to the node polynomial, with the omitted tail and the polynomial interpolating that tail bounded separately. On T the quotient is polynomial of degree $29$ and has the further factor $t_se^{2\delta}$. This proves the stated allowance.
+
+Use the residual mesh at $.077$ for these displacements. As in Section~\ref{meshproof} the extra radial angle change costs less than $.001D_x$ including for the coordinate in Section~\ref{smob}, since $|\pd_b\Theta|\le2\sqrt{v_+}$ and the Möbius factor can increase this by at most $2.01$, while even the changed $D_x$ is at least $.05\sqrt{v_+}$. All lower bounds for the factors in the mesh can be multiplied by $.999$. For $1-u$ use $(1-v)/(1+3v)$. The prefactor in \eqref{dctlift} and the ratio $\al_\delta/\al$ together cost less than $1.1$ relative to the center estimate by $|b_\delta-b|<1.5\cdot10^{-6}$ and the preceding metric argument. For example the changes of $F,w_t$ are below $4\cdot10^{-6}$ and $|\delta D_c|<.0001$. Thus for the transported source $\widehat\N((g_\delta,0,0))<3.5\cdot10^{-24}$. The pointwise estimate with $A^2$ holds with the same factor ten, so the exterior finiteness argument after \eqref{gcomplex} applies with the new exterior region.
+
+\pg{Conclusion for the derivative}
+The first differentiated equation after \eqref{gcomplex}, the two Cauchy estimates, and \eqref{slowN} give
+\[
+ \widehat\HH_{V_1}\le265\left(3.5\cdot10^{-19}+
+                4\cdot10^8\,1.03\cdot10^{-22}\right)
+                  <1.10\cdot10^{-11}.
+\]
+Use \eqref{slowrecover} in the proof of \eqref{Eerror}. The first partials of $G_1$ have modulus below $2.4$, and their derivatives at frozen addition are bounded by $6400$ from the disk of radius $.0005$. This gives the first two bounds in \eqref{slowPsign}.
+
+For the real trial,
+\[
+ |q_o'|<.048,\qquad |q_i'|<.72
+\]
+with primes here denoting parameter derivatives only. Indeed $q_j=w_{t,j}(1/S_j-p\be_j)$ and $|\pd_\varpi S_j|\le2|\pd_\varpi F_j|$. Use $S_j>.97$, $w_{t,j}<1.06$ and derivatives of $\be_j$ bounded by $0,.15$ respectively. The log derivative of $bG_1$ is then bounded below by
+\[
+        2-.048/.495-2(.048+.72)/.99>.35.
+\]
+Integrating and using $\PP_\star>3\cdot .495/(2.126)^2$ proves the last inequality in \eqref{slowPsign}.
+
+
+\subsection{Excluding a larger peak below the old range}\label{slowpeak}
+There is a simple upper comparison using the inner trace alone. For positive slopes
+\[
+          G_1(\qb)\le 1/(4q_i).
+\]
+On A the check \fn{proof/ratio.py 128 128} gives $(2-p)q_{i,\star}>.9717$. For clarity, sum the radial coefficients for the inner trace and apply the angular maps for $F_i,w_{t,i}$. For either resulting double series with coefficients $a_{jk}$ in the panel variable and $\varpi$, evaluate it at the centers of $128\times128$ equal rectangles in $[-1,1]^2$, adding either sign of $\sum |a_{jk}|(j^2+k^2)/128$. Then enclose by ordinary interval arithmetic
+\[
+    \frac{(2-p) w_{t,i}(1+b(1-pF_i)^2)}
+                       {(1+b) F_i(2-pF_i)}.
+\]
+On B and every lower interval the geometric bounds on the deviation of $q_i$ from $1/(2-p)$ suffice. Consequently $(2-p)q_i>.971$ for the exact fields and
+\[
+               \PP< \frac{3}{.971}\int_0^1 y^3(2-y^2)\dd y
+                             <1.030 .
+\]
+Together with the existing calculation this preserves the unique absolute maximum on the combined range. The ceiling alone does not give the signs of the derivative of the ratio below \eqref{allrange}.
+

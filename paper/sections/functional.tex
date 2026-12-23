@@ -1,0 +1,80 @@
+\section{End traces and interior derivatives}\label{traces}
+Write $[f]^2=\int_{-\infty}^0y^3|f|^2\dd\ell$. Only the bounds
+\begin{equation}
+ .135<b<.425,\quad .403<e<.762,\quad
+ .367<d<.652,\quad .647<a<.916,\quad ad<.60                 \label{spinbox}
+\end{equation}
+will be needed for the elementary estimates. The numerical checks are restricted to the actual spin interval.
+
+\begin{lem}\label{recover}
+Under the hypotheses of the contour estimate,
+\begin{equation}
+ [E_o]\le14\HH,\qquad [E]\le70\HH,\qquad
+                 \nz{Z U E}{d}\le445\HH.                      \label{Eineq}
+\end{equation}
+For $0<\eta\le.025$ and $k=0,1,2$, set $c_k=130,100,600$ respectively. Then
+\begin{equation}
+ \sup_{\z\in S_{\tau-\eta}}
+ \max\left\{[\pd_\z^k v],\ \sup_{y>0} y^{3/2}|\pd_\z^k u|\right\}
+    \le c_k\eta^{-1/2-k}\HH                                   \label{traceineq}
+\end{equation}
+when $\tau-\eta\ge3/64$.
+\end{lem}
+
+\begin{proof}
+Put $x=\exp(-\xi)$. On $\xi\ge2$ one has $1.25x<A<5.1x$, with the lower bound improving to $1.95x$ for $x\le1/18$. On the latter interval $1-\zzr>.84$. Indeed
+\[
+ \cos(.188)R_{\rm r}\le |R|\le R_{\rm r},\;
+ A=\frac{e\sqrt{\sinh^2\xi+\sin^2(\im\z)}}{|R|},\;
+ x^2 R_{\rm r}=2x^2+ex(1+x^2)+e^2(1-x^2)^2/4 .
+\]
+Here $R_{\rm r}$ is the real-radius value. For the lower bound, $e/(x^2R_{\rm r})$ decreases with $e$ for $\xi\ge2$. For the upper bound use $|x\sinh\z|\le1/2$. On $0\le\xi\le1/2$ use $AW\ge.13$, $\zzr\ge.90$ and $A\le.23\sqrt{\xi^2+.086^2}$. These follow from $e\cos(.094)/R_{\rm r}$ as a lower bound for $AW$, and $R_{\rm r}=2r_++2er_+(\cosh\xi-1)+e^2(\cosh\xi-1)^2$. In bounding $A$ use $\sinh(.5)/.5$.
+
+For $x\le y/18$ the coefficient of $E_o^2$ on one curve in \eqref{H} contributes at least
+\[
+ .005\cdot.84\cdot.93\cdot1.95\, y^4\!
+      \int_0^{y/18}\frac{.135\dd x}{5.1^2 x^2+.135 y^2/16}>.00275 y^3.
+\]
+For $E_i^2$ use $0\le\xi\le1/2$. The lower bound here is
+\[
+ .005\,\frac{.13\cdot.90\cdot.135}{.23^2}\,y^4
+        \frac{\arctan(.5/t_0)}{t_0},\qquad
+ t_0^2=.086^2+.135 y^2/(16\cdot.23^2).
+\]
+For $y\ge.009$ this exceeds $.00021 y^3$, as is seen by retaining the monotonicity of $y/t_0$ for $y\le.02$, then taking the lower bound on that ratio at $.02$ and bounding the arctangent from below at $y=1$. Use both contours. This proves the first bound and $[1_{y\ge.009}E_i]\le49\HH$.
+
+For smaller labels apply Cauchy's formula to $E_i=v(0)$ on the full boundary of $S_\tau$ with the kernel $\exp(-10\z^2)/(2\pi\iu\z)$. On the upper right quarter in horizontal measure
+\[
+ \int_0^\infty \exp(-20\xi^2)|\z|^{-2}\dd\xi<39,\qquad
+ \int_0^\infty \exp(-10\xi^2)|\z|^{-1}\dd\xi<2.86.
+\]
+Use $\tau h_b\ge.045$ up to $\xi=.25$, and $|\z|\ge\xi$ beyond. For the second tail one may use $\exp(-.625)/1.25$. The length and kernel growth together cost less than $1.10$. Since $\ddc\ge.183 y^3$, the contribution from $v-R_E E$ to the small-label trace norm is at most
+\[
+ \frac{4(1.10)}{2\pi}\sqrt{\frac{39}{.183\cdot.08\cdot.93}}\HH<38\HH.
+\]
+On both individual contours up to $\xi=2$ one has $A>.0063$. Up to $.05$ use $|H_j|\ge.996$, then $\sinh\xi$ in the numerator on $[.05,.5]$ and $[.5,2]$. Thus $|(R_E)_j|<.058$ for either column there and $y<.009$. Beyond $\xi=2$ use the trivial bound $1.06$. This adds less than $.12([E_o]+[1_{y<.009}E_i])$. Combining by squares yields $[E]\le70\HH$. Finally $AU^2\le2dy$ and
+\[
+ \int_2^\infty AU^2\dd\xi\le
+       \int_0^\infty \frac{5.1 b p\dd x}{1.25^2 x^2+bp/16}.
+\]
+So $\sum_\Gamma\int AU^2\dd\xi\le40y$ and the third bound follows.
+
+\pg{Using a differentiated kernel}
+Let $D_c=.28\eta$ and $\z_0\in S_{\tau-\eta}$. On the two edges in horizontal measure
+\[
+  \int|\z-\z_0|^{-s}\dd\xi\le4(1+1/(s-1))D_c^{1-s},\qquad s>1,
+\]
+by the maximum of the horizontal and distance lower bounds. The $L^2$ norm there of $[v-R_E E]$ is at most $2\HH/\sqrt{.183\cdot.08\cdot.93}$. At each radius $[R_E E]\le1.07\cdot70\HH$ by $0\le\re z\le1.06$. For $k=0$ use a Gaussian $\exp(-(\z-\z_0)^2)$ to control this last term in $L^2$, costing $(2\sqrt{\pi/2})^{1/2}$ with the horizontal Gaussian. The resulting coefficient of $\eta^{-1/2}\HH$ is at most
+\[
+ \frac{1.05}{2\pi}\sqrt{8/.28}
+ \left(\frac2{\sqrt{.183\cdot.08\cdot.93}}+
+             1.07\cdot70 (2\sqrt{\pi/2})^{1/2}\right)<130 .
+\]
+For $k=1,2$ apply the ordinary differentiated Cauchy kernel without a Gaussian. The remote vertical segments disappear by boundedness. This gives a coefficient of $\eta^{-1/2-k}\HH$ at most
+\[
+ \frac{1.01\,k!}{2\pi}\left[
+ \frac{2\sqrt{4(1+1/(2k+1))}}{\sqrt{.183\cdot.08\cdot.93}\ .28^{k+1/2}}
+ +\frac{4(1+1/k)\sqrt{.025}}{.28^k}\,1.07\cdot70\right]\le c_k .
+\]
+The estimates for $u$ follow by integration from the wall since $y^{3/2}|u|\le\sqrt{2/3}\,[v]$, with the same relation for the radial derivatives.
+\end{proof}

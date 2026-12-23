@@ -1,0 +1,93 @@
+\clearpage
+\section{How much of the jet power moves to the pole?}\label{shares}
+
+\begin{thm}[Two increasing power fractions]\label{fractions}
+Over \eqref{allrange} the fraction of northern power extracted through any fixed horizon cap $0<\theta<\pi/2$ increases strictly with spin. The fraction carried by lines slower than $\Omh/2$ increases strictly on $(a_c,a_{\rm w})$. Both increases have positive derivative. The spins where the slower lines first carry half the magnetic flux and half the power, respectively, obey
+\begin{align*}
+  .97729501839532&<a_{\rm half\ flux}<.97729501839535,\\
+  .98577886141858&<a_{\rm half\ power}<.98577886141862 .
+\end{align*}
+\end{thm}
+
+These fractions are insensitive to the overall scale of the magnetic field. For the first result the cap must be taken at the horizon. Theorem~\ref{focus} also controls absolute power at infinity but its comparison alone would not give the fraction.
+
+\subsection{A comparison with a moving endpoint}
+Define
+\[
+  G_1=\frac{q_o}{(q_o+q_i)^2},\qquad
+     h_1^\circ=\partial_\varpi\log G_1,\qquad
+     N=\int_0^1 pG_1\dd p=\frac{\mathcal P}6 .
+\]
+Write $A(x)=\int_0^x pG_1\dd p$ and $B(x)=N-A(x)$ locally to this section. The power fraction is $A/N$. For a varying upper label $0<x<1$, differentiation gives
+\begin{align}
+ N\frac{\dd}{\dd\varpi}(A/N)
+  &= xG_1(x)x_\varpi+
+    \frac1N\int_0^x\int_x^1 uv G_1(u)G_1(v)
+                  \{h_1^\circ(u)-h_1^\circ(v)\}\dd v\dd u .   \label{pairfraction}
+\end{align}
+Differentiation is justified by the uniform derivative bounds just proved. For a fixed horizon angle,
+$x_\varpi=-x\partial_\varpi F_i(x)/w_i(x)$. Thus an upper bound for the possible loss is $\operatorname{osc}(h_1^\circ) A B/N$, against the gain $x^2(1-x)T(x)$ with
+\[
+         T(p)=-\frac{\partial_\varpi F_i(p)}{1-p}\frac{G_1(p)}{w_i(p)}.
+\]
+Here the oscillation is the maximum minus the minimum over labels at the same spin.
+
+We detail a uniform check for the strict comparison. Use $R=1.036,.986,.915,1.013$ in the chart order of Theorem~\ref{result} and its extensions, so $\mathcal P>R$. Put
+\[
+ X(p)=.253-\tfrac{.208}3p,\qquad
+ Y(p)=.253(1+p)-\tfrac{.208}3(1+p+p^2),\qquad
+ C(p)=6X(p)Y(p)/R .
+\]
+The program \fn{stage7/rotation/focus.py} uses the same traces as \eqref{focustest}. It checks on each spin cell two numbers $l<h$ independent of label and the inequalities
+\begin{align*}
+ &l<h_{1\star}^\circ<h,\qquad
+        G_{1\star}+.208p<.50599,\\
+ &\left(-\frac{\partial_\varpi F_{i\star}}{1-p}-.0013\right)
+           \frac{G_{1\star}}{w_{i\star}}> C(p)(h-l+.00091).
+\end{align*}
+Subdivide the last panel in four, also the penultimate on the third chart. Bound each angular and spin box with Arb by the formulas above, with polynomial division at the wall. Midpoint sampling predicts the two numbers in a cell. A predicted pair is accepted only if the interval tests pass throughout every angular panel for the full spin cell. Otherwise bisect in spin or angle.
+
+By \eqref{allends} and \eqref{focustest} the error in $h_1^\circ$ is below $.00045$. Indeed its coefficients on the two slope derivatives have sum of absolute values
+\[
+   \frac{|q_i-q_o|}{q_o(q_o+q_i)}+\frac{2}{q_o+q_i}
+     \le \frac1{\min(q_o,q_i)}<2.05 ,
+\]
+where the first inequality for $q_o\ge q_i$ follows from $(q_o-q_i)^2\ge0$. The changes in the coefficients cost less than $10^{-12}$. The errors in $G_1,w_i$ are below $10^{-11}$ by the slope and potential errors and $w_i=q_i S_i/h_i$. Thus $G_1<.506-.208p$ and
+$T(p)> C(p)(h-l+.00090)$.
+In the latter inference use $C>.1$ and the bounds $|l|,|h|<1$ in the tests, or simply preserve the positive lower bound on the right under a relative factor $1-10^{-8}$. Since $A\le x^2X(x)$ and $B\le(1-x)Y(x)$, \eqref{pairfraction} is strictly positive. This proves the horizon assertion.
+
+\subsection{The fraction below half speed}
+We use two additional tests. At candidate returns, under the same antecedent as in Section~\ref{motion}, \fn{turn.py} checks $\dot D_{{\rm e}\star}<.190$. Use $\dot{}=(y/2)\partial_y$ with the same quotient differentiation as in \fn{band.py}, dividing the last angular panel on the second chart into four parts. On the whole rectangle of each chart \fn{flux.py} also checks $\partial_\varpi G_{1\star}>-.032$. By \eqref{allends} with the bounds $2.4$ on first partials in Section~\ref{powerpeak},
+\[
+                     \partial_\varpi G_1>-.034.
+\]
+
+Take $x=p_z\ge2^{-24}$. At the return $\dot D_{\rm e}<.191$ by \eqref{banderr}. To see this, write $Q=q_o+q_i$. Then
+\[
+   \dot D_{\rm e}=2Q\dot L_a/p,\qquad
+   \dot D_{{\rm e}\star}=2Q_\star\dot L_{a\star}/p+
+            D_{{\rm e}\star}(\dot Q_\star/Q_\star-1).
+\]
+Use $|D_{{\rm e}\star}|\le2 M p^{-7/8}$, $|\dot Q_\star|\le90p$ and $|\dot L_{a\star}|\le50p$. These bounds and \eqref{banderr} cost less than $.00002$. Also $\partial_\varpi D_{\rm e}<-.017$, by \eqref{motion1} on the first interval and the better derivative errors $2\cdot.00021/y^2$ from \eqref{allends} on the second and third. Thus
+\[
+       \frac{x_\varpi}x=-\frac{\partial_\varpi D_{\rm e}}{\dot D_{\rm e}}>.08 .
+\]
+Here we take exactly the chart ranges of Section~\ref{motion}. At equality of the speeds $G_1=1/(4q_i)>1/(4\cdot1.13)$. Consequently
+\[
+             \frac{\dd A}{\dd\varpi}>
+                        x^2\left(\frac{.08}{4\cdot1.13}-.034/2\right)>0.
+\]
+Since $N$ is decreasing past $a_c$, the fraction has strictly positive derivative.
+
+For $0<x<2^{-24}$ we are on the first interval. For all $p\le x$ the bound $|\partial_\varpi q_j|\le n(p)$ from Section~\ref{motion} holds unchanged by its derivation, with $n(p)<.00004$ here. Thus $|h_1^\circ|<.0001$ on this cap, while $\partial_\varpi\log N<-.0018$ by Section~\ref{events}. Together with $x_\varpi>0$ this proves the strict increase for the remaining returns. The limits are zero and one by Theorem~\ref{onereturn}.
+
+\subsection{Enclosing the two half points}\label{partialpower}
+To reproduce the brackets in Theorem~\ref{fractions} use \fn{stage7/calculator/verify_caps.py} with the evaluator \fn{caps.py}. The small tables in this directory carry their own derivation and coefficient error bounds in \fn{README.md}. The rounding rule in \fn{reduce_data.py} uses integer and rational arithmetic. Every contracted coefficient at four spins per chart is also compared with the full data in \fn{check_full.py}. To evaluate only the end traces, at the horizon sum the radial columns, at infinity keep just the first one. Evaluate these polynomials and their derivatives with Arb. Enclose $q_i,q_o$ at any positive label as in the calculator. At $p=1/2$ the signs of $q_o-q_i$ give opposite signs at the stated endpoints or a narrower pair. For the other event start with $0\le x\le1$, replacing one endpoint at a time only on a strict sign. At an uncertain midpoint use the two quartiles, keeping the old bounds if necessary. This gives rational endpoints for $p_z$. Evaluate partial power at both and take the hull.
+
+For a fixed upper label $x$ the integrand for $6A(x)$ in $y$ is the same as for $\mathcal P$ in Section~\ref{integral}. Use Gauss orders $32$ through panel $25$ inclusive, then $48,80,160,320,1200$ and $1200$ if applicable. The program \fn{flux.py} checks that these dominate the certified orders of the angular ellipse test. For a terminal subinterval take the same order as on its full panel. Its affinely scaled ellipse is contained in the full ellipse by convexity, so the same proof gives an error budget $10^{-33}\sqrt x$ after summation. At the nodes add errors of $3\cdot10^{-23}$ and $1.5\cdot10^{-18}$ for the two trial quantities $F_j,w_j$ respectively. The additional continuum error in $6A(x)$ is below $10^{-23}x^{5/4}$ by the Cauchy--Schwarz argument of Section~\ref{powerpeak} restricted to the cap, using $6\sqrt{4/5}\cdot2.4\cdot90\cdot8.2\cdot10^{-27}<10^{-23}$. Multiply by $\pi b/12$ for the cap power $P_{\rm slow}$. At the displayed bounds for $a_{\rm half\ power}$, from left to right, the tests give
+\[
+   2P_{\rm slow}-\power<-10^{-13},\qquad
+                     2P_{\rm slow}-\power>10^{-13}.
+\]
+This proves Theorem~\ref{fractions}. These last two numerical enclosures use the reduced tables. The existence, order and monotonicity arguments preceding the enclosures use only the full reference and error estimates.
+

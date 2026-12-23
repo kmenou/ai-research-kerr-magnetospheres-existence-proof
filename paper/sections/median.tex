@@ -1,0 +1,92 @@
+\clearpage
+\section{Two distinct maxima for the half-power surface}\label{median}
+The power fraction in a fixed horizon cap increases. Its counterpart at infinity need not do so. This can be seen without extrapolation, even though the reversal in the half-power angle is small.
+
+\begin{thm}[Half of the northern power]\label{halfsurface}
+Let $p_{50}$ be the unique label inside which half the northern power is extracted. Write $\theta_{50,i},\theta_{50,o}$ for the angles of this surface at the horizon and at infinity. Throughout \eqref{allrange},
+\[
+     .653<p_{50}<.659,\qquad
+           \frac{\dd\theta_{50,i}}{\dd a}<0.
+\]
+The largest opening at infinity and the largest flux fraction of the half-power surface satisfy
+\begin{align*}
+ 69.71661249559192740^\circ
+ &<\max\theta_{50,o}<69.71661249559192742^\circ,\\
+ .6582453706806124889&<\max p_{50}<.6582453706806124891 .
+\end{align*}
+Every maximizing spin in the first line is in $(.4931224768,.4931224782)$, and every maximizing spin in the second line is in $(.9193209024,.9193209029)$.
+\end{thm}
+
+The first assertion about the angles follows by implicit differentiation from Theorem~\ref{fractions} and the strict positivity of the power density and of $\partial_t p$. The two localization assertions do not presume uniqueness of either maximizing spin. In particular, the extrema are separated from each other and from the power ratio maximum. The northern angular opening in this statement is a quantile of the stationary outgoing energy distribution. It makes no assumption about subsequent interaction with an ambient medium.
+
+\subsection{Continuation of a zero of the trial integral}
+In this section $z=(y-.81)/.007$ is a local angular variable. For the polynomial reference in each chart put
+\[
+ g(y)=12y^3G_{1\star}(y^2),\qquad
+ f_0=\int_0^{.81}g(y)\dd y-\mathcal P_\star/2,\qquad
+ f(y)=f_0+\int_{.81}^y g(v)\dd v.
+\]
+Use the analytic continuation of angular panel $30$ (numbered from zero) in the last integral. On the third chart this panel ends at $.8125$. The continuation of this polynomial beyond its panel is only for the complex estimates. We check below that the real root lies inside it.
+
+\pg{A complex neighborhood}
+The program \fn{stage7/rotation/median.py} at $364$ bits checks the following on the entire spin ellipse of parameter $R=1.04$, with $|z|\le1$,
+\begin{align}
+  |f_0|&<.006,\qquad |g-2|<.51,\notag\\
+  |y^2 F_{j\star}|&<1,\qquad |w_{j\star}-1|<.26\qquad (j=i,o). \label{meddisk}
+\end{align}
+For the second and third tests, transform the Chebyshev basis of panel $30$ to powers of $z$ and keep the spin basis. In each of the four entries before multiplication by $b$ and addition of one, let the resulting coefficients be $c_{kj}$ for $z^kT_j(\varpi)$. Center at $z=0$ and at the midpoint of each of $128$ equal subintervals of the real spin parameter. Some center lies within $d=R-1+1/128$ of any point in the filled ellipse, by the Joukowski parameterization. Use the radius
+\[
+  \sum_{k>0,j}|c_{kj}|R^j+d\sum_j j^2|c_{0j}|R^j .
+\]
+Indeed $|T'_j|\le j^2 R^j$ there by the identity for the Chebyshev polynomial of the second kind, and the ellipse is convex. Use the exact fractional linear difference for the displacement of $b$, then disk arithmetic through $q_o,q_i,G_1$. The largest bounds for $|g-2|$ are $.493,.479,.393,.431$ in chart order $3,4,5,6$. In particular all divisions are justified.
+
+For the first test, take $n=1664$ real Chebyshev zeros in spin. Enclose $f_0$ there by the positive Gauss integrals of Section~\ref{integral} with the final panel restricted as in Section~\ref{partialpower}. For $\mathcal P_\star$ use the series exported by \fn{export_power.py}. Its tested tail is below $10^{-26}$ before rounding to multiples of $2^{-128}$. Including rounding and quadrature, an allowance of $10^{-26}$ on $f_0$ suffices, since the power is halved.
+
+On the larger spin ellipse of each respective power computation, of parameter $r=1.16,1.10,1.08,1.10$, use $A=10000$ as a bound for $f_0$ by the integrand bound $5000$. For the first $536$ coefficients of the cosine transform, add $4Ar^{-n}/(1-1/r)$ per coefficient for aliasing. Sum moduli with weight $R^j$, adding $2A(R/r)^{536}/(1-R/r)$ for the rest. The four results are below $.0038$. This establishes \eqref{meddisk}.
+
+The map $y\mapsto y-f(y)/2$ sends the closed disk into its interior, since $.006/2+.51\cdot .007/2<.007$. It contracts by at most $.255$. Thus the trial root $\widehat y$ is holomorphic in spin on the ellipse, and is real for real spins. The three functions
+\begin{equation}
+  \widehat p=\widehat y^2,\qquad
+    \widehat t_o=\widehat p F_{o\star}(\widehat p),\qquad
+    \widehat t_i=\widehat p F_{i\star}(\widehat p)                  \label{medtrial}
+\end{equation}
+are also holomorphic and bounded in modulus by one.
+
+\subsection{Uniform polynomials for the median}
+At the $n$ zeros compute the Taylor coefficients of $g$ through degree $63$ in $z$ by series arithmetic. Integrate and add $f_0$. Five Newton steps on midpoints are used only to propose an argument $z_c$. Verify $|z_c|<.24$ and a residual of modulus below $8\cdot10^{-26}$ for the integrated polynomial including coefficient radii. By \eqref{meddisk} the omitted terms cost at most
+\[
+          .007\cdot2.51\cdot .24^{65}/(1-.24)<10^{-38}.
+\]
+Since $g>1.49$ on the real diameter, $|z_c-\widehat z|<10^{-23}$. Directly substitute this interval in the three expressions \eqref{medtrial}.
+
+For each function choose a polynomial $U$ of degree at most $127$ with Chebyshev coefficients rounded to multiples of $2^{-120}$. If $r_0$ bounds the largest discrepancy at the nodes, the uniform error is at most
+\[
+       2n r_0+(1+2n)\frac{2R^{-n}}{1-1/R}<7\cdot10^{-22}.
+\]
+Indeed interpolation on the zeros has sup norm at most $2n$ by the discrete cosine formula, and the second term bounds its error on the tail after truncation at $n-1$. This test is repeated with the final rounded coefficients. The range check below puts $.653<\widehat p<.659$ with margin greater than $.0001$. In particular the real $\widehat y$ is always inside panel $30$.
+
+\pg{From the reference to the solution}
+At fixed real upper label the exact normalized integral relative to half power differs from $f$ by less than $1.5\cdot10^{-23}$ by the two partial-power error bounds of Section~\ref{partialpower}. For this step no data compression error is present. Evaluating on either side of $\widehat y$ at distance $2\cdot10^{-23}$ stays in the same real panel. The opposite signs imply
+\[
+           |\sqrt{p_{50}}-\widehat y|\le 2\cdot10^{-23}.
+\]
+Thus the label changes by less than $4\cdot10^{-23}$ and the trial end positions by less than $5.1\cdot10^{-23}$ by the bound on $w_{j\star}$. At a fixed such label the change in $D$ from trial to solution is bounded by
+$\sqrt{2/3}\,90\HH_V y^{-3/2}<10^{-24}$, integrating the trace slope error from the wall as in Section~\ref{collimation}. Since $t_D=s/h\le2$ here, all three rounded polynomials have uniform errors below $10^{-21}$ for the exact median observables. These polynomials are also exported to \fn{median3.json} through \fn{median6.json} for direct evaluation.
+
+\subsection{Localizing global extrema without differentiating the error}
+For $U,U',U''$ enclose the ranges on $1024$ equal real spin cells using the midpoint and $1/1024$ times the sum of moduli of the next derivative coefficients. The signs for the polynomials are as follows, with a single interior maximum denoted by $\cap$.
+\[
+\begin{array}{c|cccc}
+ \text{chart}&6&3&4&5\\ \hline
+ U_{p}' &+&+&\cap&-\\
+ U_{o}' &\cap&-&-&-\\
+ U_{i}' &-&-&-&-
+\end{array}
+\]
+Each $\cap$ case has $U''<-.0002$ throughout and opposite endpoint derivative signs. At a center $c$ found by $96$ bisections with strict signs, all cells with midpoint within $.1$ of $c$ have $U''<-.00045$. The maximizer of $U$ is within $2^{-95}$ of $c$. Thus outside $|\,\varpi-c\,|<4\cdot10^{-9}$ the drop from the maximum is at least
+\[
+ \tfrac12\cdot .00045(4\cdot10^{-9}-2^{-95})^2>2\cdot10^{-21}.
+\]
+For points farther away the same bound holds by monotonicity of $U$ on either side. The drop is greater than twice the uniform error, so this localizes every maximizer of the corresponding solution observable on the chart.
+
+Use the endpoint or critical value with that uniform error, adding $2^{-95}\sum |(U')_j|$ in the critical case. In every chart without the relevant interior maximum the upper bounds for the respective values are $.658244$ and $69.69^\circ$. Transforming the two critical brackets back to spin and using $\theta=\arccos(1-t)$ gives Theorem~\ref{halfsurface}. This argument proves statements about global maxima. The derivative signs in the table apply to the approximating polynomials.\hfill$\square$

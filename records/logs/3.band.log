@@ -1,0 +1,21 @@
+panel 30 spin,calls,sign,derivative 17 440 202 0
+panel 29 spin,calls,sign,derivative 15 248 72 37
+panel 28 spin,calls,sign,derivative 7 82 0 36
+panel 27 spin,calls,sign,derivative 3 34 0 16
+panel 26 spin,calls,sign,derivative 3 22 0 10
+panel 25 spin,calls,sign,derivative 1 9 0 5
+panel 24 spin,calls,sign,derivative 1 5 0 3
+panel 23 spin,calls,sign,derivative 3 38 0 18
+panel 22 spin,calls,sign,derivative 3 38 0 18
+panel 21 spin,calls,sign,derivative 3 34 0 16
+panel 20 spin,calls,sign,derivative 3 32 0 15
+panel 19 spin,calls,sign,derivative 3 32 0 15
+panel 18 spin,calls,sign,derivative 3 30 0 14
+panel 17 spin,calls,sign,derivative 3 30 0 14
+panel 16 spin,calls,sign,derivative 3 30 0 14
+panel 15 spin,calls,sign,derivative 3 30 0 14
+panel 14 spin,calls,sign,derivative 3 30 0 14
+panel 13 spin,calls,sign,derivative 3 30 0 14
+panel 12 spin,calls,sign,derivative 3 30 0 14
+panel 11 spin,calls,sign,derivative 3 30 0 14
+band slope test passed

@@ -1,0 +1,78 @@
+\section{The uniform exterior estimate}\label{Btrace}
+For a holomorphic $f$ at fixed label use
+\[
+       \langle f\rangle_y=\sup_{j,t_c}
+             \left(\int_{x\le ey/204}(y/A)|f|^2\dd\xi\right)^{1/2}
+\]
+with heights $|t_c|\le\sigma\le .0859375$. Write $\langle f\rangle_y^-$ for the same expression with $x\le ey/408$ and heights at most $\sigma-\delta_0$, where $0<\delta_0\le .02$, $\sigma-\delta_0>0$.
+
+\begin{lem}\label{Bcauchy}
+One has $\langle f'\rangle_y^-\le (2/\delta_0)\langle f\rangle_y$.
+\end{lem}
+\begin{proof}
+Use disks of radius $r_d=.96\delta_0$ about the points in the smaller supremum. They are inside the region for the larger one for each fixed $j$, since $H_j>.998$ and $|H'_j|<.0022$ there. By integration of the series on the disk,
+\[
+ |f'(\z_0)|^2\le\frac{2}{\pi r_d^4}
+                    \int_{|\z-\z_0|<r_d}|f(\z)|^2\dd^2\z .
+\]
+On such a disk the ratio of the $A$ weights is bounded by $1.1$ since $|\chi|<1.1$. Integrate in the center abscissa, then interchange integrations. Each point is counted on a set of abscissae of length at most $2r_d$. Its height parameter is within $1.01r_d$ of the initial $t_c$, and the Jacobian factor $H_j$ is at most one. This gives $8\cdot1.1\cdot1.01/(\pi r_d^2)$ for the squared constant.
+\end{proof}
+
+\begin{prop}\label{uniformB}
+With the hypotheses of Lemma~\ref{finite} up to height $\sigma$, on heights up to $\sigma-\delta_0$,
+\begin{equation}
+ \BB_X^o\le\frac{9\XX_X+11000\M_X+25 S_2+85 S_c+S_\infty}{\delta_0}.
+                                                             \label{Bgain}
+\end{equation}
+The quantities on the right refer to the larger region.
+\end{prop}
+\begin{proof}
+Write $M=\M_X$. Integrate $\Delta_X$ from the wall. At each intermediate label $y_s\ge y$ the exterior contains $x\le ey/204$. Therefore
+\[
+ \langle V_X^o\rangle_y\le
+ \sqrt y\left(\int_\ell^0 p(s)^{-1}\dd s\right)^{1/2}\XX_X
+ \le y^{-1/2}\XX_X,\qquad
+ \langle w\rangle_y^-\le 2\XX_X/\delta_0 .
+\]
+For $\Phi=-(\Pi-F_{\rm s})/(bp)$ the angular equation is
+\begin{align}
+ d_0\Delta_X&=-(\mathcal R_X^o)_1+J_0^o-(\pd_\z-\chi)J_2^o,\label{pr2}\\
+ (J_0^o,J_2^o)&=\int_{-\infty}^\ell e^{2(s-\ell)}
+                          (\Phi_0(s),y_s\Phi_2(s))\dd s.\notag
+\end{align}
+The integrals are holomorphic on the open exterior. This follows by locally uniform convergence from the bounds below, or from bounded scaled jets on slightly wider domains. We estimate \emph{before} taking the radial derivative.
+
+Here are three details of \eqref{Rlim} used in this argument. In the component of index zero the term $10^{-7}k_X^o$ can be omitted. In that of index one it can be replaced by $10^{-7}|\Delta_X|$. Indeed these losses came solely from $j_s-d_0$ and $P-d_2$. Finally the coarse estimate off the exterior improves in the last component to
+\[
+      |\Phi_2|\le (60 M+S_c)(1+\nu^2).
+\]
+Use $|(\omega_c)_X|\le1.005 M$, $|\omega_c|\le .0013$ by \eqref{referenceend}, $A\le 2.02/204$ and the first derivative bounds for $R_0,P$ in the proof of Lemma~\ref{errlim}.
+
+At fixed $x\le ey/204$ the portion of the integrals \eqref{pr2} with $y_s<204x/e$ has scalar majorant
+\[
+ \int_{-\infty}^{2\log(204x/e)}
+       e^{2(s-\ell)}(1+A^2/p(s))\dd s
+ \le .501(204x/e/y)^4 .
+\]
+Its $\langle\cdot\rangle_y$ norm is at most $2$ by $A\ge1.95x/e$. On the rest, the contribution to $\langle J_0^o\rangle_y$ is bounded by
+\[
+       (S_\infty+6M)\int_{-\infty}^{\ell}
+                e^{2(s-\ell)}\sqrt{y/y_s}\dd s
+            =\tfrac47(S_\infty+6M)
+\]
+using Minkowski's inequality and \eqref{nus}. For the contribution to $\langle J_2^o\rangle_y$ use Cauchy--Schwarz in $s$, with the square of $y_s$ accounted for in the measure of $\XX$. This gives
+$\tfrac12\sqrt y\,((.29+10^{-6})\XX_X+7M+S_2)$.
+Combining gives
+\[
+ \langle J_0^o\rangle_y\le S_\infty+12100M+2S_c,\quad
+ \langle J_2^o\rangle_y\le .15\XX_X+125M+.5 S_2+2S_c .
+\]
+Now use Lemma~\ref{Bcauchy} on the \emph{whole} $J_2^o$. The two pieces separated for estimates need not be analytic. Since $d_0>.06$ and the small multiple of $|\Delta_X|$ can be moved to the left pointwise, we obtain
+\[
+ \langle\Delta_X\rangle_y^-
+ \le18\left(2S_\infty+12200M+2S_c+
+      (2.2/\delta_0)(.15\XX_X+125M+.5 S_2+2S_c)\right).
+\]
+For the transition $ey/408\le x\le ey/204$ use $k_X^o\le3 M$ and $\int y/A\dd\xi\le110$. Adding these bounds and using $\delta_0\le.02$ gives \eqref{Bgain}.
+\end{proof}
+

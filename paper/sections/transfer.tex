@@ -1,0 +1,208 @@
+\section{Differentiating the enclosure}\label{transfer}
+A small uniform error in an observable can locate a crossing without determining its multiplicity. We bound derivatives of the error using the same continuum inverse as in the existence proof. This step does not require an inverse for a discretization.
+
+Use the increasing spin coordinate $\varpi\in[-1,1]$ given by
+\begin{equation}
+ u_s=7\varpi/20,\quad g_s=71/200,\qquad
+ b=b(\varpi)=\frac{g_s(1+u_s)}{1-u_s+g_s(1+u_s)}.
+                                                               \label{spinparam}
+\end{equation}
+Throughout this section $V=V_\infty$ is the \emph{difference} of the exact and reference states, including slopes, and $V_j=\pd_\varpi^j V$ at fixed $(\z,\ell)$. We differentiate at a real center $\varpi$ and keep all integration contours and norms fixed at this center. A subscript $\delta$ on a coefficient or reference denotes evaluation at $\varpi+\delta$. Use the transported maps
+\begin{align}
+ \Phi_\delta(B)&=\frac{\al}{\al_\delta}
+   \left[\Gamma_\delta(D_{\star,\delta}+B)-
+                            \Gamma_\delta(D_{\star,\delta})\right],\notag\\
+ g_\delta&=\al\al_\delta r_{D,\delta}.
+                                                               \label{transport}
+\end{align}
+Here $r_{D,\delta}$ is the reference residual. Use either gradient consistently, writing $\Phi_\delta^*$ for the version after null subtraction. The multiplier $\al/\al_\delta$ keeps the integration by parts measure fixed, including for the radial flux. The reference depends polynomially on $\varpi$ in its coefficient array. We complexify \emph{only} the reference and the explicit coefficients of the equation. The interval endpoints have neighborhoods on which the exact field is real analytic by Section~\ref{analytic}.
+
+\begin{prop}\label{transferprop}
+At every center in \eqref{spinparam} the following estimates hold at $\tau=.0529$ for $V_1$ and at $\tau=.047275$ for $V_2$,
+\begin{equation}
+  \HH_{V_1}<8.1\cdot10^{-17},\qquad
+  \HH_{V_2}<2.3\cdot10^{-6}.
+                                                               \label{spinH}
+\end{equation}
+On $S_{.047275}$ one has $\M_{V_1}<1.5\cdot10^{-4}$. The limiting axial value $u_{V_1}(\z,-\infty)$ has modulus below $3.4\cdot10^{-6}$ there. This last estimate also holds at the outer trace.
+\end{prop}
+
+\subsection{Elementary bounds for a displaced reference}
+Use $|\delta|\le.01$, $|\im\z|\le.0532$. Every numerical coefficient mass used in this argument is checked in Section~\ref{masschecks}. Write $X_r=r_+/r$, $v_r=X_r^{1/8}$ for the radial coordinates of the trial in Section~\ref{atlas}. For the displaced reference we have
+\begin{gather}
+ |F_\delta-F|,\ |w_{t,\delta}-w_t|<.008,\qquad
+ |q_\delta-q|,\ |q_{j,\delta}-q_j|<.045,\notag\\
+ |\al_\delta/\al-1|<.012,\quad |z_\delta-z|<.013,\quad
+ |\be_\delta-\be|<.0053,\quad
+ |C_\delta|\le\min(.198,2.3 A).                               \label{move}
+\end{gather}
+The respective undisplaced entries here are reference values. These particular estimates also hold with any fixed addition $s_1 V$ to the displaced reference, $0\le s_1\le1$, except that the last entry then has the additional change $u'_{s_1 V}+\be'_\delta\delta t$. For that assertion use $S_{.0529}$ with its full radial interior and the derivative bounds on $V$ there. Indeed on this smaller variable strip $\sn{u'_V}_\infty\le 8\M_V/(.28\cdot.000225)$.
+
+Here is a verification. One has $|b'(\varpi+\delta)|<.20$, $|b_\delta-b|<.002$, where only here a prime on $b$ means a spin derivative. Use the identities
+\begin{align*}
+ \pd_b\log X_r&=(1-X_r)/(1-b),&
+    \pd_b\arccos(2v_r-1)
+   &=-\frac{\sqrt{v_r(1-v_r)}}{8(1-b)}
+                        \sum_{j=0}^7v_r^j ,\\
+ z&=(1+b)X_r^2/(1+b X_r^2),&
+ \al&=\tfrac14(1-b^2)\sinh\z\,X_r^2/(1+bX_r^2).
+\end{align*}
+At the real spin $|\im\arccos(2v_r-1)|\le .357|\im\z|$ by the radial derivative estimate in Section~\ref{meshproof}. For complex spin the modulus of the displayed $b$ derivative is below $.90$ while the ellipse parameter is at most $1.035$. This follows by the ellipse semiaxes, using $|v_r(1-v_r)|\le .251$. Hence the imaginary angle has modulus below $.021$ by continuation. In particular $|X_r|\le1.002$. Also $|1-X_r|\le1.01$ and $\re X_r^2\ge0$. For these last facts start at real spin with $|\arg X_r|\le.0532$ and integrate $\pd_b\log X_r$. The logarithmic derivatives of $z,\al$ and ordinary derivative of $\be=bX_r^2/(1+bX_r^2)$ now have moduli at most $5.6,5.8,2.6$, respectively. This proves the metric parts of \eqref{move}. Use $|\be_\delta'|\le.97 A$ from $\be'=-2r\be\al$ and $r\be=a^2/r\,(1+bX_r^2)^{-1}$ or by the relative change from $|r\be|<.45$.
+
+The trial has $F=1+b(u_r+X_r^2 V_r)$, $w_t=1+b(w_r+X_r^2 W_r)$, $B_r=(2+\pd_{\log X_r})V_r$, $B_w=(2+\pd_{\log X_r})W_r$. The spin ellipse of parameter $1.16$ contains the disks in use. At fixed $v_r$ use mass bounds with that parameter in spin and $1.035$ in radius, including the corresponding first spin derivatives,
+\begin{center}
+\begin{tabular}{c|cccccc}
+& $u_r,w_r$ & $X_r^2 V_r$ & $X_r^2 W_r$ & $X_r^2 B_r$ & $X_r^2 B_w$ & $X_r B_r$\\\hline
+values & .16 & 1.14 & 1.14 & 1.25 & 1.85 & 1.85\\
+derivatives & .05 & .16 & .33 & & & .32
+\end{tabular}
+\end{center}
+Since $|\pd_\varpi\log X_r|<.36$, the full derivative of either $F$ or $w_t$ is bounded by $.20\cdot1.30+.427(.05+.33+.36\cdot1.85)<.71$. Thus in particular the changes in $S,h$ are below $.0162,.011$. Use $q=w_t h/S$ and \eqref{regular} for the slope bound. For the radial coefficient use
+\[
+ C=-\frac{h}{S}\frac{b(1+bX_r^2)\al}{h_0}\, X_r B_r.
+\]
+The prefactor has modulus at most $1.24 A$, with relative change below $.08$. For $X_r B_r$ the extra change from moving in radial angle costs at most $.0018\cdot1.85/.012$ by Cauchy's estimate in the remaining radial ellipse. Hence $|C_\delta|<.10+.08\cdot.10+1.24\cdot.219(.0032+.0018\cdot1.85/.012)<.198$. The small addition in the statement follows by the elementary partials as for \eqref{signed}.
+
+\subsection{Two estimates for transported variations}\label{movehess}
+Let $\Pi_{\delta,X}$ denote the derivative of $\Phi_\delta$ at $s_1V$ in any direction $X$. Use the center weights. Then
+\begin{equation}
+                  \N(\Pi_{\delta,X})\le5\cdot10^5\HH_X.
+                                                               \label{mixedH}
+\end{equation}
+For this bound use the original gradient. With the starred convention we also have on $S_{.0529}$, for $M=2\cdot10^{-15}$,
+\begin{align}
+  |(\Phi_\delta^*(V))_j|&\le2600\gamma^2 M y^{1/4},
+                                                  &&j=0,1,\notag\\
+  (\Phi_\delta^*(V))_2&=\al^2 f_0+(bp/16) f_1,\qquad
+                   |f_j|\le400 M y^{1/4}.                     \label{mixedM}
+\end{align}
+Here the $f_j$ are odd and holomorphic in radius.
+
+
+\begin{proof}[Verification of \eqref{mixedH}--\eqref{mixedM}]
+For the displaced states, including the increment $s_1 V$, one may use
+\[
+ \begin{gathered}
+ |s|,|1-t|\le1.02,\quad |2-t|^{-1}, |S|^{-1}\le1.054,\quad
+ |S|\le2.07,\quad |h|^{-1}\le1.50,\quad |G|\le2.55,\\
+ |q|,|q_j|\le1.13,\qquad |q|^{-1}\le2.25,\qquad
+ |O|,|1/2-O|\le.296,\qquad |\la|\le.556,\qquad |\mu|\le.355.
+ \end{gathered}
+\]
+Indeed the change in $O$ is at most $.045/(2\cdot.90)$ by cross multiplication, using the real positive initial slopes. For $t_{DD}$ use $2s(1-t)/h^3$ with $|s|+|1-t|^2\le1.08$. One gets the following majorants on the moduli of the functions or their derivatives of indicated order,
+\begin{center}
+\begin{tabular}{c|rrr}
+&0&1&2\\\hline
+$B_0$ &&&48\\
+$B_1$ &&&102\\
+$R_j$ &12&130&1340\\
+$1/S$ &1.054&3.3&20\\
+$L_1$ &&23&\\
+$J_s$ &32&155&\\
+$J_r$ &&290&
+\end{tabular}
+\end{center}
+The $B_0,R_0$ entries for partials involving a slope again carry a factor $p$. To reproduce the table apply the rules of Section~\ref{variation} using $|\be|\le.322$, $|ad|\le.61$, $|t_D|\le1.55$, $|t_{DD}|\le3.6$, $|\zz_\delta^{\rm c}|_1\le1.18$ for $\zz_\delta^{\rm c}=(1-z_\delta,z_\delta)$. The geometric series for $O,\la$ have coefficient ratios bounded by $1.112$. The auxiliary script \fn{analytic/sensitivity.py} uses rational arithmetic. For the factors $(\al_\delta/\al)$ and $(b_\delta/b)\al/\al_\delta$ multiplying the $Z^2$ and $Y^2$ parts use $1.04$ throughout.
+
+First consider the energy. By \eqref{Eineq} and \eqref{hgain}, in units of $\HH_X$,
+\begin{align*}
+ \nz{ZY\Sigma_E}{d}&\le158,&
+ \nz{Z^2 b_X}{d}&\le528,&
+ \nz{Y^2 Z a_X}{d}&\le347,\\
+ \nz{Y^2 Z (|v|+\Sigma_E)}{d}&\le330,&
+ \nz{k_X}{d}&\le5.2,&
+ \nz{Y^2 k_V a_X}{d}&<.00001.
+\end{align*}
+Use \eqref{prod1}, $|v|\le|v-R_E E|+1.06Y^2\Sigma_E$ and the same bound on $1.06Y+p/Y$ as in Lemma~\ref{prod}. The two static $B_0$ entries cost at most $96\cdot528$ before the factor $1.04$.
+
+For $L_1$ use the direct bound $23(|v|+\Sigma_E)$ where $Z\ge.04$. Everywhere on the contours
+\begin{align*}
+ |q-\zz_\delta^{\rm c}\qb|&\le4.2Z+k_V,\qquad
+ |(\zz_\delta^{\rm c}-R_E)E|\le2.3Z\Sigma_E,\qquad
+ |z_\delta(1-z_\delta)|\le .85 Z^2 .
+\end{align*}
+For the last inequality use the identity in the proof of Lemma~\ref{twovar} with the displaced metric and \eqref{move}. For the others first use $Z\ge.036$ off the exterior. The change in $q-r_z\qb$ at the reference costs at most $.045(1+1.18)+.013\cdot.568$, and that in the linear row $r_z$ at most $.013$ per entry. On the exterior use $|X_{r,\delta}|\le 1.9A$, $|z_\delta|\le5A^2$ and $|V_r|,|W_r|<28$ from the coefficient sums. Thus the reference $|q_\delta-q_{o,\delta}|<230 A^2$ there by $q_\delta=w_{t,\delta}(1/S_\delta-p\be_\delta)$. For the second inequality use also $|z|\le4.5A^2$. In particular on $Z<.04$, differentiation of \eqref{loadcancel} costs at most
+\[
+ 32 k_X+74 Z\Sigma_E+
+           (662 Z+155 k_V)(|v|+\Sigma_E).
+\]
+This also covers the direct bound for $Z\ge.04$. Multiplying by $Y^2$ and taking norms costs less than $2.4\cdot10^5$ in the stated units.
+
+For $\omega_c$ on the displaced state,
+\[
+ |\omega_c|\le\min(.20y,.67Z+k_V),\quad
+ |\omega_D|\le\min(.36y,.43 Z),\quad
+ |\omega_{DD}|\le\min(.83y,1.05 Z).
+\]
+These follow from \eqref{move} and $A\le.274 Z$, using $|\delta t|\le 4p|u_V|$ for the perturbation from the displaced reference. In the three components from $R_j\omega_c^2/2$ the sum of the differentiated bounds is at most
+\[
+ 446|\omega_c|\,b_{X,j}+70|w+\omega_D u|+3Z|u|,\qquad
+                    b_{X,0}=b_X,\quad b_{X,1}=a_X .
+\]
+For example the first coefficient covers $1340\cdot .2+130\cdot .36+130$. Apply the first bound on $|\omega_c|$ to the $Z^2$ term, the second to the $Y^2$ term. This gives less than $1.6\cdot10^5$ in norm. Including the common factor $1.04$ proves \eqref{mixedH}.
+
+For \eqref{mixedM} average the derivative with $X=V$. The displaced reference obeys $|q_\delta-1/2|\le\min(6p,.64)$, using
+\[
+ q-\tfrac12=p\{(F_p+F^2/2)/S-\be w_t\}
+\]
+and the displaced $F_p$ mass in Section~\ref{masschecks}. Thus also at the perturbed state $|q-1/2|\le .90 y^{1/4}$. With $N$ from \eqref{pressure0}, one can take $|N|,|N'|\le 3 y^{1/4},11 y^{1/4}$ respectively, and $|N''|\le12$. Each differentiated component from $N/S$ costs at most $530 M y^{1/4}$, and each from $p B_1$ costs $102\cdot11 M y^{1/4}$. In the same units the direct $L_1$ costs $69$. In the quadratic terms $|\omega_{c,V}|\le3.88 M y^{1/4}$. The first two components each cost less than $540$, and the radial one costs at most $130\cdot11\cdot .20+12\cdot3.88$. Summing with the factor $1.04$ gives \eqref{mixedM}.
+\end{proof}
+
+
+\subsection{The differentiated problems}
+\begin{proof}[Proof of Proposition~\ref{transferprop}]
+For the reference source alone the residual certificate of Section~\ref{spinres} gives, for $|\delta|\le10^{-5}$,
+\begin{equation}
+        \N((g_\delta,0,0))\le10^{-28},\qquad
+       |g_\delta|\le10^{-17}\gamma^2 y^{1/4}
+                         \quad\text{on }S_{.0529}.             \label{gcomplex}
+\end{equation}
+In particular for its first and second spin derivatives we use $10^{-23},2\cdot10^{-18}$ in the energy estimate.
+
+For notation write $g^{[j]},\Phi^{[j]}$ for $\pd_\delta^j$ at zero, and $D_B$ for state differentiation. Differentiating the equation with residual represented by $(g_\delta,0,0)+\Phi_\delta(V(\varpi+\delta))$ gives the same linearization at the exact solution twice. The negatives of the respective weak sources are
+\begin{align*}
+ &(g^{[1]},0,0)+\Phi^{[1]}(V),\\
+ &(g^{[2]},0,0)+\Phi^{[2]}(V)
+             +2 D_B\Phi^{[1]}(V)[V_1]+\Gamma''[V_1,V_1].
+\end{align*}
+This holds for tests with compact support, hence for the holomorphic equations. One may differentiate piecewise or with distributions. The reference and its parameter derivatives are $C^1$ across the fixed angular interfaces, so there is no extra interface source.
+
+We justify the regularity for applying the estimates. The positive spaces hold by the analytic implicit function argument on a slightly larger domain, and piecewise for the trial. The inner trace and wall follow by differentiation. At infinity the equality of the signed trace persists because the difference quotients for the solution and its slopes converge uniformly in radius. The exterior energy for each linear equation follows in turn from Lemma~\ref{finite}. Indeed the reference source, divided by $bp$, is bounded by a constant times $\nu^2$ on the exterior, by \eqref{gcomplex} in its stronger form with $A^2$ in place of $\gamma^2$. In the unstarred convention the exterior bounds in the proof of \eqref{mixedH} apply for all intervening heights. After dividing by $bp$ the displaced first variation costs at most
+\[
+         C_1\{(\nu+k_V^o)\M_X+k_X^o\}
+\]
+there, with a uniform finite $C_1$. This follows directly from the load cancellation and the quadratic terms above using $Z\le11\nu$ and the small-$x$ estimate on $q_\delta-q_{o,\delta}$. The same type of bound holds after the spin derivatives by Cauchy. Apply this first with $X=V$, then also with $X=V_1$. For $\Gamma''[V_1,V_1]$ the product calculation in \eqref{Srem} at the exact solution gives finite $S_2$ since $\M_{V_1},\XX_{V_1}$ are finite. These arguments prove finiteness before the energy estimates are used.
+
+At our fixed height $\tau=.0529$, \eqref{tinyjet} follows by Cauchy on radii $.28(.053125-.0529)$ with \eqref{realbound}. By \eqref{mixedH} and Cauchy in the parameter on radius $.01$,
+\[
+ \HH_{V_1}\le265(10^{-23}+5\cdot10^7\HH_V)
+                       <8.1\cdot10^{-17}.
+\]
+For the pointwise bound use the starred convention and $\eta=.005$. The first two terms in \eqref{AP} sum to at most
+$10^{-12}+2\cdot2600\cdot100 M<1.05\cdot10^{-9}$.
+For the last use \eqref{mixedM}, Cauchy on the two disks of parameter radius $.01$ and radial radius $.28\eta$, and the oddness argument of Section~\ref{pressure}. The contribution before taking the supremum is at most
+\[
+             y\cdot 40000 M\max(1/(.28\eta)+30,2.02/(.28\eta))
+                                   <1.3\cdot10^{-7}y .
+\]
+Equation~\eqref{Mgain} gives $\M_{V_1}<1.5\cdot10^{-4}$ on $S_{.047275}$. In particular the same bound holds for $\M_v$ in the proof, which omits $w$ but uses the height $.0479$.
+
+The estimate for the second spin derivative uses the first derivative bounds on a common contour pair. In the energy bound just proved one can lower $\tau$ to $.047275$, since the hypotheses hold there too. At this lower height use \eqref{second} and \eqref{prod1} to bound the last source by $3.4\cdot10^7 \M_{V_1}\HH_{V_1}$, as in \eqref{quadN}. In particular
+\[
+ \HH_{V_2}\le265\left(2\cdot10^{-18}+
+ 10^{10}\HH_V+
+        (10^8+3.4\cdot10^7\M_{V_1})\HH_{V_1}\right)
+                  <2.3\cdot10^{-6}.
+\]
+We take the $V_2$ estimate at height $.047275$.
+
+For the last conclusion retain the factor $y^{1/2}$ in the proof of \eqref{Mgain}. The part multiplying $\HH_{V_1}$ in the estimate of $|\mK v+\mB E|$ gains that factor in place of $y^{1/4}$, since $p|u|,p|u'|\le y^{1/2}\max(T_0,T_1)$. Keep also the extra $y$ in the last source bound. Solving the end and contour rows as before gives, throughout $S_{.047275}$,
+\[
+ |v_{V_1}|\le177\left(
+   1.2\cdot10^4\eta^{-5/2}\HH_{V_1}y^{1/2}
+                  +1.06\cdot10^{-9}y^{1/4}
+                  +1.3\cdot10^{-7}y^{5/4}\right).
+\]
+Here $1.01\cdot10^5 M\M_v$ is included in the middle coefficient. Set $y_0=3\cdot10^{-5}$. At that label $|u_{V_1}|$ is at most $130\eta^{-1/2}\HH_{V_1}y_0^{-3/2}$ by \eqref{traceineq}. Integrate the last display from zero to $y_0$ with $\dd\ell=2\dd y/y$. The sum is below $3.4\cdot10^{-6}$. At the outer trace one can either use the same estimates by limits or use $[E_o]$ from \eqref{Eineq} at the initial label and the same row bound for $E_o$. The axial limit maps are bounded in the positive spaces, so their spin derivatives equal the corresponding limits.
+\end{proof}
+

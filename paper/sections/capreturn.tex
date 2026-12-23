@@ -1,0 +1,318 @@
+\clearpage
+\section{Counting the half-speed lines}\label{return}
+The direction of the crossing matters. Control of the values of the angular velocity, however precise, would still allow many very close roots. We first prove a positive derivative at any root very near the pole, even if the spin is arbitrarily close to $a_c$.
+
+\subsection{An identity at a return}\label{firstreturn}
+Here and in the following subsection take the spin interval \eqref{spinparam}, $b\ge .37$, $0<p\le p_c=2^{-40}$ and $L_a(p)=0$. Thus $O=1/4$ and $q_i=q_o=q_e$. Use the pressures $H_{\rm a}=\Gamma_1^*/(p\al^2)$ of Section~\ref{capfront}. In this section $q_i,q_o$ still refer to the two ends. Write $q(\z_j)$ for the bulk slopes at the light surfaces. Put
+\[
+   T=\chi+\frac{r\al z}{\mu},\qquad
+   U=\frac{2\mu^2}{q}\left\{\frac{(2-c)(1-t)}{ch}
+                       +\frac{s}{h^2}T C\right\}.
+\]
+At either light surface $U=(V G_s C-k_D)/(bq)$ by \eqref{coeffwall}. By \eqref{wallR} the sign of $\dot L_a$ is the sign of $U_i-U_o$. The identity preceding \eqref{outeracc} applies also at the inner zero after squaring. It gives $16q_e^2\mu^2=c^2h/[4(1-t-hsH_{\rm a}/2)]$. Hence, with all variables evaluated at the root in question,
+\begin{equation}
+ 32q_e^3 U=\frac{q_e}{q}
+ \left(1+\frac{-(1-c)^2(1-t)+s\{h H_{\rm a}/2+(c^2/h)T C\}}
+                    {1-t-hsH_{\rm a}/2}\right).              \label{retcompare}
+\end{equation}
+The leading order cancels on the right, and at the inner end the two terms in braces cancel to leading order as well.
+
+To keep track of the pressure, denote by $u$ the running flux in the integral up to $p$, by $D_r$ differentiation in $\z$, and set
+\[
+ d_u=\frac{bu}{16\al^2},\qquad
+ Z_u=\frac{\Gamma_0^*(u)}{u\al^2},\qquad
+ f_j(u)=R_j(u) C(u) \quad (j=0,1).
+\]
+These symbols are local to the pressure calculation. At a fixed radius \eqref{presscap} reads
+\begin{equation}
+  H_{\rm a}=\int_0^p\frac{u\,\dd u}{p^2}
+     \{ Z_u-(D_r+\chi) f_0(u)-d_u(D_r-\chi)f_1(u)\}.
+                                                               \label{retpress}
+\end{equation}
+In particular this formula differentiates radially at fixed flux using only radial derivatives of the state.
+
+\pg{Inner zero}
+We claim $32q_e^3 U_i>1-21000p^2$. Here $1-z=O(p)$, $\z_i<1.65y$, $d_u\le1.05$. Indeed $\K$ is positive at $\z=.001$ and $\al/\z>.1437$ below it. Use $1-z\le12 A^2$, $|\mu|\le.25$, $.969<S<2.041$, $|c-1|\le.31p$ at the return and $A^2=b\mu^2 p S/c^2$. At this radius $|\z\chi-1|\le3\z^2$.
+
+On $|\z|\le.04$ use \eqref{qincap}, $|\al/\z|<.161$, $|C/\z|<.12$, $|R_0|<2.01$, $|R_1|<4.3$. The second and third follow from $b\ge.37$ and the bound on $C/\al$ in Section~\ref{capfront}. The functions $f_j/\z$ are even, with bounds $.25,.52$. Expanding on that circle gives at $\z_i$
+\[
+ |(D_r+\chi)f_0(u)-4 C_1(u)|<1800p,\qquad
+          |(D_r-\chi)f_1(u)|<1900p .
+\]
+For detail, on terms of degree $2k$ of $f_j/\z$ the factors from $D_r\pm1/\z$ on $f_j$ are $2k+2$ or $2k$. The sums from $k=1$ cost at most $4.01$ and $2.01$ times the respective bounds times $1.65^2p/.04^2$. Allow also $3\z_i^2$ times the bounds and $|R_0(0,u)-2|\le30u$. In the same way $|\chi C(p)-C_1(p)|<210p$ and $|q(\z_i)-q_e|<6810p^2$.
+
+We have $|Z_u|\le450p$ by the neutral term $14\cdot 4^2 u$, $|(B_1)_D|\le100u$, and the two radial quadratic terms, with $|C|\le.12\z_i$, $|C_D|\le3u A$ and $d_u\le1.05$. Moreover
+\[
+                    |C_1(p)-C_1(u)|\le5001(p-u).
+\]
+Indeed $C_1=D''(0)-\be''(0)(1-t_i)$ and $|q''(0,u)|\le5000u$. Therefore
+\[
+ |H_{\rm a}/2+\chi C(p)|\le
+      \left(\frac{450+1800+1.05\cdot1900}{4}
+                   +5001/3+210\right)p.
+\]
+The braces of \eqref{retcompare} have modulus below $3200p$, using $|1-h|<p$, $|1-c|\le.31p$, $|r\al z C/\mu|<2p$. Substituting in \eqref{retcompare} with $q>.4999$ proves the claim.
+
+
+\pg{Outer zero}
+Here a radial derivative of the pressure decides the sign. Let $X_c=\exp(-\z_o)/e$ as in Section~\ref{capfront}. For all the labels in \eqref{retpress}, at the center, we may add to \eqref{sharpc} the estimate
+\begin{equation}
+                         |C''|\le1.30 X_c .                  \label{thirdC}
+\end{equation}
+For $X_c\le2\cdot10^{-9}$ apply the third derivative estimate on the disk of radius $.02$ to $D-D_o$. It costs $6\cdot1.7\cdot10^{-6}/.02^3=1.275$ in units of $X_c$. On this disk $|\be'(1-t)|\le14X_c^2$, so two more derivatives of this term cost $70000X_c^2$. For larger $X_c$ the change in $D'''$ from the trial has bound $6\cdot1.6\cdot10^{-14}/.045^3$. The trial itself has $|C_\star|\le60 X_c^2$ on the disk of radius $.04$ by \eqref{referenceend}. These prove \eqref{thirdC}.
+
+At $\z_o$ we have
+\begin{equation}
+                 |D_r H_{\rm a}|<.061 y .                    \label{HaD}
+\end{equation}
+To verify this claim differentiate \eqref{retpress} with the label and loads fixed. In the radial terms the coefficients of $C'',C',C$, up to a common sign, are
+\begin{align*}
+ &R_0+d_u R_1,\\
+ &2R_0'+\chi R_0+d_u(2R_1'-3\chi R_1),\\
+ &R_0''+\chi R_0'+\chi'R_0+d_u\{R_1''-3\chi R_1'+(2\chi^2-\chi')R_1\}.
+\end{align*}
+We used $d_u'=-2\chi d_u$. Their absolute bounds after integration against $u\,\dd u/p^2$ are $.334,3.1,1.5$, respectively. In the first use the cancellation
+\[
+ |R_0+d_u R_1|\le2(1-u/p)+.0001
+\]
+from $R_0=2+O(p)$, $R_1=-16\mu^2 G/q$ and $d_p=c(p)^2/(16\mu(p)^2 S(p))$. More explicitly, here $|R_0-2|,|d_p R_1+2|<10^{-6}$, $d_p<.57$, $|\chi|<1.00001$, $|\chi'|<10^{-5}$. Each of $R_j',R_j''$ costs below $.01$ at the center. On a disk of radius $.04$ the differences $R_0-2,R_1+4f_o$ are bounded by $10^{-6}$ by \eqref{smallouterq}, \eqref{farcl}, $|F_o-f_o|<10^{-10}$, $|q_j-1/2|\le4p$ and \eqref{osroot}. This gives the derivative bounds by Cauchy.
+
+In $Z_u$ the static terms are bounded by $110u$ on that disk as in the proof of \eqref{doref}, hence their derivatives by $2750u$. The remaining terms are
+\[
+ \tfrac12\{(R_0)_D+d_u(R_1)_D\} C^2+
+                         (R_0+d_u R_1) C C_D .
+\]
+Their derivative costs less than $10p$ by \eqref{sharpc}, $|C_D|\le10u A^2$, and the bounds $90,2300$ for $(R_j)_D$ and its radial derivative. For $C_D=\be' s/h$ one may use $|C_D'|\le 50u A^2$ at the center. Consequently the sum in \eqref{HaD} is bounded by
+\[
+ ( .334\cdot1.30+3.1\cdot.011+1.5\cdot.00020)X_c+
+                                      1000p<.061y .
+\]
+
+It remains to get the bulk slope at the zero. Put $P_e=N'(q_e)/(p S)+(B_1)_q(q_e)-b T_z/(8 q_e^2)$, where $T_z=z(1-z)/\al^2$. This expression is the pressure with $q$ replaced by the common end slope and the radial kinetic term omitted. In a neighborhood of the zero,
+\[
+ H_{\rm a}= P_e-\frac{k}{2\al^2}
+                       \left(\frac{\RR}{q^2}-\frac{1}{q_e^2}\right),
+             \qquad k=\K/p .
+\]
+This follows also by differentiating \eqref{null} in the slope. At the outer zero the first two terms of $D_r P_e$ have combined modulus less than $.001 y$. Use $|N'(q_e)|/p<2.2$, $|S'|\le 4.1 |C|$, $|t'|\le2.05 p |C|$, $|\be'|\le3 A^2$ in the formula for $(B_1)_q$. The remaining term has derivative
+\[
+        -\frac{b T_z'}{8 q_e^2}
+                =\frac{ad\, A}{2 q_e^2}\frac{R}{(r-r_-)^2}
+                              > .214 y .
+\]
+Indeed $ad>.540$, $A>.20y$ by $\K=0$ and $F>.899$, and $q_e<.500001$. We also have
+\[
+       k'=V+k_D C<0,\qquad \frac{2\al^2}{-k'}>.999s .
+\]
+Use $V=2\al^2 c^2 T/s$, $|T+1|<10^{-5}$ and \eqref{sharpc}. Subtraction after radial differentiation therefore gives
+\[
+       \frac{1}{q_e^2}-\frac{\RR}{q^2}
+              >.999 s\cdot.152y>.270 p y .
+\]
+Since $\RR\ge1$, $q>q_e\ge1/2$ here, this implies $q_e/q<1-.033p y$. Finally $|H_{\rm a}|<.003y$ by Section~\ref{capfront} and $|C|\le.00020 X_c$. The fraction in parentheses in \eqref{retcompare} costs less than $.0033 p y$. We conclude that
+\[
+        32q_e^3 U_o<1-.029p y<1-21000 p^2<32q_e^3 U_i .
+\]
+This proves $\dot L_a>0$ at every such zero. The argument applies all the way to the polar limit, independently of the number of zeros or their separation.
+
+
+\subsection{Transferring a slope at a moving zero}\label{bandproof}
+For larger fluxes we need an a posteriori bound on a derivative of the loads. The derivative is angular. We only have a continuous, piecewise differentiable slope of the trial. Use either one-sided equation at an interface. Throughout this subsection $b\ge.37$ and $L_a(p)=0$ at the point being tested. The radii at which we evaluate \emph{both} fields are the two true zeros of $k$. No estimate of the change in either radius is required.
+
+In formulas below $G_s=s/h^2$, $k=\K/p$ as in \eqref{anglek}, $V$ as in \eqref{coeffwall}. Put
+\begin{align*}
+ m_0&=\mu-(a/d)\al^2 c,\qquad A_0=\frac{m_0\RR}{2q^2},\qquad
+ J_c=\frac{(2-c)(1-t)}{c h},\\
+ U_0&=\frac{2\mu^2 J_c}q+
+       \left(\frac{2\al^2}b c^2\chi+2r\al z\mu s\right)\frac C{h^2 q},\\
+ D_0&=\frac{\RR_D}{2q}+\frac{\dot\RR}{2q^2}
+        +\left(1-\frac{\dot q}{q}\right)\frac{\RR}{q^2}
+                        -(\pd_\z-\chi)(G_s C/q).
+\end{align*}
+The exact off-root identity, with $\Ec$ the strong residual of the field being evaluated, is
+\begin{equation}
+ A_0\dot L_a+\la(\la+\dot\la)
+     =U_0+\frac{k}{b}\left(2J_c/q-D_0\right)+\frac{\Ec}{bp}.
+                                                               \label{bandidentity}
+\end{equation}
+Indeed in the Euler derivative of \eqref{anglek} keep also the terms proportional to $k$. The coefficient of $k$ in $\Ec$ is
+$\RR_D/(2Q)+\RR_p/(2Q^2)-\RR Q_p/Q^3-(\pd_\z-\chi)(G_s C/Q)=pD_0$.
+The two other static and radial terms give $(k_D-V G_s C)/Q$ as before. Use $\al^2 c^2/(b s)=\mu^2+k/b$ to obtain \eqref{bandidentity}. At either true zero the last two terms on the right disappear for the solution. It is important to keep their displayed combination when testing the trial.
+
+Write $\delta$ for exact minus trial in this argument, $M$ for the corresponding upper bound $2\cdot10^{-15},2.25\cdot10^{-15},5.1\cdot10^{-15}$ on the three intervals. For $p\ge 2^{-24}$ we shall use
+\begin{equation}
+ |\delta\dot L_a|/p\le (4\cdot10^7+200p^{-7/8})M .           \label{banderr}
+\end{equation}
+Here and below the transfer only needs real values and straight disks contained in the final domains.
+
+\pg{Reference terms}
+For all three intervals the real bounds $|(F_\star)_p|<2$ and $|(w_{t\star})_p|<5$ follow by the mass test of rows $21,22$ (zero based) in \fn{tables.py}. Use $q=w_t(1/S-\be p)$ and $S_p=2(1-t)F_p-F^2$ to get
+$|\dot q_\star|\le45p$, $|\dot L_{a\star}|\le50p$. Use $q>.49$, $.57<S<2.05$, $h>.54$, $G_s<3.4p$, $|C|<.17$, $c>.77$, $|\mu|\le.251$, also on the segment between the two states at these radii. At a true zero
+\[
+  \al^2/(bs)=\mu^2/c^2<.105,\qquad
+  |m_0|=|\mu|(1-ad\,zs/2)/c .
+\]
+From $|\mu|>.11$ the difference of the inner and outer $A_0$ on the solution is greater than $.065$. In fact the inner $|m_0|$ exceeds $.11\cdot.55$ and the outer exceeds $.11$, since $\mu<0$ there. Use $q<1.13$ and $\RR\ge1$.
+
+On the trial we have the estimate
+\begin{equation}
+                  |2J_c/q-D_0|<1000p .                     \label{zerocancel}
+\end{equation}
+Here are details of the constants. From $|\chi C|\le4$, $|1-c|\le.46p$, $t\le1.03p$ we have $|J_c-1|<8p$. The bound $|q-1/2|\le20p$ follows also by integrating the end expression in $F_p$ as in Section~\ref{beyond}, or by $q=F/S-\be p F+p F_p(1/S-\be p)$. Thus $|2J_c/q-\RR/q^2|<260p$. Use
+\[
+ \begin{gathered}
+ |C_D|\le.88p,\quad |\dot C|<13,\qquad
+  |(G_s)_D|<72p,\quad |\dot G_s|<39p,\quad |G_s'|<21p,\\
+ |\RR_D|<4p,\quad |\dot\RR|<17p,\qquad
+                  |(\pd_\z-\chi)(G_s C/q)|<150p .
+ \end{gathered}
+\]
+Indeed $t_D=s/h$, $t'=s C/h$, $\dot C=q'+\be' p w_t$ and $|\be'|<.23$. Cauchy on radius $.093$ gives $|q'|<12.2$, $|C'|<1.83$. For $\chi C$ use $|\al'|<1.44$ and $|C/\al|<2.56$. Differentiating $G_s=s/(1-\be s)^2$ gives the indicated bounds. With $\RR\le1.1$ these estimates imply \eqref{zerocancel}.
+
+\pg{Variation at fixed radii}
+Use $|\delta D|\le8M$, $|\delta q|\le M p^{1/8}$, $|\delta\mu|=|\delta O|\le.55M p^{1/8}$. The elementary bounds are
+\[
+\begin{array}{ll}
+ |\delta t|\le31pM,&|\delta s|\le62pM,\quad |\delta s|/s\le30 M,\\
+ |\delta h|\le28pM,&|\delta c|\le17pM,\quad |\delta J_c|\le360pM,\\
+ |\delta C|\le1100 M,&|\chi\delta C|\le 3.2\cdot10^5 M .
+\end{array}
+\]
+For the relative bound on $s$ use $(\log s)_D=2(1-t)/h$. For $C$ use the first two derivatives of $\delta D$ on real centers with disk radius $.0075$. At small $\z$ use oddness and $\z|\chi|\le1.02$ for $\z\le.05$, elsewhere $|\chi|\le23$. These give
+\[
+ |k_\star/b|\le12 M,\qquad |\delta A_0|\le1000M,\qquad
+ |\delta U_0|\le (1.2\cdot10^6 p+6p^{1/8})M .
+\]
+For the first inequality use the relative bound on $s$ with $\mu^2\le.0625$ at the zero. For $A_0$ use $|\delta G_s|<580pM$, $|\delta\RR|<1300pM$ and $|m_0|<.33$. In $U_0$ the first term costs $(94p+6p^{1/8})M$ since $J_c\le3$. For the second use $\al^2/b\le.216p$, $r\al<1$, $|1/(h^2q)|<7.1$, $|\delta(1/(h^2q))|<750M$. Its largest term is bounded by $.432\cdot7.1\cdot3.2\cdot10^5 p M$.
+
+Subtract \eqref{bandidentity} at the two radii for each state. The term in $\la$ cancels. Use $|\Ec_\star|/(bp)\le .216\cdot2\cdot10^{-18}p^{1/8}$. Thus \eqref{banderr} follows after division by the difference of the two $A_0$ on the solution.
+
+
+\subsection{The intervening small labels}
+For $2^{-40}\le p\le 2^{-24}$ on the first interval, still at a zero of $L_a$ with $b\ge.37$, we prove
+\begin{align}
+ \max(|\delta q_o|,|\delta q_i|)&\le 5\cdot10^{-11}p,\notag\\
+ \max_j|\delta q(\z_j)|&<3\cdot10^{-9}p,\qquad
+                    |\delta\dot L_a|<5\cdot10^{-9}p.          \label{returnsmall}
+\end{align}
+These are errors between the exact and trial fields at common arguments. Here is an explicit way of gaining the necessary power of $p$.
+
+\pg{Local residual}
+On the strip $|\im\z|\le.04$, \fn{proof/budget.py} checks on this range
+\[
+        |r_D(p)|,\qquad \frac1p\int_0^p|r_D(u)|\,\dd u
+                                            \ <2\cdot10^{-13}p
+\]
+for the trial. In \fn{measure.py} let $B_i$ be the supremum bound on $|r_D|/y^{1/4}$ for panel $i$ and set $C_i=r_d^{1/4}B_i$. Bound the average through the end of the first panel by $C_0$. On each subsequent one take the larger of the preceding average bound and $C_i$ for an interior point and use weights $1/4,3/4$ for the new endpoint. Use the lower flux endpoint for the bound on the right, checking panels $11$ through $18$.
+
+\pg{Small disks}
+The two actual roots satisfy
+\[
+   \z_i<1.66 y,\qquad \z_o>8,\qquad X_c=\exp(-\z_o)/e<.13 y .
+\]
+Use $\K$ positive at $.001$ and $8$, the bounds on $S$ and $\al$ from the preceding calculation and the outer metric formula, with $1.98 x_o<A<2.02 x_o$ for $x_o<.00084$. The latter follows from $A=e\sinh\z/R$ at real radii. At both real roots and on $|\z-\z_o|\le.018$, for every running label $u\le p$, use
+\[
+\begin{gathered}
+ |\al|^2/(bp)<.14,\quad
+ |q-1/2|,|q_j-1/2|\le 5u+2\cdot10^{-15}u^{1/8},\qquad
+ |R_0|<2.01,\quad |R_1|<4.3 .
+\end{gathered}
+\]
+In the outer disk $|\chi|<1.01$ by the explicit metric, so the change factor in $A^2$ is below $1.038$. Here $z$ and $\be$ are less than $10^{-7}$ in modulus. At the inner zero $|1-z|<10^{-7}$. In particular for these bounds and those below the two end slopes are within $4\cdot10^{-7}$ of $1/2$. Where needed one may take one-sided angular values. The disks of radius $.045$ about real points from $0$ to $\z_i$ and the disk of radius $.051$ about $\z_o$ are inside the final domain by \eqref{curves} and the two radius bounds.
+
+Write $E=(\delta q_o,\delta q_i)$ and $v=\delta q$. Form the row of first derivatives, at the exact solution,
+\[
+  M_0=\frac{k\RR}{b q^3},\qquad
+  M_j=\frac{\la^2}{q_o+q_i}
+                 -\frac{m_0\RR}{q^2}\pd_{q_j}O.
+\]
+This is the angular pressure row in units $bp$. On the two real roots and on the outer disk we claim
+\begin{equation}
+    | M_0 v+M_o E_o+M_i E_i |<2.3\cdot10^{-11}p .             \label{shrunk}
+\end{equation}
+Use the difference of \eqref{presscap}, including the averaged trial residual. By \eqref{pressure0} and \eqref{pressure1}, with $\gamma(u)^2/(bp)\le.203$, all terms except the radial one and the residual cost less than $3\cdot10^{-12}p$. Use $|\delta D|\le1.6\cdot10^{-14}$, $|(\delta D)'|\le5\cdot10^{-13}$ and $|v|,|E_j|\le 2\cdot10^{-15}u^{1/8}$. These pressure estimates only use the pointwise derivative bounds here. The slope row can be taken at the exact state by estimating its change along the segment back to the trial, with the same second derivative bound in \eqref{pressure1}. The residual costs less than $.14\cdot 2\cdot10^{-13}p$.
+
+For the radial term at each point in this calculation we use
+\[
+      |(\pd_\z\pm\chi)\delta(R_j C)|<1.8\cdot10^{-10}
+                  \qquad (j=0,1).
+\]
+For clarity, in the outer disk Cauchy at radius $.032$ gives $|\delta C|<5.1\cdot10^{-13}$, $|(\delta C)'|<3.2\cdot10^{-11}$. At the inner real points use $|(\delta C)'|\le1.61\cdot10^{-11}$, $|\delta C|\le1.61\cdot10^{-11}\z$, by radius $.045$ and oddness. The changes in $\be'(1-t)$ and its derivative are covered by the slack because $|\delta t|\le31u M$ and $t'=sC/h$. Use $|\delta R_j|\le2\cdot10^{-12}$ by the derivative table, $|(\delta R_j)'|\le1.1\cdot10^{-10}$ by Cauchy at radius $.019$. At all these points $|R_j'|\le2$, $|C|<10^{-4}$, $|C'|+|\chi C|<.6$. Indeed in the inner disk the bounds at the real points use $C/\z$ on radius $.04$ and $\be'(0)=0$. In the outer disk use \eqref{referenceend} with Cauchy on the trial at radius $.04$ and the potential errors just given. For $R_j'$ use the explicit products, differentiating $q$ on radius $.02$ after subtracting $1/2$. This proves the displayed radial bound. In the pressure average it costs at most
+\[
+              1.8\cdot10^{-10}(.14+1/16)p/2 .
+\]
+This proves \eqref{shrunk}.
+
+At a true root $M_0=0$, $M_j-|M_k|>.49$ for the corresponding end and the other one. Throughout the outer disk $|M_o|+|M_i|<.51$. These follow by substituting $|q-1/2|,|q_j-1/2|<4\cdot10^{-7}$ and the $z$ bounds. Thus $|E|_\infty<4.7\cdot10^{-11}p$. At the inner zero use evenness with Cauchy at radius $.04$ on $v$ to recover its value from $E_i$, at cost at most $2\cdot10^{-15}p^{1/8}(1.66/.04)^2 p$.
+
+On the outer circle $|M_0|>.017$. In fact with $w=\z-\z_o$ the difference of $k/b$ from $(\exp(-2w)-1)/16$ in modulus is below $2\cdot10^{-5}$. Use
+\[
+  k/b=\mu(\z_o)^2\frac{\al(\z)^2}{\al(\z_o)^2}
+             \frac{c(\z)^2}{c(\z_o)^2}\frac{s(\z_o)}{s(\z)}
+                  -\mu(\z)^2 .
+\]
+Here $|\chi+1|<.0003$ by $X_c<.13y$, and $|(\log s)'|\le 2|C|/h<.0003$ in this disk. Finally $|\exp(-2w)-1|\ge .036-(\exp(.036)-1-.036)$. The maximum principle and \eqref{shrunk} now give
+\[
+        |v(\z_o)|\le (2.3+.51\cdot4.7)10^{-11}p/.017
+                                                    <3\cdot10^{-9}p.
+\]
+
+For the last inequality of \eqref{returnsmall} repeat the subtraction in \eqref{bandidentity}. Now $A_{0i}-A_{0o}>.99$. At the two roots $|\delta \mu|\le2.6\cdot10^{-11}p$, $|\chi\delta C|\le 1.8\cdot10^{-11}$, $|\delta C|\le5.1\cdot10^{-13}$. In the first term of $U_0$ the coefficients of $|\delta q|,|\delta\mu|$ are at most $.51,2.1$ and the change from $J_c$ costs less than $100p M$. In the second term use $\al^2/b\le.06p$, $h>.9999$, $|C|<10^{-4}$ and $|\chi C|<.6$. This gives $|\delta U_0|<1.7\cdot10^{-9}p$. The residual and the terms with $k_\star/b$ and $\delta A_0$ add less than $1.3\cdot10^{-10}p$ at each radius. This proves \eqref{returnsmall}.
+
+
+\subsection{Finite sign checks and the zero count}
+We describe the checks by \fn{proof/band.py} in the three directories. The data used are the dyadic arrays for the respective intervals. Work at $420$ bits, on panels starting at index $11$. Thus $y\ge2^{-20}$. Set $g=L_a/p$. The parameter ranges in order are
+\[
+    [.74,1],\qquad [-.8,1],\qquad [-1,3941/4096].
+\]
+The first starts below $a_c$ and has $b>.37$. The second starts at $b=.4$ in the overlap. The remainder of the third interval is treated by Section~\ref{uphemi}.
+
+On panels $11$ through $23$ inclusive the checks give
+\begin{itemize}[leftmargin=1.5em]
+\item on the first interval, $\pd_y g_\star>.020$,
+\item on the second and third, $g_\star<-.001$.
+\end{itemize}
+On the subsequent panels check the alternative
+\begin{equation}
+          |g_\star|>10^{-9}\quad\text{or}\quad
+              \pd_y g_\star>.00055 ,                           \label{bandtrans}
+\end{equation}
+except on the final panel of the third spin interval where we use a different slope bound below. For these tests use the two ordinary power variables as in Section~\ref{uphemi}. In the formula for $(F_j)_p$ subtract the multiple of $m/h_c+Y$ as a polynomial in $\varpi$ before substituting an interval for $\varpi$. With $D$ this constant multiple and $K(Y)$ the remaining numerator, differentiate
+\[
+           (F_j)_p=b(D+K(Y)/(m/h_c+Y))
+\]
+in $Y$, then divide by $h_c$. Use $w=F+pF_p$, $S_y=2(1-pF)F_y-2y F^2$ and the formulas for $d_j,g_\star$ above. The program tests by midpoint bisection of both coordinates, dropping each region as soon as a sign or a sufficient derivative is certified.
+
+For the exceptional panel put
+\[
+ P=w_o S_i-w_i S_o(1-\be_i p S_i),\qquad
+ Q_c=2(w_o S_i+w_i S_o(1-\be_i p S_i)).
+\]
+These give $L_{a\star}=P/Q_c$. For the fixed spin interval under test, take the products as polynomials in $Y$ before testing in angle. Require $Q_c>0$ and
+\[
+        |P|>10^{-9}Q_c
+  \quad\text{or}\quad
+        P_y>.00024 Q_c,\quad |(Q_c)_y|<1000 Q_c .
+\]
+The cancellations in the numerator are useful because of the vanishing derivative of the exact rate at the wall.
+
+For $p\ge2^{-14}$ the bound $|g-g_\star|\le1.1M p^{-7/8}$ is below $3\cdot10^{-11}$. At a zero, \eqref{bandtrans} implies
+\[
+     \dot L_{a\star}/p =g_\star+(y/2)\pd_y g_\star
+                                     >2.14\cdot10^{-6}.
+\]
+On the exceptional panel $|L_{a\star}|<10^{-13}$ at such a zero and the test gives $\dot L_{a\star}/p=(\pd_y L_{a\star})/(2y)>.000119$. The loss in \eqref{banderr} is below $2.2\cdot10^{-7}$ in either case. This proves a strictly positive derivative at each zero.
+
+For $2^{-40}\le p\le2^{-14}$ on the first interval use instead
+$\dot L_{a\star}/p\ge .01 y-|g_\star|$ at a zero. On $p\ge2^{-24}$ the two losses $|g_\star|+|\delta\dot L_a|/p$ at a return total less than $10^{-6}$ by \eqref{banderr} and the value error above. On the smaller labels they total less than $5.1\cdot10^{-9}$ by \eqref{returnsmall}. Both are less than $.01y$ in the respective ranges. Section~\ref{firstreturn} gives the strict sign at all remaining smaller labels.
+
+On the second and third intervals there are no zeros for $2^{-40}\le p\le2^{-14}$ by the value bound alone, since $1.1\cdot5.1\cdot10^{-15}\cdot2^{35}<.001$. For smaller labels in the third interval use Section~\ref{thirdcap}. The same estimates \eqref{thirdd} hold on the indicated part of the second interval. Indeed $b\ge.4$, $S>.799$ at the outer zero, so one may replace the lower bounds on $A^2,x_o$ there by $.019p,.068y$. The bound $bp_u/(16 A^2)<2.4$ uses $c^2/(16\mu^2 S)$ at the zero. The other estimates hold with the earlier stronger bounds \eqref{hrough} and Section~\ref{higher}. In particular $s_0\ge.09375$, $\Lambda_0<21.5$, and the outer bounds on $C,q-q_o,z$ apply on the smaller exterior region. Now $\kappa<-.00275$ by Section~\ref{crossbenchmark}, so \eqref{thirdd} gives the strict negative sign of $g$ here too.
+
+\begin{thm}[One return]\label{onereturn}
+On the connected branch, for $a_c<a<a_{\rm w}$ there is exactly one label $0<p_z(a)<1$ with $\Om=\Omh/2$. The slower lines have $0<p<p_z$, and the faster lines have $p_z<p\le1$. The label $p_z$ is locally real analytic on this entire open spin interval. It tends to zero at $a_c$ and to one at $a_{\rm w}$. Here $a_{\rm w}$ is the wall event of Section~\ref{wallnumber}.
+\end{thm}
+\begin{proof}
+The sign is negative near zero by \eqref{spatial} and positive at $1$ by the wall checks, giving existence. Every interior zero is a strict crossing with positive derivative by this section or \eqref{upR}. Two such crossings would force an intervening zero without that property, by taking the first zero after a positive value. The angular evolution proof is locally analytic also in the spin parameter: start its majorant construction at the given positive label with the analytic spin data of the branch. On smaller radial strips these data vary holomorphically, and the fixed bounded inverse persists on a neighborhood by the same Neumann series. Thus the implicit function theorem applies at every crossing. Alternatively the local power series in the label has holomorphic coefficients in a common spin disk by that same recursion. The endpoint limits follow by compactness and the strict signs at $a_c$ and at $a_{\rm w}$, using at the latter the slow sign for each fixed interior label.
+\end{proof}
+This count strengthens the single-spin conclusion in Section~\ref{capfront}. It does not require monotonicity of $\Om$ with flux, or of $p_z$ with spin.
+

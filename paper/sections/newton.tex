@@ -1,0 +1,117 @@
+\section{Convergence and uniqueness}\label{newton}
+For the polynomial reference specified in Section~\ref{atlas} we use the following error bounds. Section~\ref{certificate} proves the remaining numerical input, in addition to the inequalities for the coefficients and Proposition~\ref{pivots}. At $\tau_0=.076$, on every pair of admissible contours up to that height the reference has
+\begin{equation}
+ \N\big((\Ec(D_\star),0,0)\big)<2\cdot10^{-29},\qquad
+        \sup_{S_{\tau_0}} y^{-1/4}|r_D|<2\cdot10^{-18}.
+                                                               \label{resid}
+\end{equation}
+Here the strong quantities are taken piecewise in $y$, including both one-sided limits.
+
+\subsection{Starting the iteration}
+The reference is $C^1$ across finitely many internal angular interfaces. One could formulate the inverse in spaces for transmission across these interfaces. The following smoothing avoids that step. In $t/p$ approximate the finitely many radial polynomial coefficients in $C^1$ in $y$, smoothing just on compact intervals around the internal interfaces, keeping the first and last neighborhoods of the endpoints unchanged. For example use a convolution with a smooth even kernel glued by fixed smooth cutoffs. Preserve the form $F=F_o+ X_r^2 V_r$ with $X_r=r_+/r$ and $V_r$ polynomial in $X_r^{1/8}$. Recompute the two signed slopes from the smoothed profile and denote the resulting state by $D_0$. Its difference from the reference can be made arbitrarily small in $\M,\XX,\BB^o$ and in the three derivative suprema in \eqref{tinyjet}, also on a slightly larger strip. Indeed all radial derivatives needed are continuous in these finite coefficient arrays, and the changes after subtracting the outer trace decay as $O(A^2)$ with arbitrarily small constant at the outer end, on labels bounded away from zero. We require these initial differences to be below $10^{-24}$ and the $\HH$ difference below $10^{-31}$, possible by the same end bounds.
+
+Use $-\Ec(D_0)$ as the strong source. For estimates it has the weak representative
+\begin{equation}
+        (-\Ec(D_\star),0,0)+\Gamma(D_\star)-\Gamma(D_0)
+                                                               \label{initweak}
+\end{equation}
+or the same formula with the starred gradient. Indeed there is no jump of the angular flux at an interface. The changes in either gradient can be made arbitrarily small in $\N,\mathcal A,S_2,S_\infty,S_c$. To see this at the outer end for the unreduced gradient, use \eqref{loadcancel} and the $O(A^2)$ factors in $\al^2,z,q-q_o,C$. The same argument applies to the starred gradient and to radial derivatives at this end. At the other end the apparent pole in $\chi$ is removed by oddness of the radial flux. The contours of $\N$ do not pass through zero. Thus we may and do choose the smoothing fine enough for the starting bounds
+\begin{align}
+ \N_0&\le 2.05\cdot10^{-29},&
+ \mathcal A_0&\le2.1\cdot10^{-18},&
+ (S_{2,0},S_{\infty,0},S_{c,0})&\le(1.4\cdot10^{-20},10^{-20},1.6\cdot10^{-17}).
+                                                            \label{start}
+\end{align}
+For the first term in \eqref{initweak} use \eqref{resid} and \eqref{Sinit}. All requirements can be met uniformly in $b$ by the finite polynomial construction on a compact parameter interval. They are strict on some slightly larger starting domain by continuity. Only the arbitrarily small $C^1$ changes and the finite weak residual are used, irrespective of the size of the second derivatives of a smoothed array.
+
+\subsection{Strip schedule and majorant}
+At step $n\ge0$ take
+\begin{align*}
+ \eta_n&=.010\cdot3^{-n},\qquad \delta_n=.003\cdot3^{-n},
+       \qquad \sigma_n=\tau_n-9\eta_n/8,\\
+ \tau_{n+1}&=\sigma_n-\delta_n-.001\cdot3^{-n},
+                  \qquad \tau_\infty=.053125 .
+\end{align*}
+Solve at $D_n$ for the linearized correction $X_n$ with strong source $-\Ec(D_n)$ using Proposition~\ref{inverse} on the smoothed domain about $S_{\tau_n}$. Put $D_{n+1}=D_n+u_{X_n}$ with the associated slope corrections. Thus the new residual has weak representative $\mathcal T_{X_n}$ in either gradient convention. The signs are preserved by the linear trace statement. Throughout the majorant take $\HH_n$ as the supremum for the correction over $3/64\le\tau\le\tau_n$, $\M_n$ and $\XX_n$ on height $\sigma_n$, and $\BB_n^o$ on height $\sigma_n-\delta_n$. A source bound $\N_n$ uses the same range as $\HH_n$. For $\mathcal A_n$ use $\tau_n-\eta_n$, and the $S$ bounds are needed up to $\sigma_n$.
+
+Let
+\[
+             c_0=1,\qquad c_{n+1}=2\cdot10^{-4}\,27^n c_n^2
+\]
+locally in this section. Then
+\begin{equation}
+\begin{aligned}
+ \HH_n&\le5.5\cdot10^{-27} c_n,& \M_n&\le1.8\cdot10^{-15} c_n,\\
+ \XX_n&\le7.5\cdot10^{-12} c_n,&
+ \BB_n^o&\le3.2\cdot10^{-8}\,3^n c_n. 
+\end{aligned}                                                 \label{ind}
+\end{equation}
+For the initial bounds apply \eqref{pert}, \eqref{Mgain}, \eqref{Xlift}, \eqref{Bgain} in that order. For instance
+\[
+ 2.25\cdot10^6(.010)^{-5/2}\cdot265\cdot2.05\cdot10^{-29}+
+             182\cdot 2.1\cdot10^{-18}<1.61\cdot10^{-15}.
+\]
+The corresponding initial exterior bounds are below $6.5\cdot10^{-12}$ and $2.6\cdot10^{-8}$.
+
+Suppose the estimates hold through $n$. We have $27^n c_n\le1$ and $c_{n+1}/c_n\le2\cdot10^{-4}$. Hence $\sum 9^n c_n\le1.002$. By summing \eqref{ind} the next base obeys \eqref{small}, \eqref{Bm} and all the exterior smallness hypotheses, including on the last correction segment. For \eqref{tinyjet} each past correction $j$ admits circles of radius $.28\cdot.003\cdot3^{-j}$ in the domain of its $\M_j$ bound. Thus, for example, the sum of the bounds for $|u''|$ is at most
+\[
+ 16\cdot1.8\cdot10^{-15}(.28\cdot.003)^{-2}\cdot1.002<5\cdot10^{-8}.
+\]
+The starting smoothing error is negligible here. The unused $.001\cdot3^{-n}$ leaves room for smoothing the domain. All exterior estimates apply on the slightly larger domain required in the next solve, because the previous bounds hold up to $\sigma_n-\delta_n$. At finite steps the positive spaces and trace assumptions for the next base hold by Proposition~\ref{inverse} and the loss in strip width.
+
+Using \eqref{quadN} and \eqref{quadP} gives
+\[
+ \HH_{n+1}\le4.47\cdot10^{-32}c_n^2,\qquad
+ \M_{n+1}\le1.65\cdot10^{-19}\,27^n c_n^2.
+\]
+Indeed the gain factor for $\HH_{n+1}$ in \eqref{Mgain} grows with $3^{5n/2}\le27^n$ and the term from \eqref{quadP} grows with $3^n$. The constant $1.65$ uses the full loss of strip width between the two steps. With the smaller $\eta_{n+1}$ alone it would be $1.75$, which suffices for the induction as well. In \eqref{Srem} the next three bounds are below
+\[
+ (5.6\cdot10^{-24},\,2.4\cdot10^{-20}3^n,\,5\cdot10^{-24})c_n^2.
+\]
+Thus $\XX_{n+1}\le6.7\cdot10^{-16}\,27^n c_n^2$ and $\BB_{n+1}^o\le8\cdot10^{-12}\,3^n27^n c_n^2$, completing the induction. The calculation uses no quantitative bound on the norm of the inverse in the auxiliary H\"older spaces.
+
+\subsection{The limit}
+We obtain a real, even solution as the convergent series
+\begin{equation}
+ D=D_0+\sum_{n=0}^{\infty}u_{X_n},\qquad
+             \qb=\qb_0+\sum_{n=0}^{\infty} E_{X_n}.           \label{series}
+\end{equation}
+The tail is bounded by \eqref{ind}. On $S_{\tau_\infty}$ the difference $V_\infty$ from the specified unsmoothed trial satisfies
+\begin{equation}
+\begin{aligned}
+ \HH_{V_\infty}&<5.6\cdot10^{-27},&
+ \M_{V_\infty}&<2\cdot10^{-15},\\
+ \XX_{V_\infty}&<7.6\cdot10^{-12},&
+ \BB_{V_\infty}^o&<3.3\cdot10^{-8}.
+\end{aligned}                                                 \label{realbound}
+\end{equation}
+The first estimate is uniform at every admissible height up to $\tau_\infty$. 
+The traces and wall are preserved by uniform convergence. The residual tends to zero weakly on every smaller strip by the Taylor remainder bounds, or directly by the uniform unweighted second derivative bounds for the gradients on compact label intervals. We recover an ordinary classical solution as follows.
+
+On a fixed smaller strip of admissible height, regard the relation
+\[
+ \Gamma_1^*=\mathcal I\left(\Gamma_0^*-
+                                  y(\pd_\z-\chi)\Gamma_2^*\right)
+\]
+as a system for $(q,\qb)$ at a positive label. The right side is continuously differentiable in $\ell$ with values in bounded continuous holomorphic functions, using Cauchy on a slightly larger strip for radial derivatives. For the left side use $D,D'$ as known functions, already continuously differentiable in $\ell$. On this strip the derivative with respect to $(q,\qb)$ is the row in \eqref{div} multiplied by $\gamma^2$ at the solution. It is an isomorphism from bounded even real holomorphic functions continuous on the closed strip and two real numbers onto the same function space. Indeed evaluate any right side at the two real roots to recover the pair by \eqref{bs} with the small changes, then divide on the boundary and remove the poles, using the strip principle. At fixed positive label $\gamma^2$ is bounded below. Thus the implicit function theorem gives $C^1$ regularity of $q,\qb$. Repeating on successively smaller strips gives all angular derivatives locally through the wall and the classical equation. Continuity in label here is in the uniform norm on the smaller strip, by the preceding convergences and the positive spaces at finite steps. No second angular derivative estimate for the smoothed starting field passes into the quantitative error.
+
+
+\subsection{Comparison without derivative losses}\label{localuniq}
+An additional solution need not come with any exterior energy bound. Define $M^\circ(X)$ by \eqref{supnorm} with the factor $y^{-1/4}$ replaced by $1$. Suppose another solution is signed, has the same wall, is even and real holomorphic on a neighborhood of $S_\tau$ for one $3/64\le\tau<\tau_\infty$, and has the local classical regularity at positive labels. Suppose the increment $X$ from \eqref{series} obeys
+\begin{equation}
+                         M^\circ(X)\le 1.8\cdot10^{-10}          \label{localball}
+\end{equation}
+there. Then $X=0$.
+
+To prove this, average the first variation on the segment from \eqref{series} to the second field. In the proof of Lemma~\ref{errlim} no angular power in the bound on the increments is needed. The simple partial derivative estimates used there hold under the unweighted smallness as well. Replace $k_V^o$ by $k_{V_\infty}^o+k_X^o$ along the segment. Thus in \eqref{Rlim} with $M^\circ(X)$ the coefficient of $k_X^o$ need only increase from $10^{-7}$ to $3\cdot10^{-7}$, and there is no source. The test with $\Lambda$ in Lemma~\ref{finite} proves $\XX_X<\infty$. In particular $\HH_X$ is finite, by \eqref{nus} and the elementary off-exterior bounds. All cutoff and contour change arguments in Proposition~\ref{est} apply since the scaled jets are bounded and the signed traces hold. Near $\z=0$ unscaled derivatives are bounded by Cauchy, and at infinity the squared integrals were just obtained, including at the intervening heights. The same proof gives \eqref{pert} at the base \eqref{series} with the Taylor remainder as source, without a prior positive angular exponent on the competitor.
+
+In \eqref{second}, use $T=X$ and bound $k_{V_\infty+sX}\le k_{V_\infty}+l_X$. The product estimate for $k_{V_\infty}$ is unchanged. Thus \eqref{quadN} holds with $M^\circ(X)$ in place of $\M_X$, since the extra term is bounded in $\N$ by $3100(12 M^\circ(X))^2\,165\HH_X$ and is covered by the rounding in \eqref{quadN}. Consequently
+\[
+          \HH_X\le4.51\cdot10^9 M^\circ(X)\HH_X<\HH_X
+                              \quad\text{if }\HH_X>0 .
+\]
+This proves the assertion. In particular the solution is independent of the smoothing and of the choices of intermediate domains. This comparison is local and does not impose a finite-mode restriction.
+
+\subsection{Dependence on spin}
+The solution is continuous on the underlying closed interval in this construction. Indeed, at a convergent sequence of spins, compactness in radius and angle on bounded positive label intervals on smaller strips common to the sequence follows from the pressure equation and the isomorphism argument above. The inverse row bounds on each such interval are uniform by the contour and root estimates. The end estimates \eqref{realbound} identify the outer trace of every limit, by lower semicontinuity of the integral on real radii and local compactness on radial translates. The limit inherits the same pointwise enclosure on each strictly smaller strip by continuity of the explicitly given reference. It is signed at zero and solves the same equation, hence coincides with \eqref{series} at the limiting spin by \eqref{localball}. The graphs vary continuously with bounded derivatives with respect to spin on this interval, so any fixed loss of height gives common interior strips for nearby spins. This argument also proves uniform convergence on compact positive label intervals up to infinity. If this failed along escaping radii, the $p/A$ weighted squared bound on differences from the outer trace and the same local estimates on translates would force the trace limit on the real line, then on smaller strips by holomorphy. For the zeroth-order state and slopes, the bounds $q-1/2,q_j-1/2=O(y^{1/4})$ extend the convergence through the pole.
+

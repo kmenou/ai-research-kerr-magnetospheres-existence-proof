@@ -1,0 +1,5 @@
+A: dF=0, F^F=0, sqrt(-g)=Sigma, no torque or work, force parallel to grad p: verified symbolically for generic p, Omega(p), H(p)
+a=0.95  P=-2e-04: force / largest single term <= 1.9e-41   min F^2/2 = 4.588e-12 (>0: magnetically dominated)   energy flux per label (x Sigma) = 3.2756e-02, wall value d^2/16 = 3.2756e-02
+a=0.95  P=-1e-03: force / largest single term <= 4.7e-33   min F^2/2 = 4.588e-12 (>0: magnetically dominated)   energy flux per label (x Sigma) = 3.2756e-02, wall value d^2/16 = 3.2756e-02
+      future-horizon condition H=s p_t (r+^2+a^2)(Omega-Omega_H)/Sigma: relative error 2.2e-12;  outgoing condition H=-Omega s p_t at infinity: 1.7e-52
+      Omega/Omega_H at wall 0.5000; second derivatives Omega''=-0.1143434610, H''=0.4487505548

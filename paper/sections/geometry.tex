@@ -1,0 +1,83 @@
+\section{Boundary problem}
+\label{geom}
+Units set mass to one. Write
+\[
+ e=\sqrt{1-a^2},\quad r_\pm=1\pm e,\quad d=a/r_+,\quad
+ b=d^2,\quad h_0=(1+b)/2=1/r_+,\quad
+ \Omh=d/2 .
+\]
+Thus $e=(1-b)/(1+b)$ and $a=2d/(1+b)$. Use
+\begin{align*}
+ r&=1+e\cosh\z,\quad R=r^2+a^2,\quad
+ \al=e\sinh\z/R,\\
+ \be&=a^2/R,\quad
+ z=2r_+/R,\quad \chi=\al'/\al=\coth\z-2r\al .
+\end{align*}
+The physical coordinate is real $\z\ge0$. A prime on a bulk function differentiates in $\z$. The quantities $z$ and $\z$ are different. Inverting the flux $p=A_\phi$ to $t=1-\cos\theta$, use
+\begin{align*}
+ 0<p\le1,\qquad y=\sqrt p,\qquad \ell=\log p,\qquad
+ \dot{}=\pd_\ell,\qquad t=pF,\qquad w_t=\pd_p t,\qquad s=t(2-t),\\
+ S=s/p,\quad h=1-\be s,\quad G=S/h^2,\qquad
+ D=\tfrac12\log[t/(2-t)]+\be(1-t),\qquad q=\dot D=h w_t/S,\\
+ C=D'-\be'(1-t),\qquad \RR=1+pG C^2 .
+\end{align*}
+Impose $D(\z,0)=0$ at log label zero, and bounded $D-\log y$ at the pole. This fixes northern flux $2\pi$. The unknown positive end slopes $\qb=(q_o,q_i)\tr$ are $q$ at $\z=+\infty,0$, respectively. Put
+\begin{align*}
+ \la&=\frac1{2(q_o+q_i)},\qquad O=\la q_o,\qquad
+ L=d\la,\qquad\Om=d O,\qquad H_{\rm pol}=-p L,\\
+ \mu&=z/2-O,\qquad c=1-a s\Om,\qquad
+ \K=\al^2 c^2/S-bp\mu^2.
+\end{align*}
+These signs enforce the outgoing and future-horizon conditions simultaneously. In Boyer--Lindquist time $T$ the two-form is
+\[
+ \F=\dd p\wedge(\dd\phi-\Om\dd T)
+ +\frac{(R-a^2s)H_{\rm pol}}{(r^2-2r+a^2)s}\dd r\wedge\dd t .
+\]
+The poloidal current in this normalization is $2\pi H_{\rm pol}$. The reflected variable makes $D,q$ even, and $\al,C$ odd.
+
+\subsection{Linearizing with two unknown loads}
+At fixed load functions an action has density $p\Tc/\al$ in $\dd\ell\dd\z$, with
+\begin{equation}
+ \Tc=\frac12\left(\frac{\K\RR}{q}-pL^2q\right).
+ \label{density}
+\end{equation}
+Write $\Gamma=\nabla_{D,q,yD'}\Tc$. Thus the strong residual and compact weak testing are
+\begin{align}
+ \Ec&=\Gamma_0-(\pd_\ell+1)\Gamma_1
+                  -(\pd_\z-\chi)y\Gamma_2,\label{euler}\\
+ \int(p/\al)\,\Ec\psi&=\int (p/\al)
+      \left(\psi\Gamma_0+\dot\psi\Gamma_1+y\psi'\Gamma_2\right).
+                                                               \label{weak}
+\end{align}
+Here and below integrals without differentials on the real problem use $\dd\ell\dd\z$. Boundary conditions pertain to the equation. We do not vary an improper integral through either end.
+
+For the reduction, write $x_{\!B}=1/r$, $\rho=1+a^2x_{\!B}^2$, $\sigma=1+a^2 x_{\!B}^2(1-t)^2$, $\Delta_c=x_{\!B}^2(\rho-2x_{\!B})$, and
+$k=[\Delta_c c^2-s(a x_{\!B}^2-\rho\Om)^2]/\sigma$. In $x_{\!B},t$ the density is
+$[k(\Delta_c p_{x_{\!B}}^2+s p_t^2)-\sigma H_{\rm pol}^2]/(2\Delta_c s)$.
+This is \eqref{routh} in the variable $x_{\!B}$, since $\Delta_c=x_{\!B}^4\Delta$, $\rho=x_{\!B}^2R$, $\sigma=x_{\!B}^2\Sigma$ and $k=x_{\!B}^2\kappa$. Its Euler derivative is $-\mathscr S/(\Delta_c s)$ with
+\begin{equation}
+\begin{aligned}
+ \mathscr S={}&k(\Delta_c p_{x_{\!B}x_{\!B}}+s p_{tt})+\Delta_c\,(\pd_{x_{\!B}}k)\,p_{x_{\!B}}+s\,(\pd_t k)\,p_t\\
+ &+\tfrac12\,(\pd_p k)(\Delta_c p_{x_{\!B}}^2+s p_t^2)+\sigma H_{\rm pol}H_{\rm pol}',
+\end{aligned}                                                              \label{streameq}
+\end{equation}
+where $\pd_{x_{\!B}},\pd_t$ act on the explicit arguments of $k$, $\pd_pk$ is the derivative through $\Om(p)$, and the fixed load \emph{functions} are differentiated under composition with $p$. The same numerator is obtained from the current in Section~\ref{atlas}, see \eqref{direct}. The change of area is $\rho\al p w_t$, the direct flux variation at fixed angle is $-p\psi/q$, and $\Delta_c=\rho^2\al^2$. These yield \eqref{density} and the normalization
+\begin{equation}
+       \Ec=\mathscr S/\sigma,\qquad r_D=\Ec/\al^2.             \label{rD}
+\end{equation}
+We use the undivided residual for the differential equation. In estimates at small labels it is convenient to subtract the null Lagrangian $\pd_\ell(p\al/S)$ from the density, replacing $\Tc$ by
+\begin{align}
+ \Tc^*={}&\al^2 \frac{(2q-1)^2}{2qS}
+  +p\al^2\left[q\frac{2\be-2/(2-t)}h-\frac{a\Om}q+
+                               \frac{p S a^2\Om^2}{2q}\right] \notag\\
+ &-\frac{bp}2(\mu^2/q+\la^2 q)+\frac{p\K G C^2}{2q}.       \label{null}
+\end{align}
+For example $t_D=s/h$, $\dot S/S=2q(1-t)/h-1$. The null subtraction is used only for gradients giving the same equation.
+
+For a perturbation $u$ write $v=\dot u$, $w=yu'$, $E=(E_o,E_i)\tr$ for the perturbations of \emph{both} end slopes. Define
+\[
+ Xu=(u,v,u')\tr,\qquad X_yu=(u,v,w)\tr,\qquad
+ \Pi[u,E]=\Gamma'_{\rm state}[X_yu,E].
+\]
+In $\Pi$ the load dependence in \eqref{density} is differentiated. A linear equation with source $F_{\rm s}=(F_0,F_1,F_2)$ has weak integrand $(p/\al)X_y\psi\tr(\Pi-F_{\rm s})$. We use the same equations with $\Pi^*$ from \eqref{null}. The two slopes are independent arguments until the traces are proved.
+

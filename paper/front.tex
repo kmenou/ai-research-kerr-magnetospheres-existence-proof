@@ -1,0 +1,99 @@
+% Title, abstract and introduction
+\begin{center}
+{\LARGE\bfseries Rotational energy extraction from Kerr black holes\\[3pt] by force-free fields: a non-perturbative existence proof\par}
+\vspace{14pt}
+{\large Kristen Menou (University of Toronto), GPT 6.3 Astra and Opus 5.6\par}
+\vspace{6pt}{\small \paperversion. Not peer-reviewed.\par}
+\end{center}
+\vspace{4pt}
+\begin{abstract}
+\noindent Within general relativistic electrodynamics, we prove, non-perturbatively in the spin, the existence and local uniqueness of stationary, axisymmetric, force-free split-monopole magnetospheres on Kerr black holes. A connected family of solutions, locally analytic in the spin and defined from the horizon to infinity, covers every spin $0<a/M\le\sqrt{1155}/34\simeq0.99956738$. The fields are magnetically dominated, regular on the rotation axis, across both light surfaces and on the future event horizon, and carry a strictly positive flux of rotational energy to infinity. The rotation law and the current are not prescribed: they are found together with the field, from regularity at the light surfaces. We also prove that, along this family and at fixed mass and magnetic flux, the extracted power increases strictly with the spin, while the power divided by the square of the horizon angular velocity has a unique maximum at $a/M\simeq0.83087$, $4.7\%$ above its slow-rotation limit. The proof is computer-assisted. Explicit polynomial approximations are corrected to exact solutions by an iteration on complexified radial contours that avoid the light surfaces, and the finitely many inequalities this requires are checked in interval arithmetic by accompanying code. Given the existence and regularity of the field, the strict positivity of the extracted power is also formally verified in Lean. A second Lean theorem shows that at extremal spin, $a=M$, such a field cannot be smooth at the poles of the horizon.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+Blandford and Znajek \cite{BZ} showed in 1977 that a force-free magnetosphere can extract the rotational energy of a black hole electromagnetically. Their mechanism is widely invoked to explain how spinning black holes power relativistic jets \cite{TNM}, and it has shaped the study of black hole magnetospheres since \cite{MT,KomED,GJ}. It was derived as an expansion in small spin. At finite spin the evidence that such magnetospheres exist has been numerical \cite{Mac,KomBZ,CKP,NC,TNM}. We prove that they exist at finite spin, without such an expansion.
+
+\subsection{The problem}
+Consider the exterior of a Kerr black hole of mass $M=1$ and spin $0<a<1$ in Boyer--Lindquist coordinates $(T,r,\theta,\phi)$. An electromagnetic field $\F$ is \emph{force-free} if it solves Maxwell's equations with a current that feels no Lorentz force,
+\begin{equation}
+ \dd\F=0,\qquad \nabla^b\F_{ab}=J_a,\qquad \F_{ab}J^b=0 .        \label{ffe}
+\end{equation}
+It is \emph{magnetically dominated} if $\F_{ab}\F^{ab}>0$. This is the standard idealization of a tenuous conducting plasma around a black hole \cite{BZ,KomED,GJ}. A stationary axisymmetric solution of the kind considered here is described by a flux function $p(r,\theta)$ and two functions of it, the angular velocity $\Om(p)$ of the magnetic surface and the poloidal current $2\pi H_{\rm pol}(p)$. With $t=1-\cos\theta$, $s=\sin^2\theta$, $\Sigma=r^2+a^2\cos^2\theta$ and $\Delta=r^2-2r+a^2$,
+\begin{equation}
+ \F=\dd p\wedge(\dd\phi-\Om\dd T)+\frac{\Sigma H_{\rm pol}}{\Delta s}\dd r\wedge\dd t.   \label{field}
+\end{equation}
+What is left of \eqref{ffe} is a single quasilinear equation for $p$, the stream or Grad--Shafranov equation. It degenerates wherever a line of constant $r,\theta$ rotating with angular velocity $\Om(p)$ becomes null. For an energy-extracting field there are two such \emph{light surfaces}, one near the hole and one far away. A solution that is smooth across both can be expected only for special functions $\Om$ and $H_{\rm pol}$. These are therefore unknowns of the problem.
+
+We consider the split monopole. The equatorial plane outside the hole is a magnetic surface, $p=0$ on the axis and $p=1$ on the plane. The field in the northern hemisphere is the object of study, and its reflection with the opposite sign gives a current sheet on the plane. Regularity on the future horizon and the absence of incoming radiation at infinity fix the sign and size of the current in terms of the flux at the two ends. In Boyer--Lindquist variables these are the condition of Znajek \cite{Z} and its counterpart at infinity,
+\begin{equation}
+ H_{\rm pol}\big|_{r=r_+}=-\frac{2r_+ s(\Omh-\Om)}{\Sigma}\,\pd_t p,\qquad
+ H_{\rm pol}\big|_{r=\infty}=-s\,\Om\,\pd_t p,\qquad \Omh=\frac a{2r_+}.                 \label{ends}
+\end{equation}
+Here $r_+=1+\sqrt{1-a^2}$. The energy leaving the hole per unit time between neighboring surfaces is $-2\pi\Om H_{\rm pol}\dd p$. By \eqref{ends} it is positive exactly when $0<\Om<\Omh$ \cite{BZ,GJ}.
+
+\subsection{Main result}
+\begin{thm}[Existence at finite spin]\label{main}
+Let $0<a\le\sqrt{1155}/34=.99956738\ldots$. There is a stationary axisymmetric force-free field \eqref{field} on the northern hemisphere of the Kerr exterior with the following properties.
+\begin{enumerate}[label={\upshape(\roman*)},itemsep=1pt]
+ \item The flux $p$ vanishes on the axis, equals one on the equatorial plane and increases strictly with $\theta$ at each radius. It is real analytic in the open exterior away from the axis.
+ \item The field is of class $C^1$ across the axis and across the future horizon, and satisfies the outgoing condition in \eqref{ends} at infinity.
+ \item It is magnetically dominated, $\F_{ab}\F^{ab}>0$, at every point of the exterior and on the future horizon.
+ \item On every magnetic surface $0<\Om<\Omh$ and the outward energy flux is positive. The total power is positive and finite.
+ \item Every magnetic surface $0<p\le1$ crosses exactly two light surfaces, both transversally.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}[Connectedness and local uniqueness]\label{family}
+The solutions of Theorem~\ref{main} can be chosen to form a single family, locally real analytic in $a$ on the open interval. At each spin, a solution in the comparison class of Theorem~\ref{realunique} whose two functions $D,q$ of Section~\ref{geom} differ from those of the constructed one by at most $.004$ is equal to it. In particular the angular velocity and the current are locally determined by the flux condition on the plane.
+\end{thm}
+
+\begin{thm}[Power]\label{mainpower}
+Let $P_{\rm N}(a)$ be the power leaving the northern hemisphere, for total northern flux $2\pi$. Along the family $P_{\rm N}$ increases strictly with $a$. The ratio $\PP$ of $P_{\rm N}$ to $\pi\Omh^2/3$ tends to one as $a\downarrow0$, increases to its only maximum $1.0472253982\ldots$ at $a=.83087061967\ldots$, and decreases strictly from there on. It equals one again at $a=.96528593212\ldots$. As $a\downarrow0$,
+\[
+        \PP=1+\tfrac45\,\tfrac{67-6\pi^2}{18}\,(2\Omh)^2+O(\Omh^{7/2}).
+\]
+\end{thm}
+
+No smallness of the spin is assumed anywhere, and the solutions are not obtained as perturbations of the case $a=0$. This is the sense of \emph{non-perturbative} here. The proof does start from an approximate solution. At each spin that is an explicit field, accurate to many digits, and the theorem says that an exact solution lies next to it.
+
+Section~\ref{bands} states further results on the rotation law $\Om(p)$ and on the distribution of the power over the magnetic surfaces.
+
+\subsection{Relation to earlier work}
+\pg{Perturbation theory}
+Blandford and Znajek \cite{BZ} expanded about the static monopole on a Schwarzschild black hole, whose flat counterpart is the rotating monopole of Michel \cite{Michel}. They matched to Michel's solution at infinity to fix the first rotation law, $\Om=\Omh/2$, and found the power $\pi\Omh^2/3$ in our normalization. Tanabe and Nagataki \cite{TN} and Pan and Yu \cite{PY4} went to fourth order. Grignani, Harmark and Orselli \cite{GHO} then argued that the monopole, as defined by a regular expansion in the angular momentum, is not compatible with reasonable conditions far from the hole, and questioned its existence. From an expansion about the axis they concluded, under certain assumptions, that no regular solution is continuously connected to the static monopole \cite{GHO2}. Armas, Cai, Comp\`ere, Garfinkle and Gralla \cite{ACCGG} removed the inconsistency by matched asymptotic expansions that resolve the light surfaces. Camilloni et al. \cite{Cam} continued to sixth order and found terms that are not analytic in the spin. These works determine coefficients. To our knowledge none of them shows that the expansion is asymptotic to an exact solution. For the present family Section~\ref{uniformslow} gives a uniform construction down to $a\to0$, and the solutions do tend to the static monopole, uniformly up to infinity (Section~\ref{slowproof}). This is compatible with the coefficients found in \cite{GHO2}, which diverge as $a\to0$, since an expansion at large radius need not be uniform in the spin. Theorem~\ref{mainpower} then confirms the leading correction to the power, whose published value $.34588327$ \cite{Cam} is $\tfrac45(67-6\pi^2)/18$.
+
+\pg{Numerical solutions}
+Numerical models go back to Macdonald \cite{Mac}, in the framework of Macdonald and Thorne \cite{MT}. Komissarov studied the monopole by time evolution \cite{KomBZ} and reported it to be asymptotically stable \cite{KomED}. McKinney \cite{McK} gave another evolution code, and Uzdensky \cite{Uz} computed stationary fields that link the hole to a disc. Contopoulos, Kazanas and Papadopoulos \cite{CKP} and Nathanail and Contopoulos \cite{NC} solved the stationary equation at finite spin, with $\Om$ and the current adjusted until the field passes smoothly through both light surfaces. In the pulsar problem the current is likewise fixed by smoothness \cite{CKF}. The boundary value problem of \cite{CKP,NC} for the monopole is the one solved here. Tchekhovskoy, Narayan and McKinney \cite{TNM} computed the power for spins up to $.9999$ and gave a fitting formula.
+
+\pg{Exact solutions}
+The solutions of Menon and Dermer \cite{MD} on Kerr are regular on the horizon but have $\Om=1/(a\sin^2\theta)$ and extract no energy. Their outgoing counterparts, and a magnetically dominated combination of the two kinds \cite{MD2}, carry energy outward but are singular on the horizon, and the combination diverges on the axis. The solutions of Brennan, Gralla and Jacobson \cite{BGJ} have a null current and $\F_{ab}\F^{ab}=0$. Li and Wang \cite{LW} extend \cite{MD} in inverse powers of the radius and compute the first few orders. Lupsasca, Rodriguez and Strominger \cite{LRS} found exact solutions in the near-horizon region of a maximally spinning hole. Wang \cite{Wang} includes the gravity of a split-monopole field, exactly in the flux and to first order in the rotation. In the present paper the metric is that of Kerr and the gravity of the field is neglected. We know of no earlier proof that the exterior of a Kerr black hole carries a magnetically dominated, energy-extracting force-free field that is regular up to the axis and the future horizon. Feng, Cai, Yang and Zhang \cite{FCYZ} recently called a rigorous existence proof for the stream equation, with its singular surfaces at the horizon and at the two light surfaces, an open challenge.
+
+\pg{Computer-assisted proofs}
+The scheme, a very accurate approximate solution together with a proof that an exact solution lies close by, is well established for differential equations \cite{NPW,GS,Tucker}. In general relativity Reiterer and Trubowitz \cite{RT} used it for Choptuik's critical spacetime. Recent examples in fluid mechanics are \cite{CH,BCG}. Here the linearized operator changes type at two surfaces and carries two unknown functions of one variable, and the estimates have to hold up to the axis and to infinity.
+
+\subsection{Outline of the proof}\label{outline}
+\emph{Reduction.} We use the flux $p$ and a radial variable $\z$ as coordinates and take the polar angle as the unknown (Sections~\ref{maxwell} and~\ref{geom}). The equatorial plane becomes a fixed boundary, and the two conditions \eqref{ends} are solved explicitly for $\Om$ and $H_{\rm pol}$ in terms of the angular slopes at the two ends. This leaves one equation for one function, in which the values at the two ends enter at every radius.
+
+\emph{Complex contours.} The factor $\K$ that vanishes at the light surfaces is analytic in $\z$ and has only real zeros near the real axis. The equation is therefore elliptic on contours at a small imaginary distance (Section~\ref{cont}). Solutions are sought among functions holomorphic in a strip and real on the axis.
+
+\emph{Energy estimate.} On these contours the linearized equation has a Hermitian form that would not be positive if the variations of the two end slopes were arbitrary complex functions. They are real, since the solution is, and with this constraint the form is positive at every point (Proposition~\ref{pivots}). This inequality is the main algebraic point. It is an inequality between explicit functions of three variables, checked on boxes.
+
+\emph{From energy to pointwise bounds.} Sections~\ref{pressure}--\ref{Btrace} recover weighted pointwise bounds from the energy, including at infinity, where the outer light surface recedes as $p\to0$ and no rate of convergence can be assumed.
+
+\emph{Solvability.} Section~\ref{fred} shows that the linearized operator is Fredholm of index zero in weighted H\"older spaces, by a deformation to a flat model, and hence invertible by the energy estimate.
+
+\emph{Iteration.} Section~\ref{newton} corrects the approximate solution by Newton's method, each step giving up a small part of the strip. The quadratic gain beats this loss by a wide margin, the initial residual being below $2\cdot10^{-29}$ in the energy norm on the first band.
+
+\emph{Physical field.} Sections~\ref{physical} and~\ref{polar} return to the field, prove $\F_{ab}\F^{ab}>0$ and give the regularity at the axis and the horizon.
+
+\pg{One band in the text, the others in appendices}
+The spins are covered by overlapping bands, listed in Section~\ref{bands}. The arguments are written out in full for the band $.667\le a\le.914$, in Sections~\ref{cont}--\ref{real}. Section~\ref{assembly} then assembles the proofs of the main theorems, and Section~\ref{replay} describes the finite checks. The appendices give what changes on the other bands. \hyperref[appA]{Appendix~A} treats three neighboring bands, \hyperref[appD]{Appendix~D} the two highest ones, up to $a=.99956$, and \hyperref[appC]{Appendix~C} the interval $0<a\le.395$ with constants uniform as $a\to0$. \hyperref[appB]{Appendix~B} proves the statements on the rotation law and the distribution of the power. Where two bands overlap, Theorem~\ref{realunique} and its variants identify the solutions.
+
+\subsection{What the computer does}\label{roleofcomputer}
+The analysis reduces Theorem~\ref{main} to finitely many strict inequalities between explicit functions on compact sets. Some are bounds for the residual of the approximate solutions, evaluated in exact integer arithmetic and ball arithmetic \cite{Arb}. The others say that certain matrices of elementary functions are positive on boxes. The programs do not check the analysis. They would accept a correct inequality used in a wrong argument, so the text has to be read as any other proof. Section~\ref{replay} describes the programs, the arithmetic they rely on and how to repeat the calculation.
+
+Two statements have been formalized in the proof assistant Lean. The first is the passage from the regularity of the field to the positive energy flux in statement (iv) of Theorem~\ref{main} (Section~\ref{lean}). The second concerns the extremal spin $a=1$, which the construction does not reach. There a field of this kind cannot be smooth at the poles of the horizon, the points where the horizon meets the axis (Section~\ref{extremal}). Both statements take the field as given. The existence proof, the estimates and the finite checks are not formalized.
+
+\subsection{What is not proved}
+The construction stops at $a=\sqrt{1155}/34$. No solution is constructed at higher spin, and the limit of extremal spin is not treated. Section~\ref{extremal} only shows that a solution at $a=1$ would be less regular. Uniqueness is local, and we do not exclude other solutions far from the ones constructed. The Kerr background is fixed, and stability is not considered. The flux through the hemisphere is given, so the theorem does not say how much flux an accreting hole would hold.
+

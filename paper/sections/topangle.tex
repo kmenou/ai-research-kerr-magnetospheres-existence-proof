@@ -1,0 +1,51 @@
+\section{Rotation on the higher band}\label{topangle}
+We give bounds close to the axis because the absolute error in the rate alone does not prove the strict sign for arbitrarily small labels. Write $p_c=2^{-40}$, $d_j=(q_j-1/2)/p$ as in Section~\ref{thirdcap}. We need the numerical inequality $\kappa<-.06$ below.
+
+\subsection{On the polar cap}
+With $M=7.8\cdot10^{-14}$, on $S_{.047}$ and for labels up to $p_c$ we have
+\begin{equation}
+ m(p)\le\min(120000p,200p+M p^{1/8}),\qquad
+                 m(p)^2/p\le 80000p+2\cdot10^{-9}.             \label{toprough}
+\end{equation}
+Here $m$ is as in \eqref{roughcap}. Its second bound in the minimum follows from the trial. In particular $m(p_c)<1.83\cdot10^{-10}$. Use the argument for \eqref{roughcap}, with $\gamma^2$ as unit. The zeroth component costs at most $40m^2+42p$ by $|(1/S)_D|\le9.21$, $|(B_1)_D|\le35$ and $229\cdot.192^2/2+12\cdot.192\cdot.43<5.3$ on the extra terms. The radial cost is below $140p$ using $|R_j C|<2.31$ and first derivative bound $60$, with the oddness argument when $|\chi|>30$. Use Cauchy at radius $.04$ on the trial and two radii $.00024$ on its change, within $.14(.05125-.047)$. For the frozen entry on the left use $56p$ by $|z(1-z)|/A^2\le39.2$, $|(B_1)_q|\le35$, $|(R_j)_q|\le25$. During slope restoration the distance to the trial in the five normalized state entries is below $10^{-9}$ in sum. For this use $|u|\le8M$, $y\le2^{-20}$ on the derivative of the potential error and $m(p_c)$ for the slopes. Thus $14000$ on the second partials of the slope entry gives a linearization error below $5\cdot10^{-5}m$. The two roots and maximum principle now give
+\[
+ m\le467(240p+40m^2+5\cdot10^{-5}m).
+\]
+This yields the first bound of the minimum. For the square use that bound below $10^{-19}$ and the second above.
+
+\pg{Outer trace}
+For $x_o=\exp(-\xi)/e\le10^{-6}$ the metric estimates of Section~\ref{thirdcap} still apply, and $|F-F_o|\le200 x_o^2+6\cdot10^{-12}$ by integrating the trial bound on $C$ and using $8M$ on the potential at either end of the difference. The outer root satisfies
+\[
+   .018p<A^2<.116p,\qquad .06 y<x_o<.18 y .
+\]
+Use $.419<S<2.05$, \eqref{toprough}, the root relation and the positive sign at $x_o=10^{-6}$. At the root radius held fixed for all lower labels take
+$|C|<2\cdot10^{-11}$, $|C'|<1.1\cdot10^{-9}$, by a circle of radius $.04$ on the trial and the limiting potential error. In the estimate for $H_{\rm a}$ preceding \eqref{outeracc} the neutral term costs at most $40m(p_s)^2/p_s$ at integration label $p_s$. Use $|(B_1)_D|\le300p_s$ from the explicit expression and in the radial terms take
+$bp_s/(16A^2)<3.1$, $|R_j'|<400$, $|\chi|\le1.01$ and $|C_D|\le12p_s A^2$. Hence $|H_{\rm a}|<10^{-5}$. The square-root formula and the calculation of \eqref{outeracc} give
+\[
+                         |d_o(p)-f_o/4|<10^{-4}.
+\]
+For example in the first term use $|1-h|\le p^2$ and the stated bound on $H_{\rm a}$, giving an error below $10^{-5}$ in the contribution $(1-ad)F/4$. In the term containing $z$ use $2r/R\le4.1x_o$ to obtain $ad F/4$ with error below $2\cdot10^{-6}$. Also $|F_o-f_o|<10^{-9}$ by integrating the second bound in \eqref{toprough}.
+
+\pg{Inner trace}
+Use the horizon equation in the proof of \eqref{dicost}. On $|\z|\le.04$ the regular part of the potential differs from its polar limit by at most $200p+8M p^{1/8}$ by integration. Hence
+\[
+ |F_i-f_i|<8\cdot10^{-10},\qquad
+ |q''(0,p)|,\ |C_1-C_a'(0)|<2.4\cdot10^{-7}
+\]
+by Cauchy and $|\be''(0)t_i|\le p$. Here $s_0>.0287$ and $\Lambda_0<39.2$. On the circle $|C/\al|<4.51$ and $|R_1 C/\al|<50$, so $|C_1/s_0|<4.51$ and the second derivative of the latter product at zero is bounded by $62500$. Replacing $N'(q_i)/(p S_i)$ by $4d_i(p)/f_i$ costs less than $.011$, since
+$|S_i-2f_i|<1.7\cdot10^{-9}$, $S_i,2f_i>.419$, $|d_i|\le120000$ and the Taylor error in $N'$ is at most $26m(p)^2$. Replacing the next four terms by their leading values in Section~\ref{capfront} costs less than $.0002$ in sum. In particular the $q''$ term costs at most $.885\cdot.251\cdot2.4\cdot10^{-7}/(.999\cdot.0287^2)$. The radial average has error below $10^{-5}$ by $|R_0-2|<10^{-8}$ at these labels. The zeroth entry is below $10^{-5}$ by the neutral estimate just used, the same static bound and $|C_D/\al|\le5p$. Multiplication by $f_i/4<.26$ yields
+\[
+                   |d_i(p)-d_i(0)|<.004 .
+\]
+It follows by the identity for $L_a/p$ in Section~\ref{thirdcap} that $L_a(p)/p<-.057$ for all $0<p\le p_c$.
+
+\subsection{Completing the angular interval}
+Put $s_0^{\rm c}=-59/64$ in \eqref{topb}. This gives $b<89/113$ and $a>.99289$. In the trial, on $s_0^{\rm c}\le s_c\le1$, the tests in \fn{proof/hemisphere.py} require
+\begin{align}
+  g_\star(s_0^{\rm c})&<
+   \begin{cases}-.04 & 2^{-40}\le p\le2^{-30},\\
+                 -.000045 & 2^{-30}\le p\le1,\end{cases}\notag\\
+  \pd_{s_c}g_\star(s_c)&<-.00001\qquad (2^{-40}\le p\le1).
+ \label{tophem}
+\end{align}
+Use the same polynomial formulas as in Section~\ref{uphemi}, now covering the last panel through its right endpoint. Split the spin interval into $96$ equal cells for the derivative. The exact $L_a/p$ differs in value by less than $10^{-13}p^{-7/8}$, from the fraction of the two positive slopes and \eqref{toplim}. The cost is below $.00344$ on the first part and $.0000081$ on the second. Thus the exact rates stay below $\Omh/2$ everywhere on this upper interval. The overlap with the earlier result includes an open interval above the equatorial transition.

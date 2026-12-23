@@ -1,0 +1,67 @@
+\section{A real comparison up to the final spin}\label{highreal}
+Use the same class as in Theorem~\ref{realunique}, with distance $.004$ in \eqref{realtube}. For a test against the polynomial alone subtract $2.1\cdot10^{-12}$. The real multiplier uses $j=7/8$. For the null terms of Section~\ref{thirdreal} keep the signs and denominators and use the following coefficients in increasing powers of $z$,
+\begin{center}\scriptsize
+\begin{tabular}{crrrrrrrrr}
+\toprule
+ &\multicolumn{9}{c}{Coefficients}\\\midrule
+$P_{o0}$ & 8.475 &2.544 &18.582 &$-24$ &24 &24 &$-20.497$ &$-3.557$ &24\\
+$P_{o1}$ &$-24$ &$-13.108$ &$-11.059$ &$-24$ &3.61 &$-24$ &$-24$ &$-24$ &$-9.177$\\
+$P_{i0}$ &1.351 &4.687 &$-17.56$ &24 &$-24$ &$-24$ &8.591 &24 &$-17.985$\\
+$P_{i1}$ &$-.584$ &3.916 &24 &24 &$-.136$ &24 &24 &24 &24\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof through Section~\ref{finishreal} applies with $.53$ in place of $.43$ for the angular loss on the tail, since $2\cdot1.5\cdot.52/3<.53$. The other tail bounds there hold by the smaller distance and $q_j>.495$ at the trial, which approaches its outer trace uniformly.
+
+\subsection{Bounds relative to the exact solution}
+For the test on \eqref{highb} use the following table in Section~\ref{basejets},
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & All radii & Extra bound for $x\ge.008$\\
+\midrule
+$F$ & $1.2\cdot10^{-11}$ &\\
+$q,q_o,q_i$ & $10^{-12}$ &\\
+$q_\rho,D_\rho$ & $5\cdot10^{-11},\,4\cdot10^{-10}$ &\\
+$\ccr,\ccr_\rho$ & $5\cdot10^{-6},\,6\cdot10^{-4}$ &\\
+$\ca$ & $\min(.002,6\cdot10^{-13}/A)$ & $6\cdot10^{-9}$\\
+$\ca_\rho$ & $\min(.20,6\cdot10^{-11}/A)$ & $6\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $M=2.6\cdot10^{-13}$. The first three rows and direct $1/A$ estimates use \eqref{highlim}, Cauchy with radius $.0065$, $|z_\rho|\le2$, $|\gaA|\le1$, and $|F_D|\le4.03$. In particular
+\[
+ |\nabla_*\eta|\le2M,\qquad |(\nabla_*\eta)_\rho|\le(1/.0065+4)M.
+\]
+For $x\ge.008$ use $A>.00014$ if $\z\ge.01$. Here $|\nabla_* C|<3.3\cdot10^{-10}$ and $|\nabla_* C'|<1.1\cdot10^{-7}$ by the same radius. For smaller $\z$ use the circle of radius $.03$ about zero as in Section~\ref{highfield}, with $|\nabla_*\eta|\le3M$, $|\nabla_* C|\le900 M$, $|\al|\ge.014|\z|$ there. Divide by $\al$ and use Cauchy with radius $.01$ after removal of the singularities. Throughout use $\gamma/d\le A/d+y/4$, $|\gamma_\rho|\le\gamma$ in the $\ccr$ rows.
+
+For $x<.008$ take $X_c=x/e$ at the real center, and disks of radius $.008$ about it in $\z$. Here $e\sinh\xi>1.83$ at the center, so the strip contains disks of radius $.014$ by the formula for $H_{27/32}$. On the former disks $|\nabla_* C|<3.7\cdot10^{-10}$ by Cauchy. For $X_c\le y/500$ the proof of \eqref{histrong} applies throughout these disks, giving
+\begin{equation}
+ p|\Delta_X|\le .69 X_c^2,\quad
+ p|\nabla_* C|\le .065 X_c^2,\quad |\al|\ge1.93 X_c .         \label{highdisk}
+\end{equation}
+A geometric mean gives $y|\nabla_* C/\al|<3\cdot10^{-6}$. For $X_c>y/500$ use $|\al|\ge.64 X_c$, since $X_c<.273$. Thus the same estimate holds, proving the $\ccr$ entries by Cauchy on radius $.008$.
+
+For the absolute bounds on $\ca,\ca_\rho$ it suffices to consider $A_c<3\cdot10^{-10}$, so $X_c<1.56\cdot10^{-10}$. We bound $|\nabla_*\eta/\al|$ on the whole disk of radius $.008$ by $.0015$. For $p\ge1000X_c$ use \eqref{highdisk} and $|z|\le7.5 A^2$. For $p\le2000X_c^2$ use $|\nabla_*\eta|\le(1+2|z|)(2m(p)+2m_\star(p))$, with \eqref{highrough} and $m_\star(p)\le750p$. At $X_c\le10^{-12}$ use the first bound of the minimum. Above that use the second with
+\[
+ (4\cdot750\cdot2000 X_c+2M\cdot2000^{1/8}\cdot10^9)/1.93<.0012 .
+\]
+
+For $2000X_c^2\le p\le1000 X_c$ use the replacement of $q$ by $q_o$ on the left of \eqref{presscap}. The second member of the minimum in \eqref{highrough}, and the square estimate there, hold up to $p=1.56\cdot10^{-7}$ by the same trial bound. Here $|d_o|<752$ by Section~\ref{highangle} up to $2^{-44}$ and by $750+M p^{-7/8}$ above. In units of $bp$ the divided difference of the left side has modulus above $.35$. The load contribution is within $.001$ of $-1/2$ and the principal competing cost is at most
+\[
+                  2.06^2\cdot 8.01/(2000\cdot.88\cdot.335)<.058.
+\]
+The static contribution after replacement is at most $20000 A^2/b$ by \eqref{cancelslope}. The pressure average and remaining quadratic terms cost less than $20 A^2/b+10^{-8}p$. Indeed $|C|<7\cdot10^{-11}$, $|C'|<4\cdot10^{-9}$ by radius $.035$ on the potential change. With $|R_j'|\le400$, $|\chi|\le1.01$ and $|C_D|\le12p A^2$ the radial divergence costs at most $(A^2/b+p/16)\cdot 8\cdot10^{-8}$ before averaging. At integration label $p_s$ the divided neutral term is bounded by $40m(p_s)^2/p_s<7.1$ and $|(B_1)_D|<300p_s$. Hence
+\[
+                  |q-q_o|\le 10^6 X_c^2+2\cdot10^{-7}p .
+\]
+The trial costs at most $5.5 A^2$ with the $z$ term below $10^{-9} A^2$ in the difference. This proves the required disk estimate. Cauchy with radius $.008$ completes the last derivative allowance.
+
+\subsection{Quadratic inequality}
+Use Section~\ref{realcert} with $20$ angular panels and $32$ equal spin intervals. On the segment we use
+\[
+ |\pd_D\log S|\le2/.51,\qquad S<2.3,\qquad
+ |F_{DD}|/2\le2.3\max_{0\le v\le1}v/(.51+.49v^2)^3<6.
+\]
+Thus enclose $F$ with error $6(.004)^2+1.2\cdot10^{-11}$. The two additional rows in \fn{proof/rjets.py} have the same $5\cdot10^{-6}$ tail allowance and radial formulas. Use $12$ modes, with the additional table on $64$ cells in $v=X^{1/8}$ and the original table on $32$. Allow up to $34$ spatial and $9$ directional bisections. Use independent directional charts in the first angular panel at $x^{1/8}\le.25$ and $x^{1/8}\ge.999$ with the same $2^{-13}$ subtraction throughout. The criterion \eqref{realineq} is checked by the positive lower endpoints of the five pivots.
+

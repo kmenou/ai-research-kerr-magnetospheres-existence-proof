@@ -1,0 +1,126 @@
+\section{The finite checks and how to repeat them}\label{replay}
+The analysis uses finitely many strict inequalities between explicit functions. This section says which they are, what arithmetic establishes them, and how to run them. The programs and the results are in the repository that accompanies this paper, and the approximate solutions in a separate archive of data. File names in the text are relative to the folder of the data set in \fn{proof}, for example \fn{proof/stage3}. The single entry point is \fn{verify.py}. The file \fn{CLAIMS.md} lists the checks that each theorem needs.
+
+\subsection{What is checked}\label{whatchecked}
+\begin{enumerate}[label={\upshape(\alph*)},itemsep=2pt]
+ \item \emph{Residual.} The two norms in \eqref{resid}, or their counterparts on the other bands, for every spin of the band. The approximate solution is a polynomial with integer coefficients divided by a power of two. The residual is formed exactly up to enclosed rounding and expanded in Chebyshev polynomials. The absolute sums of the coefficients bound it everywhere, and an estimate on a complex ellipse passes from finitely many spins to the interval (Section~\ref{certificate}).
+ \item \emph{Boxes.} The bounds for the coefficients of the linearized equation, the position of the light surfaces, the separation from them on the contours, and the lower bound of the Hermitian form. The variables are the spin, the angular variable and the radial variable, and the height of the contour where it enters. Each box is accepted only if the inequality holds on all of it (Section~\ref{meshproof}).
+ \item \emph{Comparison.} The pointwise inequality of Section~\ref{real} for the difference of two real solutions, on boxes.
+ \item \emph{Overlaps.} The distance between two approximate solutions at a common spin (Section~\ref{contact}).
+ \item \emph{Constants.} The scalar inequalities quoted in the text, among them the convergence of the iteration.
+ \item \emph{Power and rotation.} Enclosures of the power, of the rotation law and of the flux inside caps, with their derivatives in the spin. The approximate solutions are evaluated in ball arithmetic. Bounds for the interpolation in the spin, for truncated series and for the distance to the exact solution are added (Section~\ref{transfer} and its counterparts). These checks are behind Theorem~\ref{mainpower} and the statements on the rotation law and the distribution of the power. Theorem~\ref{family} uses two of them, on the rotation near the axis (Sections~\ref{capfront} and~\ref{lowcheck}).
+\end{enumerate}
+For $0<d\le1/64$, which contains the data sets \fn{B} to \fn{I} and \fn{T}, there is a single box check. The approximate solution enters it only through bounds. Data set \fn{A} has its own.
+
+\subsection{Arithmetic}
+The residual test uses ball arithmetic \cite{Arb} and, for the large sums, integers of $448$ bits with an error radius (Section~\ref{certificate}). The boxes use IEEE binary64 with rounding to nearest, and each component of an enclosure carries an outward allowance that exceeds the accumulated rounding error (Section~\ref{meshproof}). This allowance is derived under the assumption that operations are not fused or reassociated and that subnormal numbers are kept. The build script sets the compiler accordingly. Python assertions must be active. No check uses random sampling. Floating-point predictions occur only in the choice of subdivisions and of end points for sign tests.
+
+\subsection{Results}
+Table~\ref{boxtable} gives the number of boxes visited. Roughly half of them are accepted. The others are divided, and the check fails if the smallest size is reached. The column \emph{strip} is the test of the coefficient bounds on a straight strip, \emph{roots} that of the light surfaces on the real axis, \emph{contours} that of the separation and coefficient bounds on the two contours, \emph{form} that of the Hermitian form and \emph{comparison} that of Section~\ref{real}. The last two columns are lower bounds of the smallest pivot in the last two tests. They are what remains after subtraction of the margin used in the estimates.
+
+\begin{table}[ht]
+\centering\small
+\caption{The box checks. The spin range of each band is divided into $32$ intervals.}\label{boxtable}
+\begin{tabular}{lrrrrrll}
+\toprule
+ & \multicolumn{5}{c}{Boxes visited} & \multicolumn{2}{c}{Smallest pivot bound}\\\cmidrule(lr){2-6}\cmidrule(lr){7-8}
+Data set & Strip & Roots & Contours & Form & Comparison & Form & Comparison\\\midrule
+\fn{A} & 83\,776 & 43\,162 & 561\,888 & 1\,805\,766 & 362\,180 & $7.5\cdot10^{-8}$ & $1.4\cdot10^{-6}$\\
+\fn{stage6} & 69\,914 & 47\,920 & 2\,685\,918 & 1\,903\,290 & 224\,908 & $1.5\cdot10^{-9}$ & $1.6\cdot10^{-6}$\\
+\fn{stage3} & 86\,074 & 48\,734 & 2\,214\,222 & 2\,432\,158 & 239\,432 & $4.1\cdot10^{-8}$ & $1.4\cdot10^{-6}$\\
+\fn{stage4} & 89\,242 & 50\,026 & 2\,030\,962 & 3\,053\,740 & 294\,624 & $1.4\cdot10^{-8}$ & $4.3\cdot10^{-7}$\\
+\fn{stage5} & 567\,624 & 59\,714 & 2\,788\,188 & 4\,612\,166 & 238\,392 & $3.3\cdot10^{-8}$ & $2.3\cdot10^{-7}$\\
+\fn{stage10} & 1\,287\,414 & 66\,254 & 3\,094\,574 & 4\,070\,902 & 228\,540 & $3.8\cdot10^{-9}$ & $8.8\cdot10^{-7}$\\
+\fn{stage14} & 1\,527\,040 & 97\,534 & 4\,010\,028 & 4\,367\,350 & 355\,344 & $1.6\cdot10^{-8}$ & $5.6\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The box check for $0<d\le1/64$ accepted $119\,497$ boxes, with smallest pivot bound $9.0\cdot10^{-5}$. The corresponding comparison check accepted $4\,408$, with smallest value $2.9\cdot10^{-6}$. Table~\ref{residualtable} gives the residuals. For the slow data sets the energy norm is the scaled one of \eqref{slowres}, and the allowed values are the same for all of them.
+
+\begin{table}[ht]
+\centering\small
+\caption{Upper bounds for the two residual norms at the starting height, and the values allowed by the iteration.}\label{residualtable}
+\begin{tabular}{lllll}
+\toprule
+Data set & Energy norm & Allowed & Weighted supremum & Allowed\\\midrule
+\fn{stage3} & $3.63\cdot10^{-30}$ & $2\cdot10^{-29}$ & $2.05\cdot10^{-19}$ & $2\cdot10^{-18}$\\
+\fn{stage4} & $5.60\cdot10^{-30}$ & $2\cdot10^{-29}$ & $2.56\cdot10^{-19}$ & $2\cdot10^{-18}$\\
+\fn{stage5} & $6.17\cdot10^{-30}$ & $2\cdot10^{-29}$ & $2.28\cdot10^{-19}$ & $2\cdot10^{-18}$\\
+\fn{stage6} & $1.22\cdot10^{-29}$ & $2\cdot10^{-29}$ & $4.64\cdot10^{-19}$ & $2\cdot10^{-18}$\\
+\fn{stage10} & $1.37\cdot10^{-28}$ & $2.6\cdot10^{-28}$ & $3.39\cdot10^{-19}$ & $3\cdot10^{-17}$\\
+\fn{stage14} & $1.25\cdot10^{-27}$ & $1.8\cdot10^{-27}$ & $5.21\cdot10^{-18}$ & $4\cdot10^{-17}$\\
+\fn{A} & $1.80\cdot10^{-27}$ & $3.5\cdot10^{-25}$ & $8.30\cdot10^{-19}$ & $5\cdot10^{-16}$\\
+\fn{B} & $6.51\cdot10^{-26}$ & '' & $4.32\cdot10^{-19}$ & ''\\
+\fn{C} & $2.43\cdot10^{-28}$ & '' & $3.10\cdot10^{-21}$ & ''\\
+\fn{D} & $1.67\cdot10^{-30}$ & '' & $1.17\cdot10^{-24}$ & ''\\
+\fn{E} & $8.50\cdot10^{-28}$ & '' & $1.47\cdot10^{-23}$ & ''\\
+\fn{F} & $5.81\cdot10^{-30}$ & '' & $1.42\cdot10^{-26}$ & ''\\
+\fn{G} & $1.25\cdot10^{-28}$ & '' & $2.49\cdot10^{-29}$ & ''\\
+\fn{H} & $4.27\cdot10^{-27}$ & '' & $8.33\cdot10^{-29}$ & ''\\
+\fn{I} & $5.47\cdot10^{-26}$ & '' & $1.24\cdot10^{-28}$ & ''\\
+\fn{T} & $6.85\cdot10^{-27}$ & '' & $9.80\cdot10^{-29}$ & ''\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparing two approximate solutions}\label{contact}
+On an overlap of two bands one has to know that the two constructions give the same field. The data sets have different spin parameters and may have different panels, so their coefficients cannot be compared directly. We describe the comparison used on the four middle bands. Fix a common spin $b_l$. In ball arithmetic construct for both the nine arrays of Section~\ref{certificate} at $b_l$, padding the shorter final panel with zero coefficients in the Chebyshev basis. Take the maximum over the panels and the nine arrays of the norm of the difference, using absolute sums with radial weights $(17/16)^k$. If it is below $10^{-22}$, then $F$ and $w_t$ of the two agree to within $10^{-21}$ on the real rectangle. The definitions of $D,q$ and the bounds on $F,S,h$ then give differences below $10^{-19}$ in the two real quantities. In this calculation use $\log F$ and $\log(2-pF)$ after separating the common singularity at the axis.
+
+The exact solutions are close to their approximations by \eqref{realbound} and its counterparts. The total distance is therefore far below the radius in Theorem~\ref{realunique}, whose other hypotheses hold by the trace statements, evenness and Section~\ref{polar}. Hence the two solutions coincide at $b_l$. By continuity the comparison applies in a neighborhood of $b_l$, and by analyticity the solutions agree on the connected overlap. For the last step apply the identity theorem at each fixed finite $\z$ and positive label, and then take traces.
+
+The comparison goes through a third polynomial at the common spin alone, in the files \fn{M0.json}, \fn{H40.json} and \fn{H625.json}, so that each program reads one data set. The two highest bands are compared directly with their predecessors, with the radial weights and tolerances of Sections~\ref{topcheck} and~\ref{highcheck}, and the slow ones in Section~\ref{slowproof}.
+
+\subsection{How to repeat them}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\fn{python verify.py build} & compiles the programs\\
+\fn{python verify.py quick} & all checks that need no large data set, in a few minutes\\
+\fn{python verify.py chart 3} & everything for one data set\\
+\fn{python verify.py existence} & the checks behind Theorems~\ref{main} and~\ref{family}\\
+\fn{python verify.py all} & all checks, those on power and rotation included\\
+\bottomrule
+\end{tabular}
+\end{center}
+With eight processes all checks take about an hour and a half. The last command also covers two subjects outside this paper, which \fn{CLAIMS.md} lists separately. Each run compares its box counts, pivot bounds and residual norms with the stored record. The record was made on a different processor and with a different compiler than the last repetition. The two agree in every box count and in every digit of the pivot bounds.
+
+\subsection{Separate derivations}\label{separate}
+Some statements were derived and programmed a second time without using the original code. The reduction of Section~\ref{maxwell} was checked in exact rational arithmetic, starting from the Kerr metric. The matrix of the Hermitian form was derived again from the density \eqref{density} and compared entry by entry with the one in the box program at sample points in each data set with a box check. The quadratic form of Section~\ref{real} was derived again from its definition \eqref{posreal}, and the inequality \eqref{realineq} was tested for finite differences of two solutions, on every data set. The estimate of Lemma~\ref{twovar} and its versions for the other bands were tested against third derivatives of the density. The expansion \eqref{spatial} was compared with the rotation of the approximate solutions. The components of Maxwell's equations \eqref{ffe} were evaluated directly on every approximate solution. These comparisons are at sample points and are not part of the proof. They guard against an error that the original program and the text might share.
+
+\subsection{The energy flux in Lean}\label{lean}
+Once the field exists, the sign of the energy flux follows from the field equations and from regularity at the two ends (Section~\ref{maxwell}). This implication has been formalized in Lean~4 \cite{Lean} with the library mathlib \cite{mathlib}. The main theorem, \fn{Kerr.EM.force_free_extraction}, is about any two-form $\F$ on the northern exterior, for $M=1$ and $0<a\le1$, with the following properties.
+\begin{enumerate}[label={\upshape(\alph*)},itemsep=2pt]
+ \item The components of $\F$ in Boyer--Lindquist coordinates depend on $r$ and $t$ only. They are differentiable for $r>r_+$, $0<t<1$ and continuous in $t$ on $[0,1]$. The form is degenerate, $\F_{T\phi}=0$ on the axis, and \eqref{ffe} holds for $r>r_+$, $0<t<1$.
+ \item There is a flux function $p$ with $\F_{r\phi}=p_r$ and $\F_{t\phi}=p_t$. At each radius, and for the limits at the two ends, it is a $C^1$ function of $t$ on $[0,1]$ with $p=0$ on the axis, $p=1$ on the plane and $p_t>0$ for $t>0$.
+ \item For each fixed $t>0$, $p$ and $p_t$ converge at both ends. The component of $\F$ along $\dd(r_+/r)\wedge\dd t$ stays bounded there, in ingoing coordinates at the horizon and in outgoing coordinates at infinity.
+\end{enumerate}
+The functions $\Om$ and $H_{\rm pol}$, their signs and the end conditions \eqref{ends} are not hypotheses. The theorem derives that $0<\Om<\Omh$ and $H_{\rm pol}<0$ on every surface $0<p\le1$. It also derives that, at each radius, the energy leaving per unit time through the polar cap inside the surface $p$, defined by the Maxwell stress energy tensor, has the derivative $-2\pi\Om H_{\rm pol}>0$ in $p$. The total power is therefore positive, independent of the radius and equal to \eqref{powerdef}.
+
+The solutions of Theorem~\ref{main} have the properties (a)--(c) at every spin, by statement (i), Sections~\ref{maxwell} and~\ref{polar} and the corresponding estimates on the other bands. The Lean theorem thus gives statement (iv) a second time. It does not show that such fields exist. Existence, the estimates and the finite checks are not formalized.
+
+The project has $102$ files with about $11\,000$ lines and uses Lean 4.24.0 and mathlib at its tag v4.24.0. No statement is left without proof, and no axiom is used beyond the three standard ones of Lean. The project was compiled for this paper, and all its declarations were replayed through Lean's kernel. It is in the folder \fn{lean} of the repository.
+
+\subsection{Extremal spin in Lean}\label{extremal}
+The theorem of Section~\ref{lean} allows $a=1$, a spin at which we have not constructed a field. The same project proves that such a field would be less regular than those of Theorem~\ref{main}. The obstruction sits at the pole of the horizon, the point $r=1$, $t=0$ where the horizon meets the rotation axis. Let $a=1$, let $\F$ have the properties (a)--(c), and let $\F_{rt}$ be its component along $\dd r\wedge\dd t$ in ingoing coordinates.
+\begin{enumerate}[label={\upshape(\roman*)},itemsep=2pt]
+ \item (\fn{extremal_axis}) Suppose that $p_t$ is continuous along the axis up to the horizon and positive at the pole. Then $\F_{rt}$ is unbounded on the axis, and $(r-1)\F_{rt}\to-p_t(1,0)$ as $r\to1$.
+ \item (\fn{no_smooth_corner}) Suppose that $\F_{rt}$ is bounded near the horizon on each set $t\ge u>0$, with a bound that may depend on $u$. Suppose also that at one radius $r>1$ the flux density $p_t$ is positive on the axis and $\F_{Tt}$, $\F_{t\phi}$ are differentiable in $t$ there. Then $p$ is not of class $C^\infty$ on any rectangle $1\le r\le1+\varepsilon$, $0\le t\le\varepsilon$.
+\end{enumerate}
+A field that is smooth up to the axis and the horizon has the additional properties in (ii), unless its flux density vanishes on the whole axis. For the fields of Theorem~\ref{main} it is positive there. In this sense no field of the kind considered here is smooth at the pole of an extremal horizon. The full names begin with \fn{Kerr.EM.Magnetosphere}.
+
+\pg{The reason}
+Both statements can be understood from a short calculation, whose formulas are checked symbolically by \fn{independent/extremal.py}. In Section~\ref{maxwell} we had $\F_{rt}=B/\Delta$ with $B=p_t(a-R\Om)+\Sigma H_{\rm pol}/s$ in ingoing coordinates. On the axis $\Sigma=R$, and $H_{\rm pol}/s$ has the limit $\tfrac12H_{\rm pol}'(0)\,p_t$. The first condition in \eqref{ends} gives $H_{\rm pol}'(0)=-2(\Omh-\Om(0))$ if $p_t>0$ at the pole. Hence, for every $0<a\le1$,
+\[
+  \F_{rt}\big|_{t=0}=-\Omh\,\frac{r+r_+}{r-r_-}\,p_t(r,0),\qquad r_-=1-\sqrt{1-a^2}.
+\]
+If $a<1$, this has the finite value $-a\,p_t/(2\sqrt{1-a^2})$ at the horizon. If $a=1$, then $r_-=r_+=1$, and the denominator vanishes there.
+
+Away from the axis $\F_{rt}$ is bounded at $a=1$ only if $B$ vanishes to second order at $r=1$. The additional condition $\pd_rB=0$ was found by Gralla and Jacobson \cite[eq.~(120)]{GJ}, and Camilloni et al. \cite[Section~4.1]{CamEx} integrated it. For the angle $t$ of the surface $p$ as a function of $r$ and $p$ it says that, on the horizon,
+\[
+  \frac{\dd}{\dd t}\Big(\frac\Sigma s\,\pd_rt\big|_p\Big)=-\frac2s\Big(1+\frac{\Sigma\,\Om}{1-2\Om}\Big).
+\]
+Suppose that $p_t>0$ on the axis at both ends. Then \eqref{ends} gives $\Om(0)=\Omh/2=1/4$. As $t\to0$ the right side is $-2/t$ to leading order, and $\Sigma/s$ is $1/t$. Hence $\pd_rt|_p$ contains the term $-2t\log t$, whatever the constant of integration, and the mixed derivative $p_{rt}$ diverges logarithmically at the pole. The project contains this law with its finite part (\fn{corner_precise}). It proves (ii) without the assumption on $p_t$ at the two ends.
+
+\pg{Relation to Theorem~\ref{main}}
+The fields of Theorem~\ref{main} are of class $C^1$ at the pole of the horizon. The formula for $\F_{rt}$ shows that this regularity is not uniform as $a\to1$, unless the flux density at the pole tends to zero. The factor $a/(2\sqrt{1-a^2})$ is $17.0$ at the last spin $a=\sqrt{1155}/34$ and grows without bound. Since $\dd t$ vanishes on the axis, the factor enters the first derivatives of $\F$ in regular coordinates. It does not by itself make $\F$ large. The statements above assume that a field is given. They do not show that one exists at $a=1$, nor that the family has a limit there.

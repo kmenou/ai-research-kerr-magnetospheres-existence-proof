@@ -1,0 +1,194 @@
+\subsection{Enclosing the fields on boxes}
+The shape and matrix checks use a separate calculation from the small residual check. In \fn{proof/tables.py} the spin coefficients, with their first angular and radial rows as required, give bounds for the nine fields
+\[
+      u_r,\ w_r,\ u_{r,i},\ w_{r,i},\
+      V_r,\ W_r,\ B_r,\
+  \frac{V_r(v)-V_r(1)}{1-v},\quad
+  \frac{W_r(v)-W_r(1)}{1-v}.
+\]
+Here $w_r=(1+\pd_\ell)u_r$, $W_r=(1+\pd_\ell)V_r$. We use local power series for their evaluation on boxes, with absolute remainders, as follows.
+\begin{itemize}
+\item At degree zero absorb the tail of spin degrees $12$ and higher of each field by Chebyshev sums at weight $17/16$. Merge the first fourteen panels, $0\le y\le 2^{-17}$, by retaining the angular constant row of the fourteenth panel on this group and adding the largest weighted norm of the difference over the group. The other panels keep their own polynomials.
+\item Truncate to angular degree $12$ and radial degree $53$, adding the discarded weighted sums to the errors. Convert to powers of the local $Y$ and of $32v-i$ for each $0\le i\le32$ by the Chebyshev recurrence. Discard powers of $32v-i$ above $20$, adding the absolute coefficient sum. Use such a table only after checking $|32v-i|<1$ on the entire box. Rounding to multiples of $2^{-43}$ and deletion of very small terms cost at most the explicit coefficient changes, bounded with balls. For each table a final multiple of $2^{-43}$ is checked strictly larger than the accumulated bound. The calculation is in \fn{trial/model.py} and \fn{proof/tables.py}.
+\item Use $32$ spin subintervals of width $1/16$ for $\varpi$ and enclose $b$ by \eqref{spinparam}. Form the local tables for the spin subinterval by summing those for the $12$ retained terms using $T_j(\varpi)$ by three-term recurrence and taking absolute coefficients on errors. Use independent real coordinates for $x^{1/8},Y,\tau^2,\varpi$. For a straight strip use a fixed $\tau=.09375$ with the third variable instead varying the height multiplier between zero and one. Conjugation covers the other half. For the purely real checks set the imaginary factor to zero. The parameter $x^{1/8}$ runs from zero to one, beginning with $64$ closed subintervals of equal length. The angular coordinate always runs from $-1$ to $1$. The boundary of each deformed curve uses the entire range in \eqref{curves}.
+\end{itemize}
+In particular $x^{1/8}$ is real and different from the polynomial variable $v=x^{1/8}(r_+/(xr))^{1/8}$, which may be complex. The eighth root uses three square roots with positive real part.
+
+
+\pg{Quadratic arithmetic}
+We specify the arithmetic in \fn{geometry/jets.hpp} and \fn{geometry/box.hpp}. A real quantity $L$ is enclosed by
+\[
+       c+\sum_{i=1}^4 v_i u_i+\sum_{1\le i\le j\le4} q_{ij}u_i u_j
+                      +[-e_L,e_L],\qquad |u_i|\le1.
+\]
+Write $l_L=\sum|v_i|$, $q_L=\sum|q_{ij}|$, $r_L=l_L+q_L+e_L$ and $m_L=|c|+r_L$. Range tests can use the fixed sign of $u_i^2$ in the four diagonal entries. Each component is binary64 with rounding to nearest and gradual underflow, without reassociation or fused contraction. Square root uses correct rounding. Dyadic box centers and half-widths are exact through the maximum $25$ bisections. Non-dyadic constants needed as exact decimals in the matrix operations use \fn{op} enclosures.
+
+The following are the mathematical operations before allowances for rounding.
+\begin{enumerate}[itemsep=1pt]
+\item Add coefficients and errors. For products retain all terms up to degree two. The extra error is at most
+\[
+  e_a|c_b|+e_b|c_a|+(q_a+e_a)r_b+l_a(q_b+e_b).
+\]
+\item Divide only with a strict lower bound $d_b>2^{-140}$ on the divisor. Find the polynomial quotient $z$ by matching degree zero, one, and two in that order, using the stored lower orders of $z$ at every step. Bound the remaining error by
+\[
+ \frac{e_a+|c_z|e_b+(e_b+q_b)(l_z+q_z)+l_b q_z}{d_b}
+\]
+plus the coefficient matching error divided by $d_b$.
+\item For a square root with input lower bound $d>2^{-140}$ use a positive quadratic approximation $z$ and bound the error by $|a-z^2|/(\sqrt d+\inf z)$. If positivity of $z$ fails, enclose by square roots of the endpoints. Complex numbers are stored as $a+\iu\tau d$ with real quadratic entries. For a complex square root take $q=\sqrt{(\re z+|z|)/2}$ and imaginary part $\im z/(2q)$. The branch requirements are enforced by the positivity and division checks.
+\end{enumerate}
+
+For the roundoff margins take $\epsilon=2^{-42}$ and $\epsilon_s=2^{-800}$. We detail the path bounds so the rounding constants can be checked. A single operation has absolute error at most $u$ times the exact modulus plus $2^{-1074}$, $u=2^{-53}$. In addition use this bound relative to the stored coefficient with $2u$ and $2^{-1073}$. For multiplication each coefficient is a sum of at most four products and each ordered pair of input coefficients contributing to a retained term occurs once. Thus summing all coefficient errors costs at most $16u\,m_a m_b+2^{-900}$. For the quotient, in each position form the residual for $a-bz$ with all previously computed entries of $z$ held fixed. At quadratic order the expression is the stored input coefficient minus one product with $c_z$ and at most two products of linear coefficients, followed by division by $c_b$. Applying the single-operation bound through the division, then multiplying back by $c_b$, costs in total at most $32u(m_a+m_b m_z)+2^{-900}$ in the matched coefficients. Here each product of absolute coefficients again occurs at most once before the absolute sums are taken. Guards on the operands use $m<2^{120}$, so this covers absolute underflow errors also after multiplication back. The error for a scalar product by a single constant can instead be expressed relative to the stored output.
+
+The code uses $\epsilon$ in place of the small multiples of $u$ and adds $\epsilon_s$. Positive sums and products use an extra factor $1+\epsilon$ or the surplus in the magnitude term. The longest path in a sum for the errors above uses fewer than $64$ rounded operations, including the sums of absolute coefficients and the final quotient. For instance a magnitude uses four linear and ten quadratic entries, one error and the center. The upper and lower accessors of a real model include an $\epsilon m$ allowance. For a complex modulus, where the square root can enlarge an absolute underflow term, add $2^{-480}$. These rules give outward bounds also for the rounding of the error calculation itself. Failed positivity or guards force subdivision or a failed run.
+
+Exponentials $\exp(\iu\tau H_j)$, $\exp(-2\iu\tau g)$ and the divided exponential $(\exp(w)-1)/w$ use the power series through degree $18$. The argument has modulus at most $.6$ as checked and the remaining absolute sum is less than $10^{-18}$ by the geometric tail. The allowance on the scaled imaginary entry is $4\cdot10^{-17}$, using $\tau\ge3/64$ whenever the imaginary part matters. Each local table remainder is applied in the real entry and after division by a lower bound on $\tau$ in the other entry.
+
+\subsection{The geometric comparisons}
+The executable \fn{geometry/check.cpp} covers each initial box by bisection until the target inequalities pass. The heuristic choosing which variable to bisect has no role in accepting a box. There is no omission of the point $x=y=0$ or of an angular interval in the tail. On boxes of the first merged panel with $x^{1/8}\le1/4$, the direction $(Z,U/4)$ may be enclosed independently of the radius, by the two arcs
+\[
+           (1,w)/\sqrt{1+w^2},\qquad(w,1)/\sqrt{1+w^2},
+                         \quad 0\le w\le1 .
+\]
+An interval for $\gamma$ from zero to the ordinary upper bound is sufficient there. Bisections of $[0,1]$ for $w$ are also allowed. End divisions by $x$ use explicit factors, for instance
+\[
+ xr=x+\tfrac12 e(\exp(\iu\tau H_j)+x^2\exp(-\iu\tau H_j)),\quad
+ \al/x=\frac{\tfrac12 e(\exp(\iu\tau H_j)-x^2\exp(-\iu\tau H_j))}
+                       {(xr)^2+x^2 a^2}.
+\]
+
+Here is the list of checks in \fn{shapes.hpp}, with the command-line mode numbers. In all cases $\K$ and the derivatives and values with solution-dependent arguments use the reference.
+\begin{description}[itemsep=4pt,leftmargin=2em,labelwidth=1.6em]
+\item[$0$] On the entire straight strip check \eqref{regular}, \eqref{angular}, \eqref{referenceend} and the bound $C_r b^{k_b}$ on the absolute prefactor in \eqref{dctlift}. Also check
+\begin{align*}
+  |\mu|&<.318,& |z|+|1-z|&<1.14,&
+           |z|&<4.5 A^2\quad(x\le.036),\\
+  D_c&>.54,&|w_t-1|&<.47,&|\sigma|&>.965,\\
+  .80&<16\la^2/(q_o(2-p)^3)<1.30 .
+\end{align*}
+The same mode checks \eqref{dd} and $1<(4O/w_o)^2<1.14$. For the outer differences use $\al/x,z/x^2,X/x$ and \eqref{trial} before dividing by $A^2$.
+\item[$1$] On both deformed curves check \eqref{am}, \eqref{ks} and $|q-r_z\qb|<Z$ if $x>.035$. The latter holds also on $x\le.035$ since $|q-r_z\qb|\le 8.1 A^2$ there. For the last bound of \eqref{am} use
+\[
+    |\re z|^2/(.005\zzr)=200 x^2 (\re(z/x^2))^2(x^2 R_{\rm r})/(2r_+)
+\]
+and evaluate $1-\zzr$ by factoring the difference of squared radii. The squared comparison uses $12.24<3.5^2$, covering also the relative rounding below $10^{-14}$ in the two fixed positive coefficients entering this subsidiary comparison. Factors $g/Z$, $g'/Z$ are computed with the common $x$ removed.
+\item[$2$] On the real interval check $16\la^2 w_o/(2-p)^2<1.30$ and $\mathfrak m>.30$ including both limiting ends. Near infinity this uses the outer factorization at the end of Section~\ref{physical}. Near the horizon the latter uses the factored expression in Section~\ref{physical}, computing $(q-q_i)/(1-v)$ by the divided polynomial rows and $\sum_{k=0}^{15}v^k$ for $(1-X^2)/(1-v)$. Also check \eqref{bs}. Near zero of $\K$ estimate $U^2$ by the interval
+\[
+      \frac{c^2/S+[-.00011,.00011]}{\mu^2+c^2/(16 S)}
+\]
+from $\K/\gamma^2=c^2/S-U^2(\mu^2+c^2/(16S))$. It is first verified that $|\mu|>.12$ there.
+\end{description}
+
+
+\subsection{Factorization for the matrix test}
+Mode $-1$ proves Proposition~\ref{pivots}. We give the algebra of this test, since evaluating the unscaled matrix \eqref{complex} by direct interval operations fails near the two ends. Let $e_q=(0,1,0)\tr$, $T=\diag(1,Z,Z/y)$,
+\[
+ A_0=\frac{T\tr\Am T}{p A},\qquad
+ B_0=\frac{T\tr\Bm}{p A U},\qquad
+ C_0=\frac{\Cm}{p A U^2},\qquad
+ H_0=\frac{U}{16 Z}\zz,\qquad L_0=T J\PP\tr T^{-1}.
+\]
+The quantities here are local to the matrix calculation. Substitute
+$X=T(\widehat P+e_q H_0 U E)$, set $B_s=B_0+A_0 e_q H_0$ and
+$P_s=(\phi-1)A_0 e_q H_0/(\iu\tau)$.
+Divide the Hermitian form by $p A W$. In the variables $\widehat P,U E$, the upper left block, cross block and real lower block before \eqref{tilt} are respectively
+\begin{align}
+ &\frac{\iu}{4\tau W}\{L_0 A_0-(L_0 A_0)^\dagger\},\notag\\
+ &\frac{\iu}{4\tau W}
+       \{L_0 B_s-\overline{J(B_s+\iu\tau P_s)}\},\notag\\
+ &-\frac1{2\tau W}\im\op{sym}
+         \{J(\phi H_0\tr e_q\tr B_s+ H_0\tr e_q\tr B_0+C_0)\}.  \label{shift}
+\end{align}
+Here $\op{sym}$ averages a matrix with its transpose. These identities follow by multiplying the triangular form in \eqref{complex} out and using real $E$. In particular the sign on the conjugated mixed term accounts also for the shifted angular entry. In the first two blocks the code uses a sum and a divided difference. For scalars $a_1,a_2$, write
+\[
+ \frac{\iu(a_1-\bar a_2)}{4\tau}
+  =\frac14\left\{-\frac{\im(a_1+a_2)}\tau
+               -\iu\tau\,\frac{\im((a_1-a_2)/(\iu\tau))}{\tau}\right\}.
+\]
+This gives the entries called \fn{part} and \fn{dif} with the stored imaginary scaling. The exact identity $\phi-1=(-2\iu\tau g)(\exp(-2\iu\tau g)-1)/(-2\iu\tau g)$ is used at small $g$.
+
+\pg{Bulk derivatives}
+For checking \fn{quadratic.hpp}, put $f=\al/A$, $N=y C/A$, $N_D=y\be's/(h A)$, $j=2(1-t)/h$ and $l=j(2/h-1)$. Thus
+\begin{align*}
+  S_D/S&=j,& j_D&=-2s/h^2+4\be s(1-t)^2/h^3,
+          & N_{DD}&=N_D j/h,\\
+  G_D/G&=l,& l_D&=j_D(2/h-1)+2j^2\be s/h^2.
+\end{align*}
+Use $a_c=f^2 c^2/S$, $F_0=Z^2 a_c-U^2\mu^2$, $M=F_0 G$ and
+\[
+ a_{c,D}=-f^2 c(2-c)j/S,\qquad
+ a_{c,DD}=f^2\{[1+(1-c)^2]j^2-c(2-c)j_D\}/S .
+\]
+Write $j_1=a_{c,D}+\gamma^2(M N^2)_D$, $j_2=a_{c,DD}+\gamma^2(MN^2)_{DD}$. Then
+\[
+ A_0=\bar f\begin{pmatrix}
+ j_2/(2q)&-Zj_1/(2q^2)&\gamma(MN)_D/q\\
+ *& F_0\RR/q^3&-Z\gamma MN/q^2\\
+ *&*&M/q
+ \end{pmatrix}
+\]
+is symmetric. For the mixed block put $Q=q_o+q_i$, $O_j=\pd_{q_j}O$ and
+\[
+ n_c=\mu-(a/d)\al^2 c,\quad
+ d_c=(a/d) f^2(1-c)j\RR+n_c (G N^2)_D,\quad
+ \ell_j=\la^2/q_j .
+\]
+In this display $j$ in $(1-c)j$ is the logarithmic derivative of $S$. With end index $k$,
+\begin{align*}
+ (B_0)_{0k}&=\bar f U\gamma^2 d_c O_k/q,\\
+ (B_0)_{1k}&=\bar f (U/Z)(\la^2/Q-n_c\RR O_k/q^2),\\
+ (B_0)_{2k}&=2\bar f U\gamma n_c G N O_k/q,\\
+ C_0&=-\bar f\,\diag((1-z)\ell_o,z\ell_i)/Z^2 .
+\end{align*}
+For example $\partial_{q_k}\K=2bp n_c O_k$. These formulas are direct second derivatives of \eqref{density}.
+
+\pg{Cancellation at either anchor}
+Choose an anchor $n=i$ or $o$, the other index $m$, and sign $\epsilon_n=1$ or $-1$ respectively. Either expression gives the same quadratic form before the last scaling. Write
+\[
+  w_b=(r_z)_m,\quad w_a=w_b/A^2,\quad
+       q_a=(q-q_n)/A^2,\quad \mu_0=\la q_n .
+\]
+Thus $\mu=\epsilon_n(\mu_0-w_b/2)$. At the outer anchor the divided quantities use $z/x^2$, $X/x$ and \eqref{trial}. At the inner one use
+\[
+ \frac{1-X}{\al^2}=\frac{R^2}{r(r-r_-)},\qquad
+ \frac{1-z}{\al^2}=\frac{(r+r_+)R}{r-r_-},\qquad
+ \frac{F-F_i}{1-X}=b\left[-(1+X)V_r+
+                 \frac{V_r(v)-V_r(1)}{(1-v)\sum_{k=0}^7 v^k}\right]
+\]
+and likewise for $w_t$. In $q=w_t(1/S-\be p)$ take the divided differences of $w_t,F,\be$ before interval evaluation.
+
+
+Define $a_s,b_k$ by the identities
+\begin{align*}
+ F_0\RR/q^3&=-U^2\ell_n+Z^2 a_s,\qquad
+ \la^2/Q-n_c\RR O_k/q^2=\ell_n\mathbf1_{k=n}+A^2 b_k .
+\end{align*}
+Compute them without small-denominator subtraction, using
+\begin{align*}
+ a_s&=a_c\RR/q^3-U^2\gamma^2
+ \left\{w_a(-\mu_0+w_b/4)\RR/q^3
+      +\mu_0^2\left(GN^2/q^3-q_a\frac{q^2+q q_n+q_n^2}{q^3q_n^3}\right)\right\},\\
+ b_k&=-O_k\left\{(-\epsilon_n w_a/2-(a/d) f^2 c)\RR/q^2
+       +\epsilon_n\mu_0\left(G N^2/q^2-q_a\frac{q+q_n}{q^2 q_n^2}\right)\right\}.
+\end{align*}
+These are the entries \fn{aa} and \fn{bb}. Put
+\[
+  r_n=1-\re w_b,\quad r_f=Z^2\re w_a,\quad
+  k_f=-(U^2/16)\re w_a,\quad k_n=1-\gamma^2 k_f .
+\]
+Thus $\zz_m=\gamma^2 r_f$ and $1-(U^2/16)r_n=Z^2 k_n$. With
+\[
+ K_n=\ell_n k_n+\gamma^2 b_n+a_s r_n/16,\qquad
+ K_f=\ell_n k_f+b_m+a_s r_f/16 ,
+\]
+one obtains $(B_s)_{1n}=\bar f Z U K_n$ and $(B_s)_{1m}=\bar f Z U\gamma^2 K_f$. Multiply the far column and row of the full matrix by $1/\gamma$. For example in the cross block $B_s$ now uses $\bar f Z U (K_n,\gamma K_f)$ in angular row and order $(n,m)$. In $P_s$ use $g/A^2$ in the divided exponential. For the third block of \eqref{shift} define $a_n=r_n U^2/16$, $a_f=r_f U^2/16$. After the far scaling the matrix inside the parentheses multiplying $J$, in this same order, equals
+\[
+ \bar f\begin{pmatrix}
+  \phi a_n K_n+a_n\gamma^2 b_n-k_n\ell_n+\gamma^2 w_a\ell_n
+       &\gamma a_n(\phi K_f+b_m)\\
+  \gamma(\phi a_f K_n+\gamma^2 a_f b_n-k_f\ell_n)
+       &\gamma^2 a_f(\phi K_f+b_m)-w_a\ell_m
+ \end{pmatrix}.
+\]
+In particular the $\gamma^{-1}$ scaling does not require an interval inverse in the compactified corner.
+
+Finally add the scaled diagonal \eqref{tilt} and subtract the scaled right side of \eqref{point}. For example the tilt before the far scaling is $\gamma^2/(A W)$ times the derivative of the bracket in \eqref{tilt}. All factors are taken at the indicated complex or real radius. The real factor $W$ is evaluated from the norm ratio for $\cosh\z,\sinh\z$. Factor the resulting matrix by Hermitian elimination on its first three variables. Set the imaginary off-diagonal of the remaining Schur complement to zero, since the two loads are real. Positivity of its two further real pivots then proves \eqref{point}. The test requires a lower endpoint greater than $10^{-14}$ for every pivot. 

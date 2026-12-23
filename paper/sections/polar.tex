@@ -1,0 +1,133 @@
+\section{Polar rotation and the appearance of a minimum}\label{poleturn}
+For either end use the axial limit of the inverse flux factor, writing
+\[
+ f(\z)=\lim_{p\downarrow0} F(\z,p),\qquad
+                f_i=f(0),\qquad f_o=\lim_{\xi\to\infty}f(\xi).
+\]
+We reserve $F_i,F_o$ with capital letters for the end functions of label. Positive upper and lower bounds hold on the real line. The analogous quantities for the trial have a star. Let
+\[
+                    L_a(p)=\Om(p)/\Omh-\tfrac12 .
+\]
+We shall prove, uniformly along the constructed interval,
+\begin{align}
+  L_a(p)&=\kappa p+K p^{3/2}+O_\epsilon(p^{2-\epsilon}),\qquad
+          K=\sqrt2\,a(\Omh/2)^2 f_o^{3/2}>0,\notag\\
+  8\kappa&= f_o-(e+1/e-1)f_i+f''(0).                        \label{spatial}
+\end{align}
+Here $\epsilon>0$ is arbitrary, and the remainder estimate holds after any fixed number of logarithmic flux derivatives. The prime on $f$ is in $\zeta$. The proof exploits the bounds available for this family. In particular it gives control after differentiation. The $p^{3/2}$ term is forced even at the critical spin.
+
+\subsection{A rate at the outer corner}
+Write $A=\al>0$ at large real $\z$, and $\Delta_q=q-q_o$. Put $U=D-D_o$, where $D_o$ is the signed outer trace. By \eqref{polarq}, \eqref{endstrong} and \eqref{referenceend},
+\[
+           |\Delta_q|\le C_1\min(p,A^2/p),\qquad
+                 |U|\le C_2 A.
+\]
+The second inequality is integration from the wall. This also proves uniform convergence of $F$ through the pole, since $F/(2-pF)=\exp(2D-\ell-2\be(1-t))$. The constants here and below can be taken uniform by compactness and the estimates above.
+
+We improve this to
+\begin{equation}
+ |U|+|\Delta_q|+|C|+|\pd_\z C|
+                         =O_\epsilon(A^{2-\epsilon}).          \label{cornergain}
+\end{equation}
+For this purpose suppose $U=O(A^\rho)$ uniformly, $1\le\rho<2$. Every fixed number of real radial derivatives is bounded by $O_\epsilon(A^{\rho-\epsilon})$. Indeed all higher derivatives are uniformly bounded on real unit segments by interior Cauchy. Interpolate the first fixed derivatives from values at $m$ equally spaced points with spacing $A^{\rho/m}$. Taylor's theorem bounds the order $j$ error as well as the combination of values by a constant times $A^{\rho(1-j/m)}$. Take $m$ large. This proves the same bound for $C,C'$ since $\be,\be',\be''=O(A^2)$. The radial derivatives of $q$ are bounded as well.
+
+Use the exact pressure equation with flux $\Psi=-\Gamma^*/(bp)$ and measure $p^2/\al$, as in \eqref{pr2}. For $h_s=\rho-\epsilon>0$, it gives
+\begin{align*}
+ \Psi_1&=\frac12\{\la^2-O^2/q^2\}+O(A^2+p A^{2h_s}),\\
+ |\Psi_0|&\le C_3(A^2+p A^{2h_s}),\\
+ |y(\pd_\z-\chi)\Psi_2|&\le C_3(A^2+p)A^{h_s}.
+\end{align*}
+To see this, the terms from $N/S$ have $N=O(p^2)$, $N'=O(p)$, so the coefficient $\al^2/(bp)$ is harmless. The remaining static terms with $\al^2$ already have the factor $p$. In the potential use $\mu^2-O^2=O(A^2)$. In the quadratic terms use $\omega_c=y C$ and $\omega_D=O(y A^2)$ in \eqref{signed}. One radial differentiation preserves the indicated bounds, since $|\chi|$ is bounded at this end.
+
+It follows by integrating from the pole that
+\[
+ \left|\frac12\{\la^2-O^2/q^2\}\right|
+                       \le C_4(A^2+p A^{h_s}).
+\]
+In this integration the kernel is $\exp(2(s-\ell))$ for $s\le\ell$. The left side is comparable to $|\Delta_q|$ by $O=\la q_o$ and positivity. Combining with the original $A^2/p$ bound yields
+\[
+ |\Delta_q|\le C_5\{A^2+\min(pA^{h_s},A^2/p)\}
+                      \le 2 C_5 A^{1+h_s/2}.
+\]
+For $U$ integrate the first inequality in this display on $p\ge A^2$ and use $|\Delta_q|=O(p)$ below. The result is $O(A^2|\log A|+A^{1+h_s/2})$. Thus from any available exponent $\rho<2$ we obtain every smaller exponent than $1+\rho/2$. Iteration and the radial interpolation prove \eqref{cornergain}.
+
+\subsection{Evaluation at the outer light surface}
+Take the outer zero for the current small $p$. Here $A\asymp y$, $1/r=A+O(A^2)$ and $F=f_o+O_\epsilon(y^{2-\epsilon})$ by \eqref{cornergain}, the trace expansion and the identity relating $F$ to $D$. We evaluate the integrated pressure equation at this radius, keeping the radius fixed in the integral over smaller labels. In the preceding bounds for $\Psi_0$ the contribution from the static part improves to $O(A^2 p)$. Indeed $N=O(p^2)$ and $(B_1)_D=O(p)$, since $t_D=O(p)$. Thus $\Psi_0$ and the radial contribution after multiplication by $y$ are $O_\epsilon(y^{4-\epsilon})$ in the integral, with $y$ the upper label. Consequently $\Gamma^*_1/(bp)=O_\epsilon(y^{4-\epsilon})$.
+
+At the zero, $\al^2=bp\mu^2 S/c^2$, and the gradient of the quadratic radial term in the slope entry vanishes. Therefore
+\[
+ \frac{\Gamma^*_1}{bp}
+  =\frac{\mu^2}{c^2}\left(2-\frac1{2q^2}
+                  +p S (B_1)_q\right)
+              +\frac12(\mu^2/q^2-\la^2).
+\]
+Here $q,q_i,q_o=1/2+O(p)$, $O=1/4+O(p)$, $\la=1/2+O(p)$, $(B_1)_q=-1+ad+O(p)$ and $z=O(p)$. Thus the right side equals
+\[
+      \tfrac12(q_o-1/2)-z/2+
+             p f_o(ad-1)/8+O_\epsilon(y^{4-\epsilon}).
+\]
+In particular $2O^2-\la^2/2=2\la^2(q_o^2-1/4)$ accounts for the slope term. To the needed order
+\[
+ A^2=b p f_o/8+O_\epsilon(y^{4-\epsilon}),\quad
+ z=2r_+ A^2(1+2/r+O(r^{-2})),\quad
+ 1/r=\sqrt{b f_o/8}\,y+O(y^2).
+\]
+Since $r_+ b=ad$, this gives
+\begin{equation}
+     q_o=\tfrac12+f_o p/4+2K p^{3/2}
+                                   +O_\epsilon(p^{2-\epsilon}). \label{qoaxis}
+\end{equation}
+This calculation uses the displacement of the surface out to $r$ of order $1/y$. Expanding at a fixed finite radius would miss the cubic term in $y$.
+
+
+\subsection{Inner coefficient}
+Use instead a fixed small circle in $\z$ about zero. On it $\al$ is bounded away from zero. At the axis put $C_a=f'/(2f)$, the limit of $C$ by the definition of $D$. On the circle $\Gamma^*_0=O(p^2)$ and
+\[
+           y\Gamma^*_2=2\al^2 p C_a+O(p^2).
+\]
+Indeed at this end of the angular interval the leading radial quadratic coefficient $R_0$ tends to $2$ and its $D$ derivative is $O(p)$. All error estimates used here follow from \eqref{polarq}, also for radial derivatives on the circle. In the pressure identity the angular average of $p$ is $p/2$. Dividing by $\al^2 p$ therefore gives
+\[
+ \frac{4(q-1/2)}{p f} +2\be-1+ad
+      -\frac{b z(1-z)}{2\al^2}-2 C_a^2
+                    =-C_a'-\chi C_a+O(p).
+\]
+The term $-2 C_a^2$ comes from the slope derivative of $1/(2q)$, and $4(z/2-1/4)^2-1/4=-z(1-z)$ gives the metric term. The expression is holomorphic inside the circle after removing the zero at the origin by parity. The error bound extends inward by the maximum principle. Now use
+\[
+     2\be(0)=ad=1-e,\quad
+    (z(1-z)/\al^2)(0)=2r_+^2/e,\quad
+                  (C_a'+\chi C_a)(0)=f''(0)/f_i .
+\]
+It follows that
+\[
+     q_i=\tfrac12+\tfrac14\big((e+1/e-1)f_i-f''(0)\big)p+O(p^2).
+\]
+Together with \eqref{qoaxis} and $L_a=(q_o-q_i)/(2(q_o+q_i))$ this proves \eqref{spatial}. To differentiate the remainder use the same interpolation argument as for \eqref{cornergain}, now on unit segments in $\ell$. All fixed logarithmic derivatives of the remainders are bounded by the polar regularity estimate, and $p$ is comparable throughout such a segment. Start with a smaller loss than the prescribed $\epsilon$ and take sufficiently many derivatives in the interpolation inequality.
+
+\subsection{Transferring the critical coefficient}
+Define $\kappa_\star$ by the right side of \eqref{spatial} divided by eight with the trial axial values. This is a spatial functional of the trial. Only the exact solution was shown above to have this \emph{angular} slope. In the trial calculation
+\[
+              f_\star''(0)=-\frac{b e}{1+e}B_r(1,0).
+\]
+The axial difference of $D$ is $u_V(\z,-\infty)$, whence $f=f_\star\exp(2u_V)$ at the axis. Consequently
+\begin{equation}
+ |\kappa-\kappa_\star|<3.7\cdot10^{-12},\qquad
+       |\pd_\varpi(\kappa-\kappa_\star)|<.0011.               \label{kerror}
+\end{equation}
+Indeed $|u_V|\le 1.6\cdot10^{-14}$ on $S_{.053125}$ and $|f_\star|<1.04$, so $|f-f_\star|<3.34\cdot10^{-14}$. The same difference after a spin derivative has modulus below $7.1\cdot10^{-6}$ on $S_{.047275}$ by Proposition~\ref{transferprop} and the spin bound on $F_\star$ in Section~\ref{transfer}. Take Cauchy estimates for the second radial derivative at zero on circles of radii $.05$ and $.045$ respectively. Both circles fit by \eqref{curves}. Use $|e+1/e-1|<2$ and $|\pd_\varpi(e+1/e-1)|<3$. These bounds also cover the end terms in \eqref{spatial}.
+
+\subsection{Consequences of the change of sign}
+For all sufficiently small positive labels, uniformly on our spin interval,
+\[
+ \pd_p L_a=\kappa+\tfrac32K\sqrt p+O_\epsilon(p^{1-\epsilon}),
+ \qquad
+ \pd_p^2 L_a=\tfrac34K/\sqrt p+O_\epsilon(p^{-\epsilon}).
+\]
+In particular $L_a$ is strictly convex there. At the crossing $a_c$ of Section~\ref{events}, $\kappa=0$ and the rotation therefore exceeds $\Omh/2$ close to the axis. For $a>a_c$ sufficiently close, it first falls below that value and then exceeds it. There is a fixed neighborhood of $p=0$ on which the positive zero $p_z$ and the interior minimum $p_m$ exist and are unique, by strict convexity and the endpoint signs. For $a\le a_c$ the rotation increases strictly in that same polar neighborhood.
+
+Let $h=-\kappa(a)>0$ and $K_c=K(a_c)$. As $a\downarrow a_c$,
+\begin{align}
+ p_z&\sim h^2/K_c^2,& p_m&\sim 4h^2/(9K_c^2),&
+                L_a(p_m)&\sim-4h^3/(27K_c^2).               \label{minimumlaw}
+\end{align}
+To prove this, first note that both labels tend to zero by the uniform expansion and positivity at criticality. Apply \eqref{spatial} divided by $p$ at $p_z$, and its first derivative at $p_m$. Substitution at $p_m$ gives the depth. Since the crossing is simple, $h\sim-\kappa_a'(a_c)(a-a_c)$. Thus the label scale is quadratic in the spin difference, and the depth is cubic. These are statements about flux near the pole. They do not exclude additional features at larger labels.
+

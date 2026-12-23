@@ -1,0 +1,258 @@
+
+\clearpage
+\section{A uniform inverse as rotation tends to zero}\label{uniformslow}
+Here is a way to continue the two-endpoint argument through arbitrarily many scales in the outer light radius. In particular, the size of the allowed error after rescaling will not depend on a positive lower bound on the spin. We retain the notation of Sections~\ref{geom}--\ref{newton}, specifying all changes below. Assume
+\begin{equation}
+    0<d\le .207,\quad b=d^2,\quad e>.917,\quad a<.398,
+             \qquad \Omega_H=d/2.                             \label{srange}
+\end{equation}
+We write $x=\exp(-\xi)$ and $\tilde x=x/(ed)$. The two normalizations of consequence are
+\begin{equation}
+ \widehat{\HH}=\HH/\sqrt d,\quad \widehat{\N}=\N/\sqrt d,\qquad
+ \cte=\{\tilde x\le y/204\},\qquad \nu=A/(d y).
+                                                              \label{slowweights}
+\end{equation}
+A hat on the two norms here refers to that rescaling only. In particular $\ddc/d\ge y^3/2$. The weight $y^3$ accounts for the angular approach to the axis \emph{and} the location of the receding light surface.
+
+\subsection{Sufficient hypotheses on a trial}
+Keep $j=5/4,9/4$ as in Section~\ref{lower}, so that the domains coincide at common spins. In the comparison use
+\[
+  g=w_j(1-H_{k_j}^2),\qquad
+  (k_j,w_j)=(33/32,19/16),(15/8,5/4)
+\]
+in this order. Use the rows
+\[
+\begin{array}{c|rrrr}
+ j&a_0&a_1&i_0&i_1\\\hline
+ 5/4&3.024&-.188&4.763&2.836\\
+ 9/4&5.244&-2.244&3.798&1.282
+\end{array}
+\]
+in \eqref{tilt}. Indeed $|H_j'|\le1.5$ by the same formula in Section~\ref{cont}, even for $e=1$. In \eqref{angular} allow $q_i<1.063$. Take \eqref{regular}, \eqref{referenceend}, \eqref{dd}, \eqref{am}, $|\mu|<.318$, $|z|+|1-z|<1.14$, $|z|\le4.8A^2$ on $x\le.036$, $|q-1/2|\le 5p$, and on the contours $|q-r_z\qb|\le Z$. Assume \eqref{point}, and take \eqref{ks} and \eqref{bs} with the constants $.085,2.55,.33$ changed to $.22,1.25,.40$. These are tests on the specified trial. They include all heights in \eqref{curves}, also where $A\sim dy\ll1$. Lemma~\ref{roots} and \eqref{hgain} follow unchanged for each $d>0$ since $g$ still vanishes to second order at the two ends.
+We shall use signed trials of the form $F=F_o+X_r^2 V_r$ with $X_r=r_+/r$, smooth at each finite radius including the horizon, piecewise smooth and $C^1$ in angle, with the same pole and wall conditions as in Section~\ref{newton}.
+
+\subsection{Uniform trace constants}
+We have the estimates
+\begin{equation}
+ [E_o]\le6\widehat\HH,\qquad
+ [E]\le19\widehat\HH,\qquad
+ d^{-1/2}\nz{ZUE}{d}\le104\widehat\HH.                      \label{slowrecover}
+\end{equation}
+Indeed on $x\le e/18$ one has $\zzr>.0$, $1-\zzr>.90$, $1.55x/e<A<2.04x/e$ as in Section~\ref{lower}. Use $x\le edy/4$ in the coefficient of $E_o^2$ on one curve in $\HH^2/d$. We get at least
+\[
+ .005\cdot.90\cdot.93\cdot1.55\,y^3\!
+              \int_0^{1/4}\frac{\dd v}{2.04^2v^2+1/16}>y^3/72 .
+\]
+For $0\le\xi\le1/2$ the explicit formulas in Section~\ref{traces} give $AW>.19$, $\zzr>.86$, $A\le .262\sqrt{\xi^2+.086^2}$. With $l=dy$, $t_0^2=.086^2+(l/1.048)^2$, the corresponding inner coefficient is at least
+\[
+ .005\cdot.19\cdot.86\cdot y^3\,
+       \frac{l\arctan(.5/t_0)}{.262^2 t_0}.
+\]
+It exceeds $y^3/450$ for $l\ge.012$ by splitting at $.020$ and using monotonicity of $l/t_0$ and of the arctangent on each piece. This gives $[1_{l\ge.012}E_i]\le15\widehat\HH$.
+
+On both deformed curves up to $\xi=2$ we use $A>.01025$, by $|H_j|>.996$ up to $.05$ and the lower bound on $\sinh\xi$ thereafter, splitting again at $.5$. On the small-label part $l<.012$ this gives $|(R_E)_j|<.091$ up to $2$. Moreover $\ddc W/d\ge(.19/.012)y^3$ up to $.5$. For the Cauchy kernel of Section~\ref{traces}, the integral of $\exp(-20\xi^2)/|\z|^2$ beyond $.5$ is less than $.05$ by the elementary Gaussian tail. Thus $[1_{l<.012} E_i]$ is at most
+\[
+ \frac{2.2}{\pi}\sqrt{\frac{39\cdot.012}{.19\cdot.08}+
+                 \frac{.05}{.5\cdot.08\cdot.93}}\,\widehat\HH+
+ .19\big([E_o]+[1_{l<.012} E_i]\big).
+\]
+This includes the trivial $1.06$ beyond $2$. It gives $[1_{l<.012}E_i]\le6.5\widehat\HH$. Combine by squares and use
+\[
+ \sum_\Gamma\int AU^2\dd\xi\le
+ 2dy\left(2\log(18/.917)+\frac{2.04}{1.55}\,2\pi\right)<29dy
+\]
+for \eqref{slowrecover}. For the differentiated Cauchy estimates replace $.183,70$ by $.5,19$ in Section~\ref{traces}. Thus \eqref{traceineq} holds with $\widehat\HH$ and
+\begin{equation}
+                (c_0,c_1,c_2)=(40,42,260).                   \label{slowkern}
+\end{equation}
+
+
+\subsection{Products in the rescaled norm}
+Use $a_X,k_X,l_X$ as in Section~\ref{variation}. Change $b_X$ to
+\[
+      b_X=|u|+|v|+|w|+4bp\Sigma_E.
+\]
+The extra factor in the end derivative is available because every occurrence of an end slope in $B_0,R_0,B_0^*$ enters via $a\Omega=2bO/(1+b)$. In the proof of the table replace the bound $.60$ for $ad$ by $2b$, gaining at least the factor $4b$ for any partial involving an end slope. This step uses at least one factor of $ad$ in each such monomial and $4b\le1$. The $p$ gain is as before. Also $4bp/Y\le4d\sqrt{b+16(.219)^2}<.75$. In $\BB_X$ use weight $dy/A$ (here and below $dy$ in a weight means $d$ times $y$). Then
+\begin{align}
+ d^{-1/2}\nz{l_X}{d}&\le44\widehat\HH_X,&
+ Zb_X&\le1.82l_X,& ZYa_X&\le2.1l_X,\notag\\
+ d^{-1/2}\nz{Y^2 k_T a_X}{d}
+       &\le(10500\M_T+11\BB_T)\widehat\HH_X.                \label{slowprod}
+\end{align}
+Indeed $\sqrt3\cdot3.67+104\sqrt2/4<44$. Off the exterior $Z>.029$ by $A>.01025$ through $\xi=2$, $A\ge x$ for $\xi\ge2$ and $A\ge1.55 x/e$ for $x\le e/18$. Thus the cost off the exterior is at most $3.14\cdot2.1\cdot44/.029$ times $\M_T\widehat\HH_X$. On $x\le ed/204$ the bounds $1.95x/e\le A\le2.02x/e$ hold directly. On the exterior
+\[
+ Z\le4\nu<.040,\quad
+ \ddc/d\le.0627\, y^3/\nu,\qquad
+ |(R_E-e_o)E|\le1.014 Z^2\Sigma_E\le .041 ZY\Sigma_E.
+\]
+The last inequality uses $1+4.8b/16<1.014$. Consequently
+\[
+ d^{-1/2}\nz{v-E_o}{d,\cte}\le5.3\widehat\HH_X.
+\]
+As in Section~\ref{variation} this yields an additional cost below $63\M_T\widehat\HH_X$ by angular Hardy, and $\sqrt{.0627}(8+6+19\sqrt2)<11$ gives the claimed $\BB_T$ term.
+
+The metric estimates for Lemma~\ref{twovar} still hold, since $2(1+e)(1+1/(e\cos(.094)))<9$ and $\gamma<.226$. Thus \eqref{second} holds with $12000$ in place of $16500$ by $2500\cdot1.82+3150\cdot2.1+360<12000$. Suppose
+\begin{equation}
+ \M_V\le5\cdot10^{-12},\qquad \BB_V\le2.5\cdot10^{-7}.      \label{slowsmall}
+\end{equation}
+The cost of the change of linearization in $\widehat\N$ is at most
+\[
+ \big(12000\cdot44\cdot12\M_V
+        +(180+6200\cdot12\M_V)(10500\M_V+11\BB_V)\big)\widehat\HH_X
+ \le(8.3\cdot10^6\M_V+2000\BB_V)\widehat\HH_X.
+\]
+Hence for the linear solve and for a quadratic remainder along a segment satisfying \eqref{slowsmall},
+\begin{equation}
+ \widehat\HH_X\le265\widehat\N(F_{\rm s}),\qquad
+ \widehat\N(\mathcal T_X)\le3.3\cdot10^6\M_X\widehat\HH_X.     \label{slowN}
+\end{equation}
+For the second estimate take $T=X$ in \eqref{second}, using $k_X\le l_X$ and the Taylor factor $1/2$.
+
+
+\subsection{Two estimates for the same radial derivative}
+In Section~\ref{pressure} take $0<\eta\le.015$, and allow $10^{-4}$ in \eqref{tinyjet}. This still gives $|\omega_c|\le.101y$ and contributes less than one to the coefficient derivatives by the same partial derivative test. Keep \eqref{quadP}. We claim
+\begin{equation}
+ \M_X\le1.05\cdot10^5\eta^{-5/2}\widehat\HH_X+
+                110\,\mathcal A(F_{\rm s};\sigma)              \label{slowpressure}
+\end{equation}
+on $S_{\sigma-\eta/8}$. In the pressure equation estimate the two appearances of the second radial derivative using either the angular derivative of the unknown or the radial component of its energy. Explicitly,
+\begin{equation}
+     [w]\le9\eta^{-1/2}\widehat\HH_X,\qquad
+     [w']\le27\eta^{-3/2}\widehat\HH_X.                       \label{sloww}
+\end{equation}
+Use the differentiated kernel of Section~\ref{traces} with the single component $w$, which requires no slope trace term, even for the undifferentiated kernel by square integrability. The constants for $k=0,1$ are at most
+\[
+ \frac{1.01}{2\pi}\frac{2\sqrt{4(1+1/(2k+1))}}
+             {\sqrt{.5\cdot.08\cdot.93}\ .28^{k+1/2}}.
+\]
+
+Work in units of $\eta^{-5/2}\widehat\HH_X$ after division by $y^{1/4}\gamma^2$. First, \eqref{slowkern} in Section~\ref{pressure} gives $4150y^{1/4}$ for the averaged radial terms. Second, in $U_j$ isolate $R_j u'$. Apply $\mathcal I(y|f|)\le\sqrt{2/3}\,y^{-1/2}[f]$ to this part and keep the earlier argument for the rest. This gives at most $7.5y^{-3/4}+38y^{1/4}$. In fact the two coefficients are bounded by
+\begin{align*}
+ &\sqrt{2/3}\max\{8\cdot27\eta+95\cdot8\cdot9\eta^2,\
+                  2.02(8\cdot27\eta+65\cdot8\cdot9\eta^2)\},\\
+ &\sqrt{2/5}\max\{20\cdot42\eta+1900\cdot40\eta^2,\
+                  2.02(20\cdot42\eta+1300\cdot40\eta^2)\}.
+\end{align*}
+Here $E_j$ in estimates for $U_j$ are constant in radius. Combining gives a uniform cost of $4150^{3/4}7.5^{1/4}+38<894$. The energy terms in \eqref{pressure0}--\eqref{pressure1} add less than $16$ by \eqref{slowkern}. The multiplier to solve for both slopes and then $v$ is bounded by $(1/\sqrt{.22}+\sqrt{1.25}/.40)/\sigma<106$. The absorption with $1.01\cdot10^5\M_V$ and the final Cauchy argument for $w$ now yield \eqref{slowpressure}.
+
+
+\subsection{The lift on moving exterior regions}\label{slowlift}
+Make the following replacements in Sections~\ref{lift}--\ref{Btrace}. Use $x/(ed)$ for $x/e$, $A/d$ in the \emph{weights} and $A/(dy)$ for $\nu$. Thus $\sn{\cdot}_{2,o}^2$ uses $dp/A$, $\sn{\cdot}_{\infty,o}^2$ uses $dy/A$, where again $d$ multiplies the variable. Do not change $\widehat F=F_{\rm s}/(bp)$ or the equation. The estimates \eqref{nus}, \eqref{Bm} hold since $1.95\tilde x\le A/d\le 2.02\tilde x$, $Z\le4\nu$. Use
+\[
+  S_2\le.00083r_0,\qquad S_\infty\le.00059r_0,\qquad S_c\le r_0
+\]
+in \eqref{Sinit}, as $\al^2/(bp)$ has modulus $\nu^2$. Allow a closed interval of positive heights in $[3/64,.077]$ in place of the full family in the suprema for $\BB^o$ and $S_\infty$. Use both signs, and keep the full family for $\XX,S_2,S_c$.
+
+We can use
+\begin{align}
+ |\mathcal R_X^o|&\le|\widehat F|+
+       (6000\nu^2+160 k_V^o)\M_X+10^{-7} k_X^o,\notag\\
+ S_2&\le50000\M_T^2+400\M_T\XX_T,\qquad
+ S_c\le5\cdot10^6\M_T^2,\notag\\
+ S_\infty&\le50000\M_T^2+400\M_T\BB_T^o.                     \label{slowflux}
+\end{align}
+Off the exterior with $\tilde x\le1/204$ use $2000$ in place of $6000$ in Lemma~\ref{errlim}. Assume \eqref{slowsmall} where needed and take $\XX_V\le10^{-3}$, $\BB_V^o\le10^{-7}$, the latter only on the chosen band. For verification use Section~\ref{lowtail}. In the first bracket of \eqref{signed} costs $56\cdot12$ and $2500\cdot72$ suffice in the linear and quadratic estimates, respectively, before $\nu^2$ and the increments. In the other bracket the factors $A^2$ now cost at most $.043\nu^2$, and $Z\le4\nu$. Use $8.3,9.6$ as there, with $|q_o-q_i|\le.568$. The estimates on $P$ and the kinetic terms are unchanged. The $10^{-7}$ term is needed only for $|\Delta_X|, |w|$ in components one and two respectively. The quadratic estimate for this bracket in Section~\ref{lowtail} applies with the same upper bounds. These give \eqref{slowflux} on using \eqref{nus}. Off the exterior use $14a_X/16$ for the load variation in addition to the kinetic estimates.
+
+In Lemma~\ref{finite} use $K_c=\min(1,(2-408\tilde x/y)_+)$ and multiply the test by $d$. The transition bounds and the estimates on $J$ and the other logarithmic derivatives apply since now $x\le ed/204$. In particular $1-H_j^2<.0021$. The principal and cutoff terms are unchanged in the new weights. By $6000\cdot.00083+160\sqrt2\cdot10^{-3}<7$ we get
+\begin{equation}
+            \XX_X\le4000\M_X+300 S_2.                       \label{slowX}
+\end{equation}
+This calculation did not use $\BB_V^o$, only $\XX_V$, so it applies also on the intervening heights.
+
+\pg{A stronger estimate for the radial derivative}
+Write $\langle f\rangle_y$ for the norm in Section~\ref{Btrace} with the new weight on a chosen band of either sign. For estimates integrated in label, keep the contour fixed, taking the supremum in the contour only at the end. Let $h_*,m_*,X_*$ bound $\widehat\HH_X,\M_X,\XX_X$ on the band and strip as appropriate. Then
+\begin{equation}
+ \int_{-\infty}^0 y^3\langle(\Delta_X,w)\rangle_y^2\dd\ell
+               \le(27 h_*)^2 .                              \label{slowHext}
+\end{equation}
+Indeed $\ddc/d\ge y^3/(16\nu)$, and
+$4\sqrt{5.3^2+3.67^2}<27$. For the same pair with weight $y$ instead of $y^3$ we have the bound $X_*^2$. Using $V_X^o=\int_0^\ell\Delta_X\dd s$ on labels $y_s\ge y$ yields
+\[
+ y\langle V_X^o\rangle_y
+ \le \min\{\sqrt y\,X_*,\,27h_*/\sqrt y\}
+ \le \sqrt{27h_*X_*}.
+\]
+Here Cauchy--Schwarz uses $\int_\ell^0 y_s^{-2}\dd s\le1/p$ and $\int_\ell^0 y_s^{-4}\dd s\le1/(2p^2)$. Similarly for $y_s\le y$ with the integral confined to $204\tilde x\le y_s$, Minkowski and Cauchy--Schwarz give
+\begin{equation}
+ \left\langle\int_{-\infty}^\ell e^{2(s-\ell)} y_s
+       |w(s)|1_{204\tilde x\le y_s}\dd s\right\rangle_y
+ \le\min\{\tfrac12\sqrt y X_*,\,16h_*/\sqrt y\}
+ \le\sqrt{8h_*X_*}.                                         \label{slowJ}
+\end{equation}
+The second bound uses $\int_{-\infty}^\ell e^{4(s-\ell)} y_s^{-2}\dd s=1/(3p)$. In both estimates the interval of heights can be restricted before applying the inequalities. This uses the different powers of $y$ supplied by the two energies.
+
+
+For the angular integrals in \eqref{pr2} restrict the radial norm to $\tilde x\le y/(204L)$ with $L=32$. Both the nonprincipal part of $J_2^o$ and the whole $J_0^o$ have norm at most
+\begin{equation}
+ D_* = S_\infty + \left(\frac{6000\cdot.00059}{L^{3/2}}+
+              160\BB_V^o\right)m_*+
+           \frac{2(2000m_*+S_c)}{L^{7/2}}.                   \label{slowJsmall}
+\end{equation}
+For this assertion count $10^{-7}|w|$ in the principal part along with $d_2|w|$. Indeed the norm of $\nu^2$ on the restricted region has the gain $L^{-3/2}$ by direct integration. Its angular average with $e^{2(s-\ell)}$ costs at most $\nu^2$ at the upper label. The terms with $S_\infty,\BB_V^o$ use the $4/7$ factor of Section~\ref{Btrace}. The contribution with $y_s<204\tilde x$ uses the bound $.501(204\tilde x/y)^4$ there with $A^2/b$ in the integral in place of $A^2$. Its restricted norm is at most $.501\sqrt{204/(1.95\cdot7)}\,L^{-7/2}$. The same $D_*$ bounds the local remainder in the angular row except for $10^{-7}|\Delta_X|$.
+
+Remove a width $\delta$ from \emph{each} end of the band, $0<\delta\le .02$, and restrict to $\tilde x\le y/(408L)$. Lemma~\ref{Bcauchy} applies from the larger regions with the same $2/\delta$ cost. Thus $w$ has norm at most $2\sqrt{27h_* X_*}/\delta$ there. Use \eqref{slowJ} and $d_2+10^{-7}<.291$ for the radial term of \eqref{pr2}. On the complementary part up to $\tilde x=y/204$ the squared norm of $1$ is at most $408L/1.95$ and $k_X^o\le3m_*$. Together these estimates give
+\begin{equation}
+ \BB_X^o\le250m_*+\frac{2\sqrt{27h_*X_*}}\delta+
+      18\left(2D_*+\frac{2.2}{\delta}
+          (D_*+.291\sqrt{8h_*X_*})\right).                  \label{slowB}
+\end{equation}
+No radial derivatives are taken of the split at $204\tilde x$.
+
+
+\subsection{A convergent iteration with a fixed error tolerance}\label{slowiter}
+For the quantitative theorem, in addition to the geometric hypotheses require
+\begin{equation}
+ \widehat\N((\Ec(D_\star),0,0))<3.5\cdot10^{-25},\qquad
+ \sup_{S_{.077}}y^{-1/4}|r_D|<5\cdot10^{-16}.
+                                                              \label{slowres}
+\end{equation}
+Use every height from $3/64$ to $.077$ for the first estimate. In the second one can equivalently check the boundary by the strip principle, since the divided equation is regular at both ends for these references. Our trial data will be exact and the error includes interpolation in the spin.
+
+For the qualitative construction apply Section~\ref{fred} with the same corner and contours as in Section~\ref{lower}. The auxiliary inverse there is used separately at each positive $d$. Scaling the weights by a positive number and moving the start of the exterior region by a finite distance for each fixed parameter make no change to finiteness. The bulk, trace and end estimates needed in that proof are \eqref{regular}--\eqref{bs}, \eqref{dd} (including the small changes above), \eqref{slowX} and \eqref{slowN}. The last two give injectivity with the background on the required band. As in Section~\ref{newton}, the smoothing in the initial step can be performed to arbitrary accuracy, with the indicated weak representatives, on each compact subinterval of positive spins.
+
+Let $l_0=3/64,\ \tau_0=.077$, and set $s=7/2$ locally. Use
+\begin{align*}
+ \eta_n&=.012s^{-n},\qquad \delta_n=.0038s^{-n},\qquad
+         \sigma_n=\tau_n-9\eta_n/8,\\
+ l_{n+1}&=l_n+\delta_n,\qquad
+         \tau_{n+1}=\sigma_n-\delta_n-.0003s^{-n}.
+\end{align*}
+Here $l_\infty=.052195<.05236=\tau_\infty$. The energy and its source norm at step $n$ refer to the band $[l_n,\tau_n]$. The pointwise and exterior integral estimates for $\M_n,\XX_n$ apply through $\sigma_n$ including all lower heights. Apply \eqref{slowB} from $[l_n,\sigma_n]$ into $[l_{n+1},\sigma_n-\delta_n]$, using both signs as before. The new residual thus has $S_\infty$ on the band needed for the next correction. The small unused width permits smoothing of domains. In particular the linear estimate need not be proved at height zero.
+
+Put $c_0=1$, $c_{n+1}=.024\cdot23^n c_n^2$, and take
+\[
+       m_n=7.5\cdot10^{-13}c_n,\qquad h_n=10^{-22}c_n .
+\]
+Then
+\begin{equation}
+ \widehat\HH_n\le h_n,\quad \M_n\le m_n,\quad
+       \XX_n\le4200m_n,\quad\BB_n^o\le1500s^n m_n .           \label{slowind}
+\end{equation}
+For clarity, the inductive bounds on each of $S_2,S_\infty,S_c$ at step $n$ are $.001m_n$. At $n=0$ allow $3.55\cdot10^{-25}$ and $5.05\cdot10^{-16}$ for the energy source and pressure source after smoothing. Apply \eqref{slowN} and \eqref{slowpressure}. In particular
+\[
+      1.05\cdot10^5\, (.012)^{-5/2} h_0+
+                 110\cdot5.05\cdot10^{-16}<7.22\cdot10^{-13}.
+\]
+In this display $h_0$ is the first bound $10^{-22}$. At any step, \eqref{slowX} gives the asserted $\XX_n$, and with $X_*=4200m_n$, $h_*=h_n$ we have $D_*<.043 m_n$ and \eqref{slowB} gives $\BB_n^o<730s^n m_n$.
+
+The bounds through any finite stage imply all the smallness assumptions, including on the correction segments. Indeed $\sum c_n<1.025$, $\sum s^{2n} c_n<1.345$, as follows by the first five terms and $23^{n+1} c_{n+1}=.552 (23^n c_n)^2$. Use \eqref{Bm} for $\BB$. For \eqref{tinyjet} use circles of radii $.28\delta_j$ on the previous corrections. The sum for the second derivative of $u$ is at most $16\cdot1.345m_0/(.28\delta_0)^2<1.5\cdot10^{-5}$, and each first derivative costs less than $10^{-7}$.
+
+At the next step \eqref{slowflux} puts all three exterior sources below $.001m_{n+1}$. For example $400\cdot4200m_0/.024<.000053$ and $5\cdot10^6m_0/.024<.00016$. By \eqref{slowN}, \eqref{quadP} and \eqref{slowpressure},
+\begin{align*}
+ \widehat\HH_{n+1}&\le6.56\cdot10^{-26}c_n^2,\\
+ \M_{n+1}&\le
+ \left(1.05\cdot10^5 \eta_{n+1}^{-5/2}\,6.56\cdot10^{-26}
+       + 110\cdot10^5\eta_{n+1}^{-1}m_0^2\right)c_n^2\\
+ &\le 1.2\cdot10^{-14}\cdot23^n c_n^2
+\end{align*}
+since $s^{5/2}<23$. These estimates prove \eqref{slowind}.
+
+Consequently \eqref{series} is an exact convergent representation throughout any such interval. On $S_{.05235}$ the deviation $V_\infty$ from the specified trial satisfies
+\begin{equation}
+ \widehat\HH_{V_\infty}<1.03\cdot10^{-22},\quad
+ \M_{V_\infty}<8\cdot10^{-13},\quad
+ \XX_{V_\infty}<3.3\cdot10^{-9},\quad
+ \BB^o_{V_\infty}<1.6\cdot10^{-9}.                           \label{slowlim}
+\end{equation}
+The first and last estimates use $[.05220,.05235]$. Section~\ref{newton} gives the classical equation and continuity on compact positive subintervals. The uniqueness argument in Section~\ref{localuniq} applies at any one height in this last band, using $M^\circ(X)\le 2\cdot10^{-10}$ for the distance to the constructed solution. In fact in the proof of \eqref{slowN} the extra $\widehat\N$ term with $3100(12M^\circ(X))^2\cdot44\widehat\HH_X$ is covered by the rounding. The factor $265\cdot3.3\cdot10^6 M^\circ(X)$ is below one. For the prior finiteness step in \eqref{slowflux} allow $3\cdot10^{-7}$ for the coefficient of $k_X^o$. This comparison concerns solutions with both load functions free within the indicated neighborhood.
+

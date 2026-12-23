@@ -1,0 +1,234 @@
+
+\section{The slow rotation checks}\label{slowproof}
+File names in this section are relative to the folders \fn{stage8} (data sets A and B) and \fn{stage9} (C to I and T). We describe the verification independently of the computation of the coefficients.
+
+\subsection{Normalization and interpolation}
+Put $X=r_+/r$, $v=X^{1/8}$. Change the convention in \eqref{trial} by including $b$ in the coefficients. Write
+\[
+        F_\star=1+u_r+X^2 V_r,\qquad
+        w_t=1+w_r+X^2 W_r,\qquad (w_r,W_r)=(1+\pd_\ell)(u_r,V_r).
+\]
+Use the angular constraints, dyadic scales, storage and ordering of Section~\ref{atlas}. In a table with $m$ columns the degree in $v$ is $m-2$. The first column specifies $u_r$. The other $m-1$ specify $V_r$. With $k$ angular panels the first interval is $[0,2^{1-k}]$, followed by dyadic doublings. The input to \fn{proof/source.py} is a pair of files \fn{reference.dat}, \fn{reference.json}, with array dimensions, degrees, byte offsets, bit scale, and digest in the latter. The digits specify exact dyadic rationals. On each interval use the spin variable $\varpi\in[-1,1]$ with
+\begin{equation}
+        d=c_s\frac{1+s_s\varpi}{1-s_s\varpi},\qquad b=d^2 .
+                                                              \label{slowchart}
+\end{equation}
+The two rational numbers are stored as \fn{center, scale}. Each column is expanded from order zero in the first-kind polynomials of $\varpi$.
+
+In the exact identity \eqref{dctlift} the polynomial given by \fn{trial/physical.py} is $b\mathcal G$. Indeed substitute physical increments for $b$ times each of the twelve old inputs in the expression for $b\mathcal G$, including $b T$, $b B_r$ and $b B_w$, so that now $D_1=S+p X^4 M_r B_r^2$. In particular the kinetic term $2b X^2 B_rB_w$ under this multiplication becomes $2X^2 B_rB_w$. The end-load terms keep one explicit factor $b$. The division of $G_0$ by $X^2$ still uses the polynomial pair rule. Both the zero at $v=1$ and the split \eqref{dctlift} persist identically.
+
+Use the procedures of Sections~\ref{certificate}--\ref{meshproof} with the following changes.
+\begin{itemize}[leftmargin=1.6em]
+\item Use $k_b=0$ with the \emph{new} polynomial. The spatial aliasing majorant uses $b(1)$. For the spin ellipse of radius $R_s$ put $u_s=s_s(R_s+1/R_s)/2<1$. Use $B_s=(c_s(1+u_s)/(1-u_s))^2$. These substitutions also give the Cauchy and Lebesgue bounds with no pole inside the ellipse. Compute the radial degree with the actual $m-2$. Use $1.033$ for spatial tails, allowing higher weights on the input masses for the spin tail. In the positive binary64 mass sums the $10^{-9}$ allowance allows up to $50000$ summands and $700$ factors.
+\item Use $b_-=b(-1), b_+=b(1)$ for the mesh, with the extra dyadic points extended through $2^{-74}$. Use $\tau=.077$, $C_r=40$ everywhere, and divide the resulting upper bound for $\N$ by $\sqrt{d(-1)}$. The coefficient checked in the straight strip is
+\[
+          \left|\frac{(1+bX^2)^2}{h_0^2(1-bX)(w\sigma D_c)^3}\right|<40 .
+\]
+This check is prior to taking the reciprocal of the sum of eight powers in \eqref{dctlift}.
+\item The residual test on each closed interval is \eqref{slowres}. As before the analytic tail estimate applies to the polynomial with values in the weighted coefficient norm. Taking an absolute value and then interpolating it would not justify the estimate.
+\end{itemize}
+
+\subsection{Geometric bounds close to Schwarzschild}
+We give a single test that can be used at all $0<d\le 1/64$. It suffices to verify the following \emph{mass} bounds with angular and spin weights one and radial weight $1.035$. For paired entries impose the bound on each. We use the same notation for the differential rows as in Section~\ref{atlas}, now with the physical coefficients.
+\begin{center}
+\begin{tabular}{lr@{\hspace{2em}}lr}
+\toprule
+Rows & Upper bound & Rows & Upper bound\\\midrule
+$u_r,w_r$ & .00010 & $F_\star-1,w_t-1$ & .00045\\
+$V_r,W_r$ & .18 & $B_r,B_w$ & .36\\
+$X^2 B_r,X^2 B_w$ & .00055 & $X B_r,X B_w$ & .00070\\
+$(F_\star)_p$ & 4 &&\\\bottomrule
+\end{tabular}
+\end{center}
+Include multiplication by the stated powers in the polynomial before bounding its mass. A stronger mass bound at $17/16$ is used on $V_r,W_r$. The triangle inequality is used on the sum of the two contributions to $F_\star-1,w_t-1$. Section~\ref{masschecks} places the straight strip in the radial ellipse. In particular $|q-1/2|\le5p$ follows by
+\[
+     q-1/2=p\left(\frac{(F_\star)_p+F_\star^2/2}{S}-\be w_t\right).
+\]
+For the first interval treated separately below this identity is used with the sharper mass bound $|(F_\star)_p|\le .42$.
+
+Here are details of the interval inputs in \fn{uniform/shapes.hpp} and \fn{uniform/quadratic.hpp}. In this paragraph absolute values of imaginary parts divided by height are understood by continuity at height zero. The elementary bounds $|X|\le1.005$, $|e\sinh\z/r|\le1.006$ and $|\be|\le.00025$ follow from the formulas in $x$. Both $|\pd_\z F_\star|,|\pd_\z w_t|$ are below $.00060$ by the $X^2 B$ bounds. The identity
+\[
+         C/\al=-(1/S-\be p) X (1+bX^2)B_r/h_0
+\]
+gives $|C/\al|\le.00145$. In the bounds on $F_\star-1,\pd_\z F_\star,C/\al$ we may insert $\min(1,(1-p)/p)$ as a further factor, by integrating $w_t-1,\pd_\z w_t$ from the wall. For the third bound use the same integration for $X B_r$ with $X B_w$.
+
+On these boxes the variation of $q$ costs at most $1.01|\delta w_t|+2.02|\delta F_\star|+1.01|\delta\be|$ by its partial derivatives. In particular $|q-1/(2-p)|\le.00160$, using the sharper constants $1.003,.51,1.001$ here, and at infinity the difference is $\le.00025$ since $\be=0$ and both $F_\star-1,w_t-1$ are then bounded by $.00010$. For the sharper constants use $2(1-p)/(2-p)^2\le1/2$ in the $F$ partial, which is at most $.51$ on the segment. Thus $|q-q_i|\le.0035$, $|q-q_o|\le.0025$. The modulus of $\pd_\z q$ is below $.005$ using $|\be'|\le.00051$. These give the quoted bounds for imaginary parts.
+
+For $x\le.036$, $|X|^2/A^2\le4.8$ from
+\[
+   |X|^2/A^2=\frac{r_+^2|1+bX^2|^2}{|(1-X)(1-bX)|}.
+\]
+On this part $|q-q_o|\le 3 A^2$ by $|F_\star-F_o|,|w_t-w_o|\le.18|X|^2$, and $|C|\le13 A^2$. Also $|\im q|\le 9\tau A^2$ on the contours since the vertical integral uses $|X|$ at most its value at the endpoint, and $|\pd_\z q|\le1.2|X|^2$. In particular $|q-(1-z)q_o-zq_i|\le Z$ here by $|z|\le4.8 A^2$. On the real interval $.036\le x\le.264$ one has $A>.05$, so $|q-q_o|\le 5.5 A^2$ still holds.
+
+For $x\ge.256$ we have
+\[
+ \frac{|1-X|}{A^2}=\frac{|R|^2}{|r|\,|r-r_-|}\le 11 .
+\]
+Indeed $1.99<|r|<3.09$. To compare with the inner trace integrate along the segment from $1$ to $v$, inside the ellipse. We have $.94<|v|<1.001$ and $|\arg v|<.012$. The total variation of $X=v^8$ along that segment is below $1.30|1-X|$ since $|\sum_{j=0}^7v^j|>6.4$. The two $X$ derivatives are bounded by $.00070$ and $|\be_X|<.00051$. Consequently $|q-q_i|\le.10 A^2$ throughout these boxes. The inner and outer bounds apply on the entire boxes selected by the center split at $x=.26$.
+
+
+
+The box arithmetic and the four tests are those described after Section~\ref{meshproof}, with the constants in Section~\ref{uniformslow}. We spell out the coverage. In \fn{uniform/uniform.cpp} take both $j$ values, $0\le y\le1$, $0\le d\le1/64$, with the fourth variable the normalized imaginary height on the straight strip, the squared contour parameter in \eqref{curves}, or fixed real radius in the sense of zero height. Use $256$ equal $x$ intervals and split the first one at $2^{-11},2^{-10},2^{-9}$. For $x\le 2^{-11}$ enclose $d$ by its full range and take both arcs in $(Z,U/4)$ independently of the other variables. This removes the simultaneous degeneracy at zero spin, infinite radius or zero label. The real sign test there uses the removable expression of Section~\ref{physical}, with $(q-q_o)/A^2$ in $[-5.5,5.5]$. At the inner end use the bound $.10$ on the analogous divided difference and the second factor $q+z(q_o+q_i)-q_o$.
+
+On $x<.035$ a determinant estimate avoids loss from the free direction in \eqref{ks}. Write
+\[
+ \mK=Z^2 A_0-(1-Z^2)A_1,\qquad
+ (A_0,A_1)=\frac{\RR}{q^3}
+       \left((\al/A)^2 c^2/S,\ 16\mu^2\right).
+\]
+Taking imaginary parts after multiplication by $\overline{A_0+A_1}$ and by $\overline{A_0}$ gives
+\[
+ |\mK|\,|A_0+A_1|\ge|\im(A_0\overline{A_1})|,\qquad
+ |\mK|\,|A_0|\ge(1-Z^2)|\im(A_0\overline{A_1})|.
+\]
+The second bound is for the comparison with $\mB$, which has a factor $1-Z^2$. For \eqref{point} the same real diagonal and mixed block construction is used, including the imaginary off-diagonal deletion in the final end block after the first three pivots. With depth limit $26$, the accepted leaf counts in modes $0,1,2,-1$ respectively are
+\[
+             8184,\qquad 74934,\qquad 2024,\qquad 34355.
+\]
+The lowest recorded pivot bound exceeded $9\cdot10^{-5}$. Thus the proof reduces to the indicated mass inequalities and the residual check. Endpoints with $d=0$ here refer only to enclosures of normalized coefficients.
+
+\subsection{The first interval}
+For the interval designated A use
+\[
+ c_s=9/160,\quad s_s=4/7,\quad
+ 27/1760\le d\le33/160,\quad
+  .03067459 < a < .39566864 .
+\]
+There are $88$ spin coefficients, $282$ radial columns and $31$ angular panels of the degrees of Section~\ref{lower}. In the geometry check keep spin degrees $0$ through $12$. At weight $17/16$ the omitted Chebyshev masses are below $2\cdot10^{-6}$ for the end rows and $2\cdot10^{-5}$ for all five bulk rows. As before use $18$ angular groups after merging the first fourteen panels. The bisection check in \fn{geometry/check.cpp} uses the actual tables computed by \fn{proof/tables.py}, evaluating in $x^{1/8},Y$, height parameter and spin on the same boxes as in the previous calculation. The spin slabs have length $1/16$ in $\varpi$. Use $C_r=40$, $q_i<1.063$, the margins in Section~\ref{uniformslow}, $\mathfrak m_\star>.30$ and the same test of $d_2$ as in Section~\ref{slowfield}. The outer determinant inequality just given applies here as well. The interval enclosure of the outer $q$ difference and $z$ for $x\le.036$ implies $|q-r_z\qb|\le Z$ on this part, since $(5.5+4.8\cdot.568)A\gamma<1$.
+
+For the residual take $146$ spin nodes, $R_s=2.6$. The Lebesgue bound is $4.410$ and the spin tail contribution for the first two mass rows is below $5.24\cdot10^{-38}$ on each panel.
+
+
+For modes $0,1,2,-1$ there were $60320,317808,40013,939747$ accepted boxes. The lower pivot estimate in the last test exceeds $7.5\cdot10^{-8}$.
+
+\subsection{A change of radial coordinate}\label{smob}
+Interval B has the same radial and angular coordinates as A. For the rest of the descent we replace the polynomial coordinate $v$ by
+\[
+       u=\frac{4v}{1+3v},\qquad v=\frac{u}{4-3u},\qquad
+       X\pd_X=\frac18 u(1-3u/4)\pd_u .
+\]
+The equalities $F_\star=1+u_r+X^2 V_r$, $B_r=(2+X\pd_X)V_r$ etc.\ are unchanged, now with $V_r$ polynomial in $u$. Each radial differentiation in the displayed operator can increase degree by one. Reserve two trailing zeros in the input to the twelve-row calculation. The rest of this subsection describes the verifier in \fn{stage9}.
+
+Put $\Theta_u=\arccos(2u-1)$ with the same convention as for $\Theta$. One has
+\[
+      |\Theta_u'|=\frac{2}{|1+3v|}|\Theta'|
+      \le\frac{\sqrt{z+7.05 z^2}}{4(1+2.98z)}<.18,\qquad z=|v|\le 1.001.
+\]
+Here $\sum_{j=1}^8 z^j\le z+7.05z^2$ and the last majorant is increasing. Hence the whole straight strip of height $.09375$ is covered by the radial ellipse of parameter $\rho_u=1.019$. For the geometric mass test above use this weight throughout. Since $\re u\le (2+\rho_u+\rho_u^{-1})/4$, the factor $|(4-3u)^{-16}|$ is below $1.005$. Multiply by $u^{16}$ or $u^8$ before the mass sum and allow $1.006$ afterwards for the indicated $X^2$ or $X$ factors. The two contributions to $\pd_p w_t$ are bounded separately. Use
+\[
+       p^2\pd_p F_\star=\int_0^p s\pd_s w_t(s)\,\dd s
+\]
+with continuity across angular interfaces, so a bound of $8$ for $\pd_p w_t$ suffices. In the inner trace comparison take the segment from $1$ to $u$ and allow $1.40|1-X|$ for the variation of $X$. Indeed the image path in $v$ stays within $|v|\le1.001$, by convexity of the disk $\{|u|\le1.001|4-3u|\}$, and its length is at most $1.06|1-v|$ by $v_u=4/(4-3u)^2$, $|1-v|=4|1-u|/|4-3u|$ and $|1+3v|>3.81$. This gives the same $.10 A^2$ test.
+
+Replace $\mathcal Q$ by subtraction at $u=1$ and division by $1-u$. Use $u^3(1-u)^j$ for the four additional masses. In the integration mesh replace
+\[
+     D_x\ \text{by}\ \frac{2D_x}{1+3c_0 v_-},
+     \qquad s_8\ \text{by}\ (1+3c_0v_-)s_8.
+\]
+This uses $1-v=(1+3v)(1-u)$. Use $4v_-/(1+3v_-)$ and $4v_+/(1+3c_0v_+)$ as lower and upper bounds on $|u|$ and choose the first weight above the exponential bound from $1.003,1.004,\ldots,1.019$.
+
+The radial series for the residual is now infinite. Here are the modifications that justify alias and spin tail control.
+\begin{enumerate}[leftmargin=1.6em]
+\item With $2u-1=\cos\theta$, the elementary geometric series gives
+\[
+       v=\tfrac13+\tfrac43\sum_{k\ge1}3^{-k}T_k(2u-1).
+\]
+The assigned-degree majorant for $X$ is $\big((1+z)/(3-z)\big)^8$ at weight $z$. Its value at $\rho_u$ is less than $1.21$. For the radial transform truncate the assigned series just before degree $312$. The lost mass is at most $\epsilon=3^8(\rho_u/2)^{312}$ by evaluation at $2$. Add to each tail entry $\epsilon$ times the full unsigned majorant with scalar $X=2.21$. Indeed for any polynomial $P$ with nonnegative coefficients the derivative on $[0,1.21]$ is bounded by $P(2.21)$, by Taylor's formula. Use the full $1.21$ in the angular and spin bounds.
+\item The radial quotient costs at most
+\[
+        4\sum_{k\ge1} k\rho_u^{-k}
+                  =4\rho_u/(\rho_u-1)^2<12000 .
+\]
+This follows from the exact formula on $T_j$ in Section~\ref{certificate}. For the error terms use the largest weight first, then decrease the weight after the quotient. Signed folding of modes still has norm at most one, by absolute convergence. Thus $2\cdot12000(A[n]+B[m])$ suffices before the extra masses. The spin-ellipse factor $2d_r^2$ is likewise replaced by $12000$.
+\end{enumerate}
+Each polynomial kernel is accompanied by a separate test \fn{proof/test_tensor.py} using direct matrix products and a fresh clearing of the angular denominators. This is a cross-check on four small grids. The enclosures themselves use the formulas and rounding rules above.
+
+
+\subsection{A single shape down to zero}\label{tipproof}
+Let $d_T=1.5\cdot10^{-10}$. Take the data T of radial width $328$, with nine angular degrees
+\[
+             13,12,12,13,15,16,17,18,27.
+\]
+Here there is just one shape, specified at $d_T$ with $224$ fractional bits. With $t_s=(d/d_T)^2$, multiply \emph{all} its coefficients by $t_s$, still keeping the initial $1$ in $F_\star$ and $w_t$. For this table alone use the spin interval $0<t_s\le1$ in place of \eqref{slowchart}. The geometric mass bounds hold at once from the check at $t_s=1$.
+
+The residual test is also finite. The twelve rows and $b$ are proportional to $t_s$. By assigned degree the new cleared numerator has degree at most $30$ in $t_s$, as can be verified by replacing $b$ and the twelve inputs by the indeterminate and all other factors by $1$ in the unsigned majorant. Its constant coefficient is zero since every term has a factor $b$ or a differentiated row vanishing there. Apply the six linear transforms for the masses to the numerator divided by $t_s$. At the $30$ shifted cosine nodes of $[0,1]$ sample as for the other charts, then divide each bound including alias by the positive node. One Lebesgue factor, below $3.153$, suffices with zero spin tail by degree $29$. In the integration take $b_-=0$, $b_+=d_T^2$, so $Z_x^2=1$. Use the bound $\sqrt{d_T}$ in the divisor for the hatted norm and put back the factor $t_s^{3/4}$ there and $t_s$ in the pointwise bound.
+
+The calculation \fn{proof/tip.py} gives
+\begin{equation}
+ \widehat\N<6.845\cdot10^{-27} t_s^{3/4},\qquad
+ \sup y^{-1/4}|r_D|<9.794\cdot10^{-29}t_s .                 \label{tipresult}
+\end{equation}
+Thus \eqref{slowlim} holds with all four right sides multiplied by $.020\, t_s^{3/4}$. In fact the initial source bounds after smoothing can be multiplied by this factor, and both the geometric-mean estimate \eqref{slowB} and the quadratic recurrence preserve it. This argument concerns positive $d$ only. It requires no elliptic inverse at $d=0$.
+
+In particular $q_j\to 1/(2-p)$ uniformly as $d\downarrow0$. Also $D-D_{\rm Schwarzschild}\to0$ uniformly with $D_{\rm Schwarzschild}=\tfrac12\log(p/(2-p))$ by \eqref{slowlim} and the form of the trial. Thus $p\to1-\cos\theta$, $\Omega/\Omega_H\to1/2$,
+$H_{\rm pol}/d\to-p(2-p)/4$, and
+\[
+                       \power\sim\pi b/12\sim\pi a^2/48 .
+\]
+The power normalization here uses the fixed total open flux $2\pi$ on the hemisphere.
+
+
+\subsection{Full intervals and their intersections}\label{slowcompleted}
+The following are the inputs to the residual tests, including the details of A for comparison. Here $n$ is the number of stored spin coefficients starting with the constant, $n_s$ the number of nodes of the residual test and $L$ an upper bound on the Lebesgue constant. All nine use $176$ fractional bits. The checks for A and B are in \fn{stage8}, those for C through I and T in \fn{stage9}.
+\begin{center}\small
+\begin{tabular}{crrrrrrr}
+\toprule
+ & $c_s$ & $s_s$ & $m$ & $n$ & $n_s$ & $R_s$ & $L$\\\midrule
+A&$9/160$&$4/7$&282&88&146&2.60&4.410\\
+B&$5/1088$&$6/11$&282&80&106&3.12&4.102\\
+C&$.00037$&$29/50$&292&80&94&3.04&3.997\\
+D&$.000029$&$14/25$&292&78&88&3.20&3.942\\
+E&$2.7\cdot10^{-6}$&$27/50$&316&74&86&3.20&3.923\\
+F&$2.7\cdot10^{-7}$&$27/50$&316&74&86&3.20&3.923\\
+G&$2.7\cdot10^{-8}$&$27/50$&316&74&86&3.20&3.923\\
+H&$2.7\cdot10^{-9}$&$27/50$&316&74&84&3.20&3.903\\
+I&$4.3\cdot10^{-10}$&$1/2$&316&70&82&3.20&3.884\\
+\bottomrule
+\end{tabular}
+\end{center}
+B uses the angular degrees of A. In the two remaining groups the degrees are
+\[
+\begin{array}{cl}
+ \mathrm{C,D} &25,16,17,18,20,21,22,24,25,26,27,29,30,31,32,41,\\
+ \mathrm{E\ through\ I} &21,12,12,12,13,14,16,17,18,19,28.
+\end{array}
+\]
+The spin tail for the first two columns in the residual check is below $5.24\cdot10^{-38}$ throughout. The bounds after taking the full spin ranges at $\tau=.077$ are reported below. The last two columns give the value of $d$ used for comparison with the preceding calculation, and an upper bound on the two trial differences at that value. In the first row the preceding calculation is \eqref{lowlim}. The last row quotes \eqref{tipresult} at the top of T.
+\begin{center}\small
+\begin{tabular}{crrrr}
+\toprule
+ & $\widehat\N$ & $\sup y^{-1/4}|r_D|$ & $d$ for comparison & $\Delta(F_\star,w_t)$\\\midrule
+A&$1.80\cdot10^{-27}$&$8.30\cdot10^{-19}$&$.204$&$2.04\cdot10^{-41}$\\
+B&$6.51\cdot10^{-26}$&$4.32\cdot10^{-19}$&$.0155$&$1.30\cdot10^{-39}$\\
+C&$2.43\cdot10^{-28}$&$3.10\cdot10^{-21}$&$.00136$&$5.01\cdot10^{-22}$\\
+D&$1.67\cdot10^{-30}$&$1.17\cdot10^{-24}$&$.0001$&$3.78\cdot10^{-45}$\\
+E&$8.50\cdot10^{-28}$&$1.47\cdot10^{-23}$&$8.5\cdot10^{-6}$&$2.96\cdot10^{-23}$\\
+F&$5.81\cdot10^{-30}$&$1.42\cdot10^{-26}$&$8.5\cdot10^{-7}$&$1.03\cdot10^{-45}$\\
+G&$1.25\cdot10^{-28}$&$2.49\cdot10^{-29}$&$8.5\cdot10^{-8}$&$5.71\cdot10^{-46}$\\
+H&$4.27\cdot10^{-27}$&$8.33\cdot10^{-29}$&$8.5\cdot10^{-9}$&$6.37\cdot10^{-46}$\\
+I&$5.47\cdot10^{-26}$&$1.24\cdot10^{-28}$&$8.5\cdot10^{-10}$&$4.07\cdot10^{-46}$\\
+T&$6.85\cdot10^{-27}$&$9.80\cdot10^{-29}$&$1.5\cdot10^{-10}$&$4.71\cdot10^{-32}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest energy entry uses less than one fifth of the allowed error. The figures for the trial differences are independent of the nonlinear correction estimates and should not be read as error bounds for the solutions.
+
+\pg{Calculating the differences}
+Use \fn{proof/contacts.py} in \fn{stage8} for the first two rows. Compare the two physical columns, inserting the factor $b$ of the earlier convention in the first comparison. Use radial weight $1.035$. For the others use \fn{proof/longcontact.py} in the same directory. Subdivide along all angular panel boundaries of the two trials and restrict the two angular polynomials by exact change of variables, enclosed by an interval solution of the Chebyshev interpolation system at degree equal to the original degree. Sum absolute coefficients with radial weight $1.019$ after multiplying the bulk rows by $u^{16}$. Use $1.006$ for the remaining denominator.
+
+To change from B to C, with $2u-1=(z_c+z_c^{-1})/2$ one has
+\[
+ T_k(2v-1)=\tfrac12\left(M(z_c)^k+M(1/z_c)^k\right),
+ \qquad M(z_c)=\frac{z_c-1/3}{1-z_c/3}.
+\]
+Retain the Taylor coefficients up to degree $869$ of $M^k$, computed by the recurrence after multiplying by $1-z_c/3$. They are the Chebyshev coefficients in $u$. The norm of the tail is at most
+\[
+ (7/3)^{280}\frac{(1.019/1.5)^{870}}{1-1.019/1.5}
+\]
+since $|M|\le7/3$ on $|z_c|=1.5$. Multiply this by the input mass with weight one and allow a factor two upon multiplication by $u^{16}$. The remaining comparisons use only polynomials in the common variable. T uses its single shape at full strength.
+
+\pg{Identifying the solutions}
+By the lower bounds on the physical columns, the trial differences give differences below $10^{-14}$ in $D,q$ on the real interval. In $D$ the common term $\log y$ cancels. By \eqref{lowlim} and \eqref{slowlim} the resulting exact distances in \eqref{realtube} are less than $2\cdot10^{-11}$. All the solutions meet the regularity conditions in Theorem~\ref{realunique}, as proved in the field and regularity arguments. Thus the real comparison of Section~\ref{integrated} gives identity at the specified spin. Continuity yields the strict comparison condition on a relative neighborhood, and analyticity on the positive open intervals gives identity on each full intersection, including endpoints by continuity. This argument includes the one-sided comparison at $d_T$.
+
+Consequently the construction makes a single branch for $0<d\le33/160$ and joins the earlier finite interval. Equations \eqref{slowchart} and the comparison column verify the covering by rational arithmetic. No lower threshold on the spin is left undetermined in this construction.
+

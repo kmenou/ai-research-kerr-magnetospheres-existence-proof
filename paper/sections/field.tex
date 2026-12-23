@@ -1,0 +1,85 @@
+\section{Electromagnetic field and the two ends}\label{physical}
+Inverting the solution of \eqref{series} gives the field in Section~\ref{geom}. Since $w_t=S q/h>0$, the inversion is global on the hemisphere. The definitions of $\Om,H_{\rm pol}$ imply degeneracy and closedness, and the remaining force-free equation is \eqref{euler}. The sign test requires more work. In the open exterior a direct contraction gives
+\begin{equation}
+ \frac12\F_{ab}\F^{ab}=
+        \frac{\mathfrak m}{R^2 S q^2},\qquad
+ \mathfrak m=\frac{\K\RR+p L^2 q^2}{\al^2}.                  \label{mag}
+\end{equation}
+For example the norm squared of $\dd\phi-\Om\dd T$ is $\K/(R h p\al^2)$ and that of $\dd p$ is $p h\RR/(R S q^2)$. Both terms of the numerator of $\mathfrak m$ must be included. Each end involves cancellation to second order in $\al$.
+
+\subsection{The horizon and bounded radii}
+The real test of Section~\ref{certificate} gives $\mathfrak m_\star>.30$ on the entire radial interval, including removable end limits. Put $M=2\cdot10^{-15}$ and let $X$ be the increment from the reference. By \eqref{realbound} one has $\M_X<M$. At real arguments the change in $S$ is at most $50M$ and that in $C$ less than $610M$ by Cauchy on circles of radius $.014$ and the elementary partials. For $.01\le\z\le-\log(e/204)$ one has $A>.00135$ by the elementary metric formula ($\al$ has only one critical point on the open positive axis). The numerator of \eqref{mag} changes by less than $1000M$, hence $\mathfrak m>.29$. For $0<\z\le.01$ use
+\begin{align*}
+ \mathfrak m={}&\frac{c^2}S\RR-bp^2 G\mu^2 (C/\al)^2\\
+ &+bp\la^2\left(\frac{q-q_i}{\al^2}
+               +\frac{1-z}{\al^2}(q_i+q_o)\right)
+                              (q+z(q_o+q_i)-q_o).
+\end{align*}
+Here $(1-z)/\al^2=(r+r_+)R/[e(1+\cosh\z)]<11$, $A\ge.14\z$. By parity and Cauchy at zero on radius $.03$, the change in $(q-q_i)/\al^2$ is at most $10^5 M$, and its reference modulus is at most $10^5$. The change in $C/\al$ is at most $2\cdot10^6 M$ using the series for $u'$ and $\be'=-2r\be\al$. These give $\mathfrak m>.29$ up to and including the horizon.
+
+\subsection{A stronger outer estimate}
+Put $\tilde x=x/e$. We claim on $0<\tilde x\le1/204$ real that
+\begin{equation}
+                p|\Delta_X|\le .2 A^2,\qquad
+                   p|C-C_\star|\le .002 A^2.                   \label{endstrong}
+\end{equation}
+When $\tilde x\ge y/500$ this follows from $A\ge1.95\tilde x$ and the real bounds above. For the other radii use a second energy with a different radial weight.
+
+Use the angular inequality, for any test $B$ supported away from the pole with $B(0)=0$ at the wall in $\ell$,
+\begin{equation}
+    \int p^2 d_0 |\dot B|^2\dd\ell\ge
+                       3.69\int p^3 d_2 |B|^2\dd\ell.         \label{hardymu}
+\end{equation}
+Here $d_0,d_2$ are the reference coefficients as in \eqref{dd}, with $16d_2/(2-p)^2<1.30$ also checked. For the comparison pair $(2-p)^3/16,(2-p)^2/16$ the best constant is $6$. In $p$ the positive function $1-p$ solves the equation with stiffness $p^3(2-p)^3$ and mass $p^2(2-p)^2$ at eigenvalue $6$. Integration by parts after division by this function proves the inequality. Thus one may use $6\cdot .80/1.30>3.69$ in \eqref{hardymu}.
+
+In \eqref{splitend} use now the difference of the two exact \emph{gradient expressions} at the solution and reference, with the starred gradient, and $F_{\rm s}=(-\Ec(D_\star),0,0)$. In particular $\Phi=-(\Gamma^*(D)-\Gamma^*(D_\star)-F_{\rm s})/(bp)$ gives zero in the weak equation. We have on the exterior
+\begin{equation}
+ |\mathcal R_X^o|\le 3\cdot10^4 \nu^2 y^{1/4} M+10^{-6} k_X^o ,
+                                                      \label{improvedR}
+\end{equation}
+and $|\Phi|\le 3.5\cdot10^4(1+\nu^2) M$ everywhere for $\tilde x\le1/204$. To verify these, average the first derivative along the segment from the reference. In the part with coefficient $\al^2/(bp)$ the gradient variation costs at most $3000 M y^{1/4}$ before this factor. Indeed, writing $N(q)=(2q-1)^2/(2q)$ use $|N|\le3.31 y^{1/4}$, $|N'|\le13.51 y^{1/4}$ and $|N''|\le8.5$ in $N/S$. With $|(1/S)_D|\le3.08$ and $|(1/S)_{DD}|\le18.1$ this costs less than $880 M y^{1/4}$ for the two entries together. The $p B_1$ contribution costs at most $1944 M y^{1/4}$ and the quadratic term less than $100 M y^{1/4}$ using $|\omega_c|\le .00131 y^{1/4}$, $|\omega_D|\le4.6yA^2$ and $|\omega_{DD}|\le9.5y A^2$.
+
+In the remaining bracket the load term uses only slope increments and gains $y^{1/4}$ in the bounds proportional to $\nu^2 M$ in Lemma~\ref{errlim}. In its quadratic part use $|\omega_c|\le13.01 y A^2+|w_X|$ and the bounds just given for $D$ derivatives. Thus the same gain holds there. All changed-state terms containing $k_V^o$ use $k_V^o\le k_X^o$. This costs at most $4000\nu^2 y^{1/4} M+10^{-6} k_X^o$ on the exterior. For the source use \eqref{resid}, $|\widehat F|\le7.5\,\nu^2 y^{1/4}\cdot .001 M$. These imply \eqref{improvedR}. Off the exterior the coarse bound follows with the direct bound on $L_1$.
+
+Take the exterior curves of Section~\ref{lift} up to $|t_c|\le .048$, a center $R_c>0$, and a large cutoff $r_c>R_c$. Use the same $K_c$ as in that section, with
+\[
+     Q_c=\tilde x^{-4}\exp\left(-.1|\xi-R_c|-4.2(\xi-r_c)_+\right),
+   \qquad \psi=K_c^2 Q_c(\al/J)\overline{V_X^o}.
+\]
+Write $I$ for the norm of $K_c(\Delta_X,w)$ in the weight $p^2 Q_c$ and $I_{\rm tr}$ for the norm of $V_X^o$ in the transition of $K_c$ in this weight. The taper justifies the test since $Q_c$ then decays at infinity. On the transition $p/\tilde x^2\le408^2$ with log-label length at most $2\log 2$. Thus $I_{\rm tr}\le 2.7\cdot10^7 M$ and the norm of $1$ on this transition is at most $1.66\cdot10^6$. By angular Hardy the norm of $K_c V_X^o$ is at most $I+I_{\rm tr}$.
+
+For the principal flux, taking the real part as in Lemma~\ref{finite}, the logarithmic derivative of $Q_c\al/J$ has modulus less than $3.2$, since $\pd_\xi\log Q_c\in\{4.1,3.9,-.3\}$ and $|\chi+1|<.022$. The principal contribution before terms with derivatives of $K_c$ is bounded below in this weight by the integral of
+\[
+       K_c^2\big(d_0|\Delta_X|^2+.069d_2|w|^2
+                                -2.76 d_2 p |V_X^o|^2\big)
+\]
+using $\re(\bar J/J)>.999$ and $3.2^2/(4\cdot.93)<2.76$. Apply \eqref{hardymu} to $K_c V_X^o$ at fixed $\xi$ and use
+$|\pd_\ell(K_c V_X^o)|^2\le1.1 K_c^2|\Delta_X|^2+11\dot K_c^2|V_X^o|^2$.
+This gives at least $.0037 I^2-4.3 I_{\rm tr}^2$. The cutoff derivative terms in the principal flux cost at most $1.5\cdot10^{14} M^2$, using the same pointwise bounds as before.
+
+The norm of $K_c\mathcal R_X^o$ is bounded by $1.5\cdot10^6 M+2\cdot10^{-6} I$, since the squared norm of $\nu^2 y^{1/4}$ is at most $2.02^4\cdot20\cdot4$. As in the preceding energy, the other factor in its pairing with the test is at most $6I+3\cdot10^8 M$. Thus
+\[
+ .0037 I^2\le 3.4\cdot10^{15} M^2+
+             (1.5\cdot10^6 M+2\cdot10^{-6} I)(6 I+3\cdot10^8 M).
+\]
+It follows that $I\le I_0=5\cdot10^9 M$ uniformly. Let $r_c\to\infty$.
+
+To use this result, center at a real $R_c$ with $x_c=\exp(-R_c)/e\le y/500$. On $|\z-R_c|\le .02$ the $L^2(p_s^2\dd s)$ norm of $(\Delta_X,w)$ for $450x_c\le y_s\le1$ is bounded by $12 x_c^2 I_0$. Here $s$ is log label. Indeed apply the mean-value estimate on disks of radius $.02$ contained in $|\z-R_c|\le .04$, where $K_c=1$ for these labels. The integral over the latter disk is at most $.09\exp(.164)x_c^4 I_0^2$ by integration in $t_c$. For the derivative at the real center the bound with the same factor $x_c^2 I_0$ is $200$, by the disk estimate in Lemma~\ref{Bcauchy} on radius $.04$. Angular integration from the wall gives
+\begin{equation}
+                 |w(R_c,\ell)|\le 150 x_c^2 I_0/y .           \label{wouter}
+\end{equation}
+
+Use the pressure equation \eqref{pr2} for this difference flux. On $|\z-R_c|\le .02$,
+\[
+             (p/x_c^2)(|J_0^o|+|J_2^o|)\le 2\cdot10^{11} M .
+\]
+Indeed for $y_s\ge450x_c$ the norm of $\Phi$ in $p_s^2\dd s$ is at most $x_c^2(12 I_0+4\cdot10^5 M)$ by \eqref{improvedR} and $d_0,d_2<1$. Cauchy--Schwarz in \eqref{pr2} gives the bound from this part. For the lower labels integrate the coarse bound on $\Phi$ as in Proposition~\ref{uniformB}, with $450 x_c$ in place of $204\tilde x$, costing at most $2\cdot3.5\cdot10^4\cdot .501\cdot450^4 M/500^2$ in the divided expression. Cauchy's inequality for $J_2^o$ costs a further factor $50$ at the center. Substitute in \eqref{pr2}, using $A\ge1.95 x_c$, $|\chi|\le1.1$, \eqref{wouter} and \eqref{improvedR}, absorbing the multiple of $|\Delta_X|$. This yields $p|\Delta_X|/A^2< .2$. Equation~\eqref{wouter}, $|\be'|\le3 A^2$ and \eqref{referenceend} give the other bound in \eqref{endstrong}.
+
+To transfer the test on $0<\tilde x\le1/204$, put $Q=q_o+q_i$. The outer factorization is
+\[
+ \mathfrak m=\frac{c^2}S\RR-bp^2G\mu^2(C/\al)^2
+ +bp\la^2\left(\frac{q-q_o}{\al^2}
+                   +\frac z{\al^2}Q\right)(q+q_o-zQ).
+\]
+By \eqref{referenceend} the reference modulus of the bracket is below $15$, and $p$ times its change is at most $.2+9M$. We have $|q+q_o-zQ|<2.15$, $|\la|<.506$ and $|\delta\la|<1.03M$. Thus the last term changes by less than $.048$. In the middle term use $p|C_\star|\le13 A^2$ and \eqref{endstrong}, with $A\le.01$. It changes by less than $.001$, as does the first term by the real bounds. Consequently $\mathfrak m>.24$ throughout. This proves magnetic dominance on the entire real solution.
+

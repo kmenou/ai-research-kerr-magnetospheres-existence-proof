@@ -1,0 +1,35 @@
+d0 [1.50000000000000000000000000000e-10 +/- 3e-44] degree at most 30
+Lebesgue 30 [3.12784080 +/- 1.72e-10] [3.15292238 +/- 2.89e-9]
+sample 0 [0.9993147674 +/- 2.28e-11] elapsed
+sample 1 [0.9938441703 +/- 2.44e-12] elapsed
+sample 2 [0.9829629131 +/- 4.46e-11] elapsed
+sample 3 [0.9667902132 +/- 4.87e-11] elapsed
+sample 4 [0.9455032621 +/- 5.82e-12] elapsed
+sample 5 [0.9193352840 +/- 2.73e-11] elapsed
+sample 6 [0.8885729807 +/- 2.85e-11] elapsed
+sample 7 [0.8535533906 +/- 6.73e-12] elapsed
+sample 8 [0.8146601955 +/- 2.50e-11] elapsed
+sample 9 [0.7723195175 +/- 7.52e-12] elapsed
+sample 10 [0.7269952499 +/- 3.03e-11] elapsed
+sample 11 [0.6791839748 +/- 2.74e-11] elapsed
+sample 12 [0.6294095226 +/- 4.88e-11] elapsed
+sample 13 [0.5782172325 +/- 2.02e-11] elapsed
+sample 14 [0.5261679781 +/- 2.15e-11] elapsed
+sample 15 [0.4738320219 +/- 2.15e-11] elapsed
+sample 16 [0.4217827675 +/- 2.02e-11] elapsed
+sample 17 [0.3705904774 +/- 4.88e-11] elapsed
+sample 18 [0.3208160252 +/- 2.74e-11] elapsed
+sample 19 [0.2730047501 +/- 3.03e-11] elapsed
+sample 20 [0.2276804825 +/- 7.52e-12] elapsed
+sample 21 [0.1853398045 +/- 2.50e-11] elapsed
+sample 22 [0.1464466094 +/- 6.73e-12] elapsed
+sample 23 [0.1114270193 +/- 2.85e-11] elapsed
+sample 24 [0.08066471603 +/- 2.72e-12] elapsed
+sample 25 [0.05449673791 +/- 4.19e-12] elapsed
+sample 26 [0.03320978675 +/- 1.40e-12] elapsed
+sample 27 [0.01703708686 +/- 4.54e-12] elapsed
+sample 28 [0.006155829702 +/- 4.32e-13] elapsed
+sample 29 [0.0006852326227 +/- 1.31e-14] elapsed
+terminal norms [6.844701253702304e-27 +/- 1.07e-43] [9.792845070587483e-29 +/- 1.44e-45]
+contributions 2.14e-29 3.59e-29 5.71e-29 7.55e-29 8.75e-29 1.11e-28 7.54e-28 3.67e-27 5.73e-27
+uniform terminal check passed

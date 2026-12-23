@@ -1,0 +1,65 @@
+\section{The spin bands}\label{bands}
+Throughout, $e=\sqrt{1-a^2}$ and
+\[
+   b=4\Omh^2,\qquad d=\sqrt b=2\Omh=\frac a{r_+},\qquad a=\frac{2\sqrt b}{1+b},\qquad e=\frac{1-b}{1+b}.
+\]
+Theorem~\ref{main} is the case $0<b\le33/35$. Table~\ref{bandtable} lists the bands on which an approximate solution is given. Each has its own coefficients, its own constants and its own finite checks. The argument is written out for the band \fn{stage3} in Sections~\ref{cont}--\ref{real}. The appendices state what changes on the others.
+
+\begin{table}[ht]
+\centering\small
+\caption{The approximate solutions. Decimal values of $a$ are rounded.}\label{bandtable}
+\begin{tabular}{llll}
+\toprule
+Data set & Parameter range & Spin $a$ & Sections\\\midrule
+\fn{A}--\fn{I}, \fn{T} & $0<d\le33/160$ & $0$ to $.3956$ & \ref{uniformslow}--\ref{slowjoint}\\
+\fn{stage6} & $3/73\le b\le7/37$ & $.3894$ to $.7315$ & \ref{lower}--\ref{lowcheck}\\
+\fn{stage3} & $923/6323\le b\le1917/4517$ & $.6668$ to $.9147$ & \ref{cont}--\ref{real}\\
+\fn{stage4} & $3/8\le b\le5/8$ & $.8907$ to $.9730$ & \ref{higher}--\ref{hcheck}\\
+\fn{stage5} & $89/143\le b\le89/113$ & $.9726$ to $.9929$ & \ref{beyond}--\ref{lastcert}\\
+\fn{stage10} & $273/349\le b\le399/451$ & $.9925$ to $.9981$ & \ref{top}--\ref{topreal}\\
+\fn{stage14} & $22/25\le b\le33/35$ & $.9980$ to $.99957$ & \ref{high}--\ref{highreal}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The text calls \fn{stage3} the first band or first interval, \fn{stage4} the second and \fn{stage5} the third. \fn{stage6} is the lower interval, \fn{stage10} the higher band and \fn{stage14} the last band. Only in \hyperref[appC]{Appendix~C} the first interval is the data set \fn{A}.
+
+\pg{How the bands join}
+The ten slow data sets are joined to one another at the spins listed in Section~\ref{slowcompleted}, and to the band \fn{stage6} at $d=.204$. The bands \fn{stage6} and \fn{stage3} are compared at $b=.158750117242$ (Section~\ref{joinlow}), \fn{stage3} and \fn{stage4} at $b=2/5$ (Section~\ref{hcontact}), \fn{stage4} and \fn{stage5} at $b=5/8$ (Section~\ref{lastcert}), \fn{stage5} and \fn{stage10} at $b=157/200$ (Section~\ref{topcheck}), and \fn{stage10} and \fn{stage14} at $b=441/500$ (Section~\ref{highcheck}).
+
+\pg{The four middle bands}
+The following statement covers the bands \fn{stage3} to \fn{stage6}, for which the comparison distance is larger than in Theorem~\ref{family}. Here the spin variable $\varpi$ of a section is local to its band.
+
+\begin{thm}[Finite-spin branch]\label{result}
+Take the signed northern boundary problem of Section~\ref{geom} with mass one, flux label $p=1$ at the equatorial wall, both loads unknown and free angular profiles at the two radial ends. For every spin in
+\begin{equation}
+ a=\frac{2\sqrt b}{1+b},\qquad
+ \frac3{73}\le b\le\frac{89}{113},\qquad
+     \frac{12}{101}\le\sqrt{1-a^2}\le\frac{35}{38},           \label{allrange}
+\end{equation}
+there is a stationary axisymmetric, magnetically dominated solution regular on the axis and future horizon, with finite outgoing power. It is given by the convergent corrections \eqref{series} to four overlapping polynomial references. Each positive label crosses two simple light surfaces. The solution depends locally real analytically on spin, and $0<\Om<\Omh$. In the real comparison class of Theorem~\ref{realunique}, the sup distance in $D,q$ to a distinct solution must exceed $.015$, and must exceed $.025$ for $b\le5/8$.
+\end{thm}
+
+\begin{thm}[Power and rotation]\label{eventsresult}
+On \eqref{allrange} the outward northern power $\power$ increases strictly. At fixed positive flux label, $\Om$, current magnitude and power per unit flux all increase. Through each fixed polar cap with $0<\theta<\pi/2$ the magnetic flux increases both at the horizon and at infinity (Theorem~\ref{focus}). The ratio $\mathcal P=12\power/(\pi b)$ has one critical point, a strict maximum of $1.04722539828298\ldots$, and later decreases through one. Put $L_a(p)=\Om(p)/\Omh-1/2$ and $\kappa=\pd_p L_a(0+)$. The coefficient $\kappa$ has one zero, with negative derivative. The wall value $L_a(1)$ has one zero as well. In increasing order the spin enclosures are
+\begin{align*}
+  .8308706196779&<a_{\rm pk}<.8308706196792
+                                  &&(\text{maximum of }\mathcal P),\\
+  .8942512594049&<a_c<.8942512594330
+                                  &&(\kappa=0),\\
+  .9652859321215026539891&<a_{\rm eq}<.9652859321215026539894
+                                  &&(\mathcal P=1),\\
+  .9927176022942068&<a_{\rm w}<.9927176022942071
+                                  &&(L_a(1)=0).
+\end{align*}
+\end{thm}
+
+\pg{Which lines rotate faster?}
+Up to and including $a_c$, every positive label rotates faster than $\Omh/2$. For $a_c<a<a_{\rm w}$ there is exactly one positive label $p_z(a)$ with $\Om=\Omh/2$. The lines $0<p<p_z$ rotate more slowly, and those with $p_z<p\le1$ rotate faster. At $a_{\rm w}$ only the wall has equality among positive labels. Above it all positive labels are slower. The axis itself always has the limiting value $\Omh/2$.
+
+The fraction of power through any fixed horizon cap increases. The slower lines carry half the flux at $a\simeq.9772950183953$, then half the power at $a\simeq.9857788614186$. Both events are unique by Theorem~\ref{fractions}. The half-power angle decreases at the horizon and attains its maximum at infinity near spin $.49312248$ (Theorem~\ref{halfsurface}).
+
+At the onset, $p_z$ grows quadratically with $a-a_c$. A local minimum has depth of order $(a-a_c)^3$ below half speed, at a flux label asymptotic to $4p_z/9$. The coefficients are in \eqref{minimumlaw}. At the other end, the width $1-p_z$ and power of the remaining fast band both vanish like $\sqrt{a_{\rm w}-a}$ with coefficients enclosed in \eqref{lastpower}. The count of crossings is proved in Theorem~\ref{onereturn}. Theorem~\ref{ordered} proves that the crossing label is strictly increasing with spin, with positive derivative at every interior crossing.
+
+\pg{The end of the constructed range}
+At $b=33/35$ the values are $\power\simeq.20192405675579$ and $\PP\simeq.81803811757442$, rounded from the calculation of Section~\ref{highcheck}.

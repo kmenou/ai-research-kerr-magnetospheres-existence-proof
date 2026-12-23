@@ -1,0 +1,226 @@
+record	origin	file in the research archive, or reason for using the rerun
+logs/constants.log	rerun	no log in the archive
+logs/borders.3.log	archive	records/stage3/analytic.log
+logs/sensitivity.3.log	archive	records/stage3/analytic.log
+logs/borders.4.log	archive	records/stage4/analytic.log
+logs/sensitivity.4.log	rerun	no log in the archive
+logs/borders.5.log	archive	records/stage5/analytic.log
+logs/sensitivity.5.log	archive	records/stage5/sensitivity.log
+logs/borders.6.log	archive	records/stage6/analytic.log
+logs/sensitivity.6.log	archive	records/stage6/sensitivity.log
+logs/borders.8.log	rerun	no log in the archive
+logs/sensitivity.8.log	rerun	no log in the archive
+logs/borders.10.log	rerun	no log in the archive
+logs/sensitivity.10.log	rerun	no log in the archive
+logs/trace_mass.10.log	rerun	no log in the archive
+logs/borders.14.log	rerun	no log in the archive
+logs/sensitivity.14.log	rerun	no log in the archive
+logs/trace_mass.14.log	rerun	no log in the archive
+logs/slow.boxes-1.log	rerun	no log in the archive
+logs/slow.boxes0.log	rerun	no log in the archive
+logs/slow.boxes1.log	rerun	no log in the archive
+logs/slow.boxes2.log	rerun	no log in the archive
+logs/slow.real.log	rerun	no log in the archive
+logs/6.kernel.log	archive	records/stage6/test_tensor.log
+files/6.mass.sha256	archive	records/stage6
+files/6.nodes.sha256	archive	records/stage6
+logs/6.final.log	archive	records/stage6/continuum.log
+boxes/6.tsv	archive	records/stage6
+real/6.tsv	archive	records/stage6
+logs/6.contact.log	archive	records/stage6/contact.log
+logs/6.hemisphere.log	archive	records/stage6/hemisphere.log
+logs/6.critical.log	archive	records/stage6/events.log
+logs/6.flux.log	archive	records/other/flux6.log
+logs/6.focus.log	archive	records/other/focus6.log
+logs/6.median.log	archive	records/other/median6.log
+logs/3.kernel.log	archive	records/stage3/test_tensor.log
+files/3.mass.sha256	archive	records/stage3
+files/3.nodes.sha256	archive	records/stage3
+logs/3.final.log	archive	records/stage3/continuum.log
+boxes/3.tsv	archive	records/stage3
+real/3.tsv	archive	records/stage3
+logs/3.contact.log	archive	records/stage3/contact.log
+logs/3.link.log	archive	records/stage3/link.log
+logs/3.walltrace.log	archive	records/stage3/wall.log
+logs/3.capbounds.log	archive	records/stage3/capbounds.log
+logs/3.hemisphere.log	archive	records/stage3/hemisphere.log
+logs/3.locus.log	archive	records/stage3/locus.log
+logs/3.band.log	archive	records/stage3/band.log
+logs/3.budget.log	archive	records/stage3/budget.log
+logs/3.critical.log	archive	records/stage3/events.log
+logs/3.turn.log	archive	records/other/turn3.log
+logs/3.flux.log	archive	records/other/flux3.log
+logs/3.focus.log	archive	records/other/focus3.log
+logs/3.median.log	archive	records/other/median3.log
+logs/4.kernel.log	archive	records/stage4/test_tensor.log
+files/4.mass.sha256	archive	records/stage4
+files/4.nodes.sha256	archive	records/stage4
+logs/4.final.log	archive	records/stage4/continuum.log
+boxes/4.tsv	archive	records/stage4
+real/4.tsv	archive	records/stage4
+logs/4.contact.log	archive	records/stage4/contact.log
+logs/4.link.log	archive	records/stage4/link.log
+logs/4.walltrace.log	archive	records/stage4/wall.log
+logs/4.band.log	archive	records/stage4/band.log
+logs/4.critical.log	archive	records/stage4/events.log
+logs/4.turn.log	archive	records/other/turn4.log
+logs/4.flux.log	archive	records/other/flux4.log
+logs/4.focus.log	archive	records/other/focus4.log
+logs/4.median.log	archive	records/other/median4.log
+logs/5.kernel.log	archive	records/stage5/test_tensor.log
+files/5.mass.sha256	archive	records/stage5
+files/5.nodes.sha256	archive	records/stage5
+logs/5.final.log	archive	records/stage5/continuum.log
+boxes/5.tsv	archive	records/stage5
+real/5.tsv	archive	records/stage5
+logs/5.contact.log	archive	records/stage5/contact.log
+logs/5.onset.log	archive	records/stage5/onset.log
+logs/5.hemisphere.log	archive	records/stage5/hemisphere.log
+logs/5.band.log	archive	records/stage5/band.log
+logs/5.critical.log	archive	records/stage5/events.log
+logs/5.turn.log	archive	records/other/turn5.log
+logs/5.flux.log	archive	records/other/flux5.log
+logs/5.focus.log	archive	records/other/focus5.log
+logs/5.median.log	archive	records/other/median5.log
+logs/10.kernel.log	rerun	no log in the archive
+files/10.mass.sha256	archive	tmp10/cert
+files/10.nodes.sha256	archive	tmp10/cert
+logs/10.final.log	archive	tmp10/cert/final.log
+boxes/10.tsv	archive	tmp10/cert
+real/10.tsv	archive	tmp10/cert
+logs/10.contact.log	archive	tmp10/cert/contact.log
+logs/10.hemisphere.log	archive	tmp10/cert/hemisphere.log
+logs/10.critical.log	archive	tmp10/cert/critical.log
+logs/14.kernel.log	rerun	no log in the archive
+files/14.mass.sha256	archive	tmp14/cert
+files/14.nodes.sha256	archive	tmp14/cert
+logs/14.final.log	archive	tmp14/cert/final.log
+boxes/14.tsv	archive	tmp14/cert
+real/14.tsv	archive	tmp14/cert
+logs/14.contact.log	archive	tmp14/cert/contact.log
+logs/14.hemisphere.log	archive	tmp14/cert/hemisphere.log
+logs/14.critical.log	archive	tmp14/cert/critical.log
+logs/A.kernel.log	rerun	no log in the archive
+files/A.mass.sha256	archive	tmp8/cert/A
+files/A.nodes.sha256	archive	tmp8/cert/A
+logs/A.final.log	archive	tmp8/cert/A/final.log
+boxes/A.tsv	archive	tmp8/cert/A
+real/A.tsv	archive	tmp8/cert/A
+logs/A.spinbounds.log	archive	tmp8/cert/A/spinbounds.log
+logs/A.slope.log	archive	tmp8/logs/slopeA.log
+logs/A.angular.log	rerun	the log in the archive stops before the result
+logs/B.kernel.log	rerun	no log in the archive
+files/B.mass.sha256	archive	tmp8/cert/B
+files/B.nodes.sha256	archive	tmp8/cert/B
+logs/B.final.log	archive	tmp8/cert/B/final.log
+logs/B.spinbounds.log	archive	tmp8/cert/B/spinbounds.log
+logs/B.jets.log	archive	tmp8/cert/B/jetsreal.log
+logs/B.radmass.log	rerun	the log in the archive stops before the result
+logs/B.slope.log	archive	tmp8/logs/slopeB.log
+logs/B.angular.log	rerun	the log in the archive stops before the result
+logs/C.kernel.log	rerun	no log in the archive
+files/C.mass.sha256	archive	tmp9/cert/C
+files/C.nodes.sha256	archive	tmp9/cert/C
+logs/C.final.log	archive	tmp9/cert/C/final.log
+logs/C.spinbounds.log	archive	tmp9/cert/C/spinbounds.log
+logs/C.jets.log	archive	tmp9/cert/C/jetsreal.log
+logs/C.slope.log	archive	tmp8/logs/slopeC.log
+logs/C.poleforce.log	archive	tmp9/cert/C/poleforce.log
+logs/C.angular.log	archive	tmp9/cert/C/outgoing.log
+files/D.mass.sha256	archive	tmp9/cert/D
+files/D.nodes.sha256	archive	tmp9/cert/D
+logs/D.final.log	archive	tmp9/cert/D/final.log
+logs/D.spinbounds.log	archive	tmp9/cert/D/spinbounds.log
+logs/D.jets.log	archive	tmp9/cert/D/jetsreal.log
+logs/D.slope.log	archive	tmp8/logs/slopeD.log
+logs/D.poleforce.log	archive	tmp9/cert/D/poleforce.log
+logs/D.angular.log	archive	tmp9/cert/D/outgoing.log
+files/E.mass.sha256	archive	tmp9/cert/E
+files/E.nodes.sha256	archive	tmp9/cert/E
+logs/E.final.log	archive	tmp9/cert/E/final.log
+logs/E.spinbounds.log	archive	tmp9/cert/E/spinbounds.log
+logs/E.jets.log	archive	tmp9/cert/E/jetsreal.log
+logs/E.slope.log	archive	tmp8/logs/slopeE.log
+logs/E.poleforce.log	archive	tmp9/cert/E/poleforce2.log
+logs/E.angular.log	archive	tmp9/cert/E/outgoing.log
+files/F.mass.sha256	archive	tmp9/cert/F
+files/F.nodes.sha256	archive	tmp9/cert/F
+logs/F.final.log	archive	tmp9/cert/F/final.log
+logs/F.spinbounds.log	archive	tmp9/cert/F/spinbounds.log
+logs/F.jets.log	archive	tmp9/cert/F/jetsreal.log
+logs/F.slope.log	archive	tmp8/logs/slopeF.log
+logs/F.poleforce.log	archive	tmp9/cert/F/poleforce2.log
+logs/F.angular.log	archive	tmp9/cert/F/outgoing.log
+files/G.mass.sha256	archive	tmp9/cert/G
+files/G.nodes.sha256	archive	tmp9/cert/G
+logs/G.final.log	archive	tmp9/cert/G/final.log
+logs/G.spinbounds.log	archive	tmp9/cert/G/spinbounds.log
+logs/G.jets.log	archive	tmp9/cert/G/jetsreal.log
+logs/G.slope.log	archive	tmp8/logs/slopeG.log
+logs/G.poleforce.log	archive	tmp9/cert/G/poleforce2.log
+logs/G.angular.log	archive	tmp9/cert/G/outgoing.log
+files/H.mass.sha256	archive	tmp9/cert/H
+files/H.nodes.sha256	archive	tmp9/cert/H
+logs/H.final.log	archive	tmp9/cert/H/final.log
+logs/H.spinbounds.log	archive	tmp9/cert/H/spinbounds.log
+logs/H.jets.log	archive	tmp9/cert/H/jetsreal.log
+logs/H.angular.log	archive	tmp9/cert/H/outgoing.log
+files/I.mass.sha256	archive	tmp9/cert/I
+files/I.nodes.sha256	archive	tmp9/cert/I
+logs/I.final.log	archive	tmp9/cert/I/final.log
+logs/I.spinbounds.log	archive	tmp9/cert/I/spinbounds.log
+logs/I.jets.log	archive	tmp9/cert/I/jetsreal.log
+logs/I.angular.log	rerun	no log in the archive
+files/T.mass.sha256	archive	tmp9/cert/T
+logs/T.final.log	archive	tmp9/cert/T/tip.log
+logs/T.spinbounds.log	archive	tmp9/cert/T/spinbounds.log
+logs/T.jets.log	archive	tmp9/cert/T/jetsreal.log
+logs/A.ratio.log	archive	tmp8/cert/A/ratio.log
+logs/5.wall.log	archive	records/stage5/wall.log
+logs/A6.join.log	archive	tmp8/cert/A/contact.log
+logs/BA.join.log	archive	tmp8/cert/B/contact.log
+logs/BC.join.log	archive	tmp9/cert/C/contact.log
+logs/CD.join.log	archive	tmp9/cert/D/contact.log
+logs/DE.join.log	archive	tmp9/cert/E/contact.log
+logs/EF.join.log	archive	tmp9/cert/F/contact.log
+logs/FG.join.log	archive	tmp9/cert/G/contact.log
+logs/GH.join.log	archive	tmp9/cert/H/contact.log
+logs/HI.join.log	archive	tmp9/cert/I/contact.log
+logs/IT.join.log	archive	tmp9/cert/T/contact.log
+logs/slow.nearzero.log	archive	tmp8/logs/nearzero.log
+logs/slow.dilog.log	archive	tmp8/logs/dilog2.log
+logs/slow.risebounds.log	archive	tmp8/logs/risebounds.log
+logs/slow.dilog-real.log	rerun	no log in the archive
+logs/3.power-series.log	archive	records/other/power3.log
+logs/3.caps-table.log	archive	records/other/full3.log
+logs/4.power-series.log	archive	records/other/power4.log
+logs/4.caps-table.log	archive	records/other/full4.log
+logs/5.power-series.log	archive	records/other/power5.log
+logs/5.caps-table.log	archive	records/other/full5.log
+logs/6.power-series.log	archive	records/other/power6.log
+logs/6.caps-table.log	archive	records/other/full6.log
+logs/caps.inputs.log	rerun	no log in the archive
+logs/caps.log	archive	records/other/captest.log
+logs/caps.evaluator.log	archive	records/other/calctest.log and records/other/check_medians.log, first line
+logs/6.outer.log	archive	records/spectral/shot6.log
+logs/3.outer.log	archive	records/spectral/shot3.log
+logs/4.outer.log	archive	records/spectral/shot4.log
+logs/5.outer.log	archive	records/spectral/shot5.log
+logs/10.outer.log	archive	tmp10/cert/spec/shot.log
+logs/14.outer.log	archive	tmp14/logs/spec.log
+logs/slow.wall.log	rerun	no log in the archive
+logs/tube.radius.log	rerun	no log in the archive
+logs/tube.verify.log	rerun	no log in the archive
+logs/tube.tail_check.log	rerun	no log in the archive
+logs/tube.causal.log	rerun	no log in the archive
+logs/tube.maxwell.log	rerun	no log in the archive
+logs/tube.maxwell-extremal.log	rerun	no log in the archive
+logs/tube.own-0.05.log	rerun	no log in the archive
+logs/tube.own-0.3.log	rerun	no log in the archive
+logs/tube.own-0.8.log	rerun	no log in the archive
+logs/tube.own-0.95.log	rerun	no log in the archive
+logs/tube.own-1.log	rerun	no log in the archive
+logs/polar-tube.log	archive	records/other/identities.log
+logs/own.reduction.log	rerun	no log in the archive
+logs/own.log-coefficient.log	rerun	no log in the archive
+logs/own.extremal.log	rerun	new check, not in the archive

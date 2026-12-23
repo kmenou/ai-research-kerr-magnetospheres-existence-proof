@@ -1,0 +1,18 @@
+ok  4  volume density is Sigma
+ok  4  |dphi-Omega dT|^2 = kappa/(Delta s)
+ok  4  toroidal force is the Jacobian of (p, H)
+ok  4  no toroidal force when H = H(p)
+ok  4  no energy exchange when H = H(p)
+ok  8  poloidal force is the Euler-Lagrange expression times dp
+ok  4  Delta = alpha^2 R^2
+ok  4  dr = alpha R dzeta
+ok  4  a - R Omega = R d mu
+ok  4  Sigma = R h
+ok  4  dD/dt = h/s
+ok  4  kappa = R S K/h
+ok  4  inverse action density
+ok  4  future horizon condition
+ok  4  outgoing condition
+ok  4  half of F_ab F^ab
+ok  4  inverse equation = direct stream equation / sigma
+All reduction identities hold

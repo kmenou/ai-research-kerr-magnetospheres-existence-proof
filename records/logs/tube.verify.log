@@ -1,0 +1,8 @@
+b 1/10000 m(t) 4000800050001*x^3 + (-4000800030000)*x^2 + 100000000 exact PDE through 3 ends through 4 both inverse identities through 5
+b 1/9 m(t) 3610*x^3 + (-3591)*x^2 + 81 exact PDE through 5 ends through 6 both inverse identities through 7
+b 1/4 m(t) 405*x^3 + (-396)*x^2 + 16 exact PDE through 9 ends through 10 both inverse identities through 11
+b 1/2 m(t) 75*x^3 + (-70)*x^2 + 4 exact PDE through 5 ends through 6 both inverse identities through 7
+b 7/9 m(t) 10000*x^3 + (-8775)*x^2 + 567 exact PDE through 5 ends through 6 both inverse identities through 7
+b 9999/10000 m(t) 17997900079999*x^3 + (-14998600030000)*x^2 + 999900000000 exact PDE through 3 ends through 4 both inverse identities through 5
+b 1 m(t) 6*x^2 + (-3)*x + (-1) exact PDE through 9 ends through 10 both inverse identities through 11
+All coefficients equal the independent extremal Laurent construction.

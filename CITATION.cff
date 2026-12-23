@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use the paper, the programs or the data, please cite the paper and this repository."
+title: "Energy-extracting force-free magnetospheres on Kerr black holes: paper, programs and data"
+type: software
+version: "0.1"
+date-released: "2026-12-23"
+authors:
+  - family-names: "Menou"
+    given-names: "Kristen"
+    affiliation: "University of Toronto"
+  - name: "GPT 6.3 Astra"
+  - name: "Opus 5.6"
+repository-code: "https://github.com/kmenou/ai-research-kerr-magnetospheres-existence-proof"
+# The programs.  The paper, the documents and the data are under CC-BY-4.0, see README.md.
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Rotational energy extraction from Kerr black holes by force-free fields: a non-perturbative existence proof"
+  authors:
+    - family-names: "Menou"
+      given-names: "Kristen"
+      affiliation: "University of Toronto"
+    - name: "GPT 6.3 Astra"
+    - name: "Opus 5.6"
+  year: 2026
+  url: "https://github.com/kmenou/ai-research-kerr-magnetospheres-existence-proof/blob/main/paper/paper.pdf"
+  license: CC-BY-4.0
+  notes: "Version 0.1, not peer-reviewed"

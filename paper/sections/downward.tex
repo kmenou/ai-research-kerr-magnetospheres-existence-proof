@@ -1,0 +1,139 @@
+\clearpage
+\section{Continuation to lower rotation rates}\label{lower}
+We apply the construction a fourth time, now at lower spin. We use
+\begin{equation}
+ b=\frac{5+2\varpi}{55-18\varpi},\quad |\varpi|\le1,\quad
+ \frac3{73}\le b\le\frac7{37},\qquad \frac{15}{22}\le e\le\frac{35}{38}.
+                                                                \label{lowb}
+\end{equation}
+Thus $.041<b<.190$, $.2027<d<.435$, $.389<a<.733$ and $ad<.32$. We again describe changes to the first proof. In particular one must check the dependence on $1/b$ in the estimates for the two free traces, the pressure and the exterior.
+
+\subsection{Curves and linear estimates}
+Take $j=5/4,9/4$ in \eqref{curves} with the same range of $\tau$, minimum $2/7$, derivative bound $1.5$ and distance factor $.28$. Use the following entries in \eqref{tilt}.
+\[
+\begin{array}{c|rrrr}
+j&a_0&a_1&i_0&i_1\\\hline
+5/4&2.753&.452&3.128&2.696\\
+9/4&6.140&-2.330&2.850&.546
+\end{array}
+\]
+Keep \eqref{regular}--\eqref{bs} except for $q_i<1.001$ in \eqref{angular}. Keep \eqref{point}, \eqref{hgain} and \eqref{dd}. On $x\le.036$ take $|z|\le4.8A^2$. The partial derivative tables in Section~\ref{variation} use the same common upper bound $1.063$ on either end slope. All changes to the metric or loads in those tables are covered by their original bounds.
+
+Use the following constants in Lemma~\ref{recover}.
+\begin{equation}
+ \begin{gathered}
+ [E_o]\le14\HH,\qquad [E]\le90\HH,\qquad \nz{ZUE}{d}\le325\HH,\\
+                 (c_0,c_1,c_2)=(160,130,770).
+ \end{gathered}                                                \label{lowrecover}
+\end{equation}
+For $x/e\le 1/18$ use $1.55 x/e<A<2.04 x/e$ and $1-\zzr>.90$ as in Section~\ref{htraces}. There the single-curve lower bound on the outer trace coefficient, with $.041$ in place of $.375$, exceeds $.00296y^3$. For $0\le\xi\le.5$ the formula in Section~\ref{traces} gives
+\[
+      AW>.165,\qquad \zzr>.87,\qquad A<.256\sqrt{\xi^2+.086^2}.
+\]
+The corresponding inner coefficient exceeds $.00013y^3$ for $y\ge.018$ by the same integral with $.041$ and the split at $.027$. Hence $[1_{y\ge.018}E_i]\le63\HH$.
+
+On both individual curves up to $\xi=2$ one has $A>.0089$. Use $|H_j|>.997$ up to $.05$, then the lower bound for $\sinh\xi$ on each of $[.05,.5]$ and $[.5,2]$. This gives $|(R_E)_j|<.052$ for $y<.018$. Also $\tau h_b\ge.045$ up to $.25$, and $\ddc\ge.101 y^3$. The earlier Cauchy estimate for the small labels now costs $51\HH+.12([E_o]+[1_{y<.018}E_i])$, so $[1_{y<.018}E_i]\le60\HH$. For the third estimate of \eqref{lowrecover} one has
+\[
+  \sum_\Gamma \int AU^2\,\dd\xi
+ \le 2y\left(2\cdot.435\log(18/.681)+
+                    \frac{4\cdot2.04\cdot.435}{1.55}\frac{\pi}2\right)<13y.
+\]
+In the differentiated kernels substitute $.101,90$ for $.183,70$. This gives coefficients below $157,128,767$ respectively.
+
+\subsection{Products and pressure}
+In \eqref{lsmall} and \eqref{prod1} use
+\begin{align*}
+   \nz{l_X}{d}&\le125\HH_X,\qquad Z b_X\le4.85l_X,\qquad
+             ZY a_X\le2.1l_X,\\
+   \nz{Y^2 k_T a_X}{d}&\le(15000\M_T+18\BB_T)\HH_X.
+\end{align*}
+Here $p/Y<4.45$ so $1.06Y+p/Y<4.85$, by splitting at $Y=.30$. Off the exterior $Z>.06$, using $A>.0089$ for $\xi\le2$, $A\ge x$ for $\xi\ge2$ and $A\ge1.4x/e$ for $x\le.036$ by the metric formula. The contribution is bounded by $3.14\cdot2.1\cdot125\M_T\HH_X/.06$. On the exterior take
+\begin{gather*}
+ 1.95 x/e\le A\le 2.02 x/e,\quad
+ Z\le19.76\nu<.196,\quad
+ \ddc\le.012 y^4/A,\\
+ |(R_E-e_o)E|\le1.06 Z^2\Sigma_E\le.214ZY\Sigma_E.
+\end{gather*}
+In fact $1+4.8b p/16<1.06$. The cost of $v-E_o$ is at most $29\HH_X$ by \eqref{lowrecover}. For the first three terms on the exterior one can thus take $300\M_T\HH_X$. For the rest use $\sqrt{.012}(19+14+90\sqrt2)<18$.
+
+Use \eqref{second} with $20000$ in place of $16500$, since
+$2500\cdot4.85+3150\cdot2.1+360<20000$. The estimate on $z(1-z)$ used there holds since $2(1+e)(1+1/(e\cos(.094)))<10$ in \eqref{lowb}. For $x\le.035$ the bound on $q-r_z\qb$ uses $(5.5+4.8\cdot.568)A^2<Z$. Thus \eqref{small}, \eqref{pert} and \eqref{quadN} hold unchanged. For example the term from the linearization change costs at most
+\[
+ (20000\cdot125\cdot12\M_V+
+    (180+6200\cdot12\M_V)(15000\M_V+18\BB_V))\HH_X .
+\]
+For \eqref{quadN} apply $k_X\le l_X$ in the term with $180$. In the pressure estimate use
+\begin{equation}
+ \M_X\le2.6\cdot10^6\eta^{-5/2}\HH_X+182\,\mathcal A(F_{\rm s};\sigma).
+                                                                \label{lowgain}
+\end{equation}
+Indeed the first term on the right of the estimate for $y^{-1/4}|\mK v+\mB E|$ in Section~\ref{pressure} now has coefficient $14000$ using \eqref{lowrecover} and $\eta\le.025$. Keep \eqref{quadP}, which uses no trace constants.
+
+
+\subsection{Exterior losses at lower spin}\label{lowtail}
+Keep the cut $x\le ey/204$ and \eqref{nus}. In \eqref{Bm} one may use $1.06 Z^2\Sigma_E$, $Z\le19.76\nu$ and $2\cdot1.42\cdot1.06\cdot19.76^2\cdot.00059<1$. In \eqref{Sinit} take $.021,.015,25$. The estimates on $H_j,H_j'$ needed there and in Lemma~\ref{Bcauchy} still hold, since $4j^2/t_r^2<.0021$ at $x\le e/204$. Use
+\begin{align}
+ |\mathcal R_X^o|&\le|\widehat F|+(20500\nu^2+160 k_V^o)\M_X+
+                                         10^{-7}k_X^o,\notag\\
+ S_2&\le50000\M_T^2+400\M_T\XX_T,\qquad S_c\le5\cdot10^6\M_T^2,\notag\\
+ S_\infty&\le50000\M_T^2+400\M_T\BB_T^o.                     \label{lowflux}
+\end{align}
+Off the exterior, for $x\le e/204$, take $18000$ in place of $6000$ in Lemma~\ref{errlim}. In component two alone take $200$. Indeed $56\cdot12/.041<16400$ and $6.6/.041<161$ for the terms divided by $b$. In the latter use $6.1\cdot1.005+23\cdot12\cdot.0013<6.6$. In the cancellation estimate use $8.3,9.6$ in place of $8.1,9$, and $|z(1-z)|\le4.8 A^2$ as $|1-z|\le1$ here. Thus the load row after subtraction costs at most $(1300\nu^2+68 k_V^o)\M_X+10^{-8}|\Delta_X|$. The bounds on $P$ still hold, since $|\mu^2-O^2|\le1.33 A^2$. The kinetic costs in the second bracket are unchanged.
+
+In the quadratic estimate the two brackets with the Taylor factor cost respectively
+\[
+  4.4\cdot10^6\nu^2\M_T^2,\qquad
+ (2.9\cdot10^5\nu+2.8\cdot10^4 k_V^o)\M_T^2+220 k_T^o\M_T.
+\]
+Use $2500\cdot72/.041$ for the first. For the second, in the bound preceding \eqref{small} for the $Y^2$ bracket use $Z\le19.76\nu$, $k_T\le k_T^o+8.3\nu\M_T$ and likewise for the base. Now apply \eqref{nus}.
+
+The conclusions of Lemma~\ref{finite} and Proposition~\ref{uniformB} become
+\begin{equation}
+ \begin{aligned}
+ \XX_X&\le7000\M_X+300 S_2,\\
+ \BB_X^o&\le(9\XX_X+30000\M_X+25 S_2+85 S_c+S_\infty)/\delta_0 .
+ \end{aligned}                                                \label{lowext}
+\end{equation}
+For the first estimate use $18M$ in place of $7M$. For the second we have
+\[
+ \langle J_0^o\rangle_y\le S_\infty+36100M+2 S_c,\quad
+ \langle J_2^o\rangle_y\le .15\XX_X+410M+.5 S_2+2 S_c .
+\]
+This uses $20500\cdot.00059+.000016<13$ on the exterior for the first term. As before take the radial derivative after the integration and use $\delta_0\le.02$, giving \eqref{lowext}.
+
+\subsection{Convergent series}
+In Section~\ref{fred} put the corner at $t_r=\sqrt{45}/4$ and use $H_{5/4}$ on the outer boundary. No changes in the ellipticity, compactness or index arguments are needed, by the same \eqref{regular} and contour separation. Use \eqref{lowext} before applying \eqref{pert} for injectivity.
+
+Keep \eqref{resid} with $\tau_0=.076$ and \eqref{start} with the last three entries replaced by $5\cdot10^{-20},4\cdot10^{-20},5.1\cdot10^{-17}$. Use the schedule
+\[
+ \eta_n=.012/4^n,\quad\delta_n=.004/4^n,\qquad
+ \sigma_n=\tau_n-9\eta_n/8,\quad
+ \tau_{n+1}=\sigma_n-\delta_n-.0005/4^n,\quad \tau_\infty=.052 .
+\]
+With $c_0=1,\ c_{n+1}=.0003\cdot32^n c_n^2$, we get
+\begin{equation}
+ \begin{aligned}
+ \HH_n&\le5.5\cdot10^{-27}c_n,&\M_n&\le1.6\cdot10^{-15}c_n,\\
+ \XX_n&\le1.2\cdot10^{-11}c_n,&\BB_n^o&\le4.1\cdot10^{-8}\,4^nc_n .
+ \end{aligned}                                                 \label{lowind}
+\end{equation}
+At the initial step \eqref{pert}, \eqref{lowgain} and \eqref{lowext} give $\M_0<1.28\cdot10^{-15}$, $\XX_0<9\cdot10^{-12}$, $\BB_0^o<3.1\cdot10^{-8}$. Through step $n$ use $\sum16^n c_n<1.006$ and radii $.28\delta_n$ as in Section~\ref{newton}. This gives all the required smallness conditions on the segments used for the remainders. At the next step \eqref{quadN}, \eqref{quadP}, \eqref{lowflux} give
+\[
+ \begin{gathered}
+  \HH_{n+1}\le4\cdot10^{-32}c_n^2,\qquad
+  \M_{n+1}\le2.3\cdot10^{-19}\,32^n c_n^2,\\
+  (S_{2,n+1},S_{\infty,n+1},S_{c,n+1})
+    \le(8\cdot10^{-24},2.7\cdot10^{-20}4^n,1.3\cdot10^{-23})c_n^2.
+ \end{gathered}
+\]
+Hence $\XX_{n+1}\le1.62\cdot10^{-15}\,32^nc_n^2$ and
+$\BB^o_{n+1}\le2.2\cdot10^{-11}\,4^n32^n c_n^2$, completing \eqref{lowind}. For the exact series \eqref{series}, summing gives
+\begin{equation}
+ \begin{gathered}
+ \HH_{V_\infty}<5.6\cdot10^{-27},\qquad \M_{V_\infty}<1.7\cdot10^{-15},\\
+ \XX_{V_\infty}<1.3\cdot10^{-11},\qquad
+                  \BB^o_{V_\infty}<4.2\cdot10^{-8}.             \label{lowlim}
+ \end{gathered}
+\end{equation}
+The local uniqueness proof in Section~\ref{localuniq} still applies. In \eqref{lowflux} enlarge the $k_X^o$ coefficient to $3\cdot10^{-7}$ there. Thus classical recovery, analyticity and Theorem~\ref{globalseries} apply also to the lower interval.
+

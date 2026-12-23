@@ -1,0 +1,31 @@
+# results of runs
+work/
+__pycache__/
+*.pyc
+
+# data packages (archived separately, see data/README.md); chart T is kept in the repository
+proof/stage*/data/*.dat
+proof/stage*/data/*.json
+proof/stage8/data/*/
+proof/stage9/data/[A-I]/
+proof/stage7/calculator/data/table*
+kerr-data-*.zip
+packages/
+
+# unfinished runs of paper/build.sh
+paper/build/
+
+# compiled programs
+lean/KerrExtraction/.lake/
+*.so
+*.o
+proof/stage*/geometry/check
+proof/stage5/geometry/wall
+proof/stage*/real/positive
+proof/stage8/real/every
+proof/stage8/uniform/uniform
+proof/stage*/spectral/sturm
+proof/stage8/spectral/profile
+independent/formpoint*
+!independent/formpoint.cpp
+.DS_Store

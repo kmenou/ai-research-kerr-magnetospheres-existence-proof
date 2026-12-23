@@ -1,0 +1,166 @@
+\section{Solving the linear equation}\label{fred}
+This section contains the qualitative existence argument on which the estimates rest. It uses spaces with a positive weight at the pole and two rescalings there. Two points need care. The domain has variable width, and the linearization is at a field which generally has nonzero residual. We shall divide the \emph{linear equation with its source}, eliminating the load derivatives at fixed roots of the current background. We do not differentiate a quotient of a nonzero residual by $\K$.
+
+\subsection{Domains and regularity}
+Use the exponent $\vartheta=1/4$ and local H\"older exponent $1/4$. Work on a smooth symmetric domain $\mathcal D$ containing $S_\tau$ in its interior and contained in $S_{\tau+\epsilon}$, for arbitrarily small $\epsilon>0$ within the available margin, $\tau+\epsilon\le 11/128$. Smooth the single corner of the upper graph on $\xi>0$ near $t_r=9\sqrt 5/16$, and its images. For example use height $(\tau+\epsilon/2)h_b$ with the absolute value in the maximum smoothed from above on a sufficiently short interval. The slopes are bounded by $.16$. Its upper and lower edges have the same lower bound $|\K|/\gamma^2\ge c>0$ as required for division, by \eqref{ks}, the description of the two graphs and smallness of the change of state. In fact the point at each fixed $\xi$ lies on one of the curves or its conjugate at some height parameter between $\tau$ and $\tau+\epsilon$.
+
+Here are the details behind use of a flat strip for these spaces. There is a holomorphic coordinate $\z=f(\upsilon)$ from $|\im\upsilon|<\omega=\tau+\epsilon/2$ to the interior of $\mathcal D$, real and odd, with $f'>0$ on the real axis, $f'\to1$ at both ends, and $|\arg f'|\le.16$ throughout. The derivative and its reciprocal are bounded on the closed strip and the derivatives of any fixed higher order are bounded. To see this, apply $\tanh(\pi\z/(4\omega))$ to the physical domain. It has a Jordan boundary of class $C^{1,\kappa}$ for some $\kappa>0$ even at the two added ends. Indeed in $v_c=\exp(-\pi\xi/(2\omega))$ at the right end the curve differs from the image of the straight edge by $O(v_c^{1+4\omega/\pi})$, with differentiated estimates, since $1-H_{15/16}=O(\exp(-2\xi))$. The boundary derivative theorem for Riemann maps (Kellogg--Warschawski, see \cite{Pommerenke}) gives a nonzero continuous derivative through the two ends. Normalize the disk map at zero with positive derivative. Symmetry gives the required real and odd map, and undoing the two $\tanh$ maps gives $f'\to1$ uniformly. The argument bound follows by the maximum principle for $\log f'$, using the tangents on the edges. Away from the ends use smooth boundary regularity. At each end reflection across the analytic graph gives a uniform collar for large real parts, since the graph parametrization $\xi\mapsto\xi+\iu\omega H_{15/16}(\xi)$ has derivative tending uniformly to one on fixed small disks. Reflection there and interior Cauchy estimates give the higher derivative bounds and $f''\to0$.
+
+In $\upsilon$ use the norm $|\cdot|_*$ of uniform local $C^{0,1/4}$ along horizontal lines on boxes centered at $(\upsilon_0,\ell_0)$ of half widths $y_0/8,1/8$, $y_0=\exp(\ell_0/2)$, dividing the real displacement by $y_0$. Cut off the boxes at the wall. On angular pairs use only the second variable. Set
+\begin{align}
+ \sn{u}_{\mathscr X}
+   &=\sup|u|+\sum_{1\le i+j\le2}
+               |y^{j-\vartheta}\pd_\ell^i\pd_\upsilon^j u|_*,
+                  \qquad u(\upsilon,0)=0,\notag\\
+ \sn{g}_{\mathscr Y}&=|y^{-\vartheta}g|_*,\qquad
+ \sn{E}_{\mathscr A}=|y^{-\vartheta}E|_*+|y^{-\vartheta}\dot E|_* .
+                                                              \label{spaces}
+\end{align}
+We use the real Banach spaces of even bulk functions holomorphic on the interior, real on the real line, continuous with the indicated derivatives through the edges, and real angular pairs. The stated regularity includes local H\"older control in angle. A bound in the starred norm on the two edges for a holomorphic expression bounded on the strip at each fixed label extends inside. Apply the strip principle to its horizontal translates and differences with fixed labels. On bounded intervals of positive labels these bounds give precompactness of each derivative in the local uniform norm, including up to the edges and on real translates. For the edge assertion use the half-disk Poisson bound on the difference from the boundary value at the middle of the diameter. Boundedness on the arc and H\"older control along the diameter give the same modulus in the inward direction. On smaller physical strips we may use all fixed unscaled radial derivatives by Cauchy's estimate.
+
+\begin{prop}[Linear solvability]\label{inverse}
+Let the background $D_b=D_\star+u_V$ be signed at both ends with $D_b-\log y$ and $\qb_b-(1/2,1/2)\tr$ in the positive spaces on a slightly larger domain. Assume convergence at the outer end with derivatives through order two on compact positive label intervals, and \eqref{small}, \eqref{tinyjet} and the background hypotheses of Lemma~\ref{errlim} there. The strong linearized numerator with independent load variations has a unique solution $(u,E)$ in \eqref{spaces} for every real even holomorphic source $g$ for which
+\begin{enumerate}[leftmargin=1.7em,itemsep=0pt]
+ \item $g/\gamma^2$ on the two edges has finite $\mathscr Y$ norm, with $g$ continuous on the domain, bounded at fixed positive label, and with $g(\z_j,\ell)/p$ of the same angular regularity and weight at the two real roots $\z_j$ of the background,
+ \item $g(0,\ell)=0$ and the weak source has finite $S_2$ on $S_\tau$.
+\end{enumerate}
+The solution has the signed traces and satisfies \eqref{pert} at every admissible height through $\tau$ where the right side is finite. In particular the statement applies to $g=-\Ec(D_b)$ if the exterior source bound holds.
+\end{prop}
+
+\subsection{A regularized linear operator}
+The root estimates for the background required below are qualitative. Its modulus of $\K/\gamma^2$ is separated from zero on the edges. The number, simplicity and signs of the real roots follow by Lemma~\ref{roots}. Its real matrix with rows $\mB$ at these roots is invertible, uniformly by \eqref{bs} and the derivative bounds. The small-label roots satisfy $\z_i\asymp y$ and $\exp(-\z_o)\asymp y$. At the inner end use the analytic function of $\z^2$ and its nonzero leading coefficient from Lemma~\ref{roots}. At infinity the convergence of the reference and background through the pole is uniform on smaller strips. Indeed integrate $q_b-1/2=O(y^\vartheta)$ from an arbitrarily small positive label, and use the wall and convergence on compact positive labels. Fixed radial derivatives of $D_b-\log y$ tend to zero by the same argument, excluding order zero. Thus $|\pd_\z\K|\asymp p$ at the small-label outer root by $\chi\to-1$. The compact set in between has strict simplicity. Implicit differentiation now gives bounded root speeds in $\ell$, with $\dot\z_i=O(\z_i)$ at the inner end. All these assertions also hold with the local angular H\"older bounds for the coefficients used below.
+
+Write $\mathscr L(u,E)$ for the strong linearization of \eqref{euler}. Evaluate $\mathscr L(u,E)-g$ at the two background roots. All second bulk jets have coefficient zero, since the Hessian in $(q,D')$ is proportional to $\K$. The two equations determine
+\begin{equation}
+            \dot E=B_b E+B_u u+B_g.                           \label{odeE}
+\end{equation}
+Here $B_u u$ denotes a linear combination of bulk values and first derivatives at the two real roots. This procedure keeps the coefficients which multiply second derivatives of the \emph{background}. For transparency we detail the weight estimates. Put
+\[
+ a_0=8\al^2/S,\qquad b_0=bp/2,\qquad W_0=A^2+p .
+\]
+At small labels the leading angular combination in $-\mathscr L$ is
+\begin{equation}
+ (a_0-b_0)\dot v+(a_0-2b_0)v+b_0 r_z(\dot E+2E).             \label{leading}
+\end{equation}
+On the real roots and the two edges the coefficient errors in \eqref{leading} are $O(W_0 y^\vartheta)$, including the value coefficient of $u$. The mixed and radial first derivative coefficients on the edges are $O(p W_0)$ in unscaled variables, and the radial second derivative coefficient is exactly $p\K G/q$. At a real root the radial first derivative term has the same order when bounded on the interior by Cauchy estimates, using parity at the origin.
+
+
+To verify these orders, $\Pi_1^*$ has leading terms $(a_0-b_0)v+b_0 r_z E$ by \eqref{signed}--\eqref{loadcancel}, since $q_b,q_j=1/2+O(y^\vartheta)$, $|z(1-z)|=O(A^2)$ and $N(q_b),N'(q_b)=O(y^\vartheta)$. Dotted slope bounds are of that same order for the background, and $\dot S/S=O(y^\vartheta)$. Thus differentiating these coefficient errors at fixed radius retains the stated orders. For the term multiplying $u'$ in $\Pi_1^*$ and for the radial flux use $C,\dot C,C'$ bounded on the slightly smaller domain. Differentiating its metric coefficients costs $O(W_0)$ on the edges, and on real roots any $\chi$ near zero is paired with an odd factor $C$ or $u'$. Finally $\Pi_0^*$ uses the small factors just listed or a factor $p$. These arguments also bound local scaled H\"older norms, since the coefficients and logarithmic metric derivatives on edge boxes have uniform bounds and $W_0$ is comparable to its central value there. On the real roots use $\al^2/p=b\mu^2 S/c^2$, the speed bounds, and interior Cauchy estimates before evaluating. If the parities require division by $\z$, use the corresponding estimate on a slightly larger disk. Fixed radial derivatives of $\dot q_b$ with their weights are available there. These estimates give the same source bounds for $-\Ec(D_b)$ itself by \eqref{null}, including the polar cancellation $|z(1-z)|=O(A^2)$. At $\z=0$ this residual vanishes by the signed trace, since $\Gamma_1$ vanishes there, $\Gamma_0=0$ and $\pd_\z-\chi$ on an analytic odd flux vanishes there.
+
+At a root $a_0-b_0=O(p y^\vartheta)$, by $\K=0$. The rows $r_z$ approach the corresponding end unit vectors with error $O(p)$. Thus $B_b=-2I+O(y^\vartheta)$, and the leading part of $(B_u u)_j$ is $v(\z_j)$, with error coefficients of size $O(y^\vartheta)$ on $u,v$ and $O(p)$ on the unscaled radial derivatives, with the even interpretation near zero. In particular \eqref{odeE} has a unique solution $E=E[u]+E_g$ in $\mathscr A$ for each $u\in\mathscr X$. Integrate with kernel $\exp(-2(\ell-s))$ from $-\infty$ and use contraction sufficiently far down the tail, followed by the ordinary finite-interval initial value solution. These maps are bounded at the indicated weights, with no dependence on a free initial value.
+
+Substitute in
+\begin{equation}
+         -\frac{q_b^3}{\K\RR}\left(\mathscr L(u,E)-g\right).
+                                                             \label{divided}
+\end{equation}
+The quotient is holomorphic by the four root cancellations. At fixed label it is bounded. On the edges the lower bound on $\K$ gives an affine bounded map into $\mathscr Y$ by the preceding estimates. Apply the strip principle. Denote its linear part by $\mathcal L_1$. Our objective is to solve this quotient equation as an equation in $u$ alone. It remains equivalent to the original equation with the independent pair $E$.
+
+\subsection{Index and escape of sequences}
+We include the Fredholm argument to specify how the complex edges and the polar limit are used. Consider the norm-continuous path
+\begin{equation}
+        \mathcal L_s=(1-s)(\pd_\ell^2+\pd_\ell+p\pd_\upsilon^2)
+                                     +s\mathcal L_1,\qquad 0\le s\le1.
+                                                            \label{path}
+\end{equation}
+The flat operator is an isomorphism. The argument is as follows. On each horizontal line it is $y^2/4$ times the Laplacian on the product of a four-dimensional unit ball of radial coordinate $y$ and a line with coordinate $\re\upsilon/2$. The Dirichlet Green integral with data $4g/y^2$ converges absolutely and has sup bound $C\sn g_{\mathscr Y}$ by comparison with $1-y^\vartheta$, first exhausting by finite cylinders. Uniqueness of bounded solutions follows by adding an arbitrarily small multiple of the positive superharmonic barrier $y^{-1}+(\re\upsilon)^2+2(1-y^2)$ and using both signs. Translation invariance permits the integral at complex parameter to be written with real shifts of the holomorphic data, so it preserves holomorphy. It also preserves reality and evenness.
+
+For the derivative bound, first truncate data away from the axis and distant real translates using cutoffs on the respective scales. If the supremum of $y^{1-\vartheta}|\nabla u|$ in ball radius and line coordinate could be normalized to one with forcing tending to zero, then values tend to zero and points witnessing failure must have $y_n\to0$ by ordinary local estimates. This supremum is finite before passing from the truncations. Rescale both lengths by $y_n$, subtract the central value and divide by $y_n^\vartheta$. A limit on $r_d>0,\ Z_d\in\R$ has nonzero gradient, solves
+\[
+   u_{r_d r_d}+(3/r_d)u_{r_d}+u_{Z_d Z_d}=0,\qquad
+                      |\nabla u|\le r_d^{\vartheta-1}.
+\]
+Each fixed difference in $Z_d$ is bounded by integrating from $r_d=1$ for small $r_d$ and tends to zero as $r_d\to\infty$. The same maximum principle on $r_d<R_d$ followed by $R_d\to\infty$ makes it zero. The remaining radial derivative would be a multiple of $r_d^{-3}$, also excluded. This proves the first derivative bound. Local Schauder estimates after center subtraction, using zero wall data in wall boxes, give all of \eqref{spaces}, with passage to the Green integral by local compactness.
+
+For each $s$ we claim the estimate
+\begin{align}
+ \sn u_{\mathscr X}&\le C_s\left(\sn{\mathcal L_s u}_{\mathscr Y}+J_c(u)\right),
+ &
+ J_c(u)&=\sum_{n\ge1}2^{-n}
+          \sup_{|\upsilon|\le n,\ \upsilon\ {\rm real},\ -n\le\ell\le0}|u|.
+                                                               \label{semi}
+\end{align}
+Suppose $u_n$ has norm one and both terms on the right tend to zero. Use $v_n=\dot u_n$, $E_n=E[u_n]$. All local limits at finite real radii and labels bounded below are zero, including their derivatives, by compactness and $J_c$. The same conclusion for $E_n$ follows from \eqref{odeE} by uniqueness on the half-line, since the limits have the positive tail bound.
+
+For real translates escaping to infinity with labels bounded below, the limiting equation on the whole real radial line, in the coordinate $\upsilon$, is
+\begin{equation}
+ \ddot u+d_b(\ell)\dot u+p k_b(\ell)u_{\upsilon\upsilon}
+                                    +p n_b(\ell)u_\upsilon=0,  \label{cyl}
+\end{equation}
+where the coefficients are
+\begin{align*}
+ d_b&=(1-s)+s(2+\pd_\ell\log(\la^2/q_o)),\\
+ k_b&=(1-s)+s G_o q_o^2,\qquad n_b=s G_o q_o^2 .
+\end{align*}
+In this display use the current background traces. We used reflection to translate to the right. Indeed at the outer trace the two derivative components of the normalized flux are just $(\la^2/q_o)v,\,\la^2 q_o G_o w$ when the load variation vanishes, with $\chi=-1$, and $f'\to1$. Equation~\eqref{cyl} has no nonzero bounded real zero-wall solution. Since $d_b\to 1+s$, take a positive decreasing barrier $B(\ell)$ behaving as $\exp(-\ell/2)$ on the tail, with $\ddot B+d_b\dot B<0$. Extend by solving this equation with a strictly negative continuous right side matching at the join, adding a sufficiently large constant for positivity. Then $B\exp(\epsilon\sqrt{1+\upsilon^2})$ is a strict supersolution for small positive $\epsilon$. The maximum principle applied with both signs gives the assertion. Thus on labels bounded below all local translates tend to zero even at the complex edges by holomorphy and compactness. Since $|v_n|\le y^\vartheta$ throughout, integration from a fixed small label gives $\sup |u_n|\to0$ over the entire domain.
+
+
+\pg{Small labels at real radii}
+For $y_n\to0$ put $t_c^*=\ell-\ell_n$, here denoted simply by $t_*$, $P_*=\exp(t_*)$. Consider the translates of $g_n=y_n^{-\vartheta}v_n$, and the angular functions $y_n^{-\vartheta}E_n$. On inner strips take local limits with one $t_*$ derivative, bounded in modulus by $C\exp(\vartheta t_*/2)$, using also interior Cauchy estimates. At every fixed real radius off zero the limiting equation is $g_{t_*}+g=0$ by \eqref{leading}, hence $g=0$. This extends across zero by interior compactness of $g_n$. In particular it applies to all centers approaching zero, including the inner root.
+
+At real centers escaping to the right let $\Lambda$ be a limit of $b_0/a_0$ at the center and label $\ell_n$. For fixed $t_*$ the corresponding ratio tends to $\Lambda P_*$. For the moving roots set
+\[
+ g_{*j}(t_*)=\lim y_n^{-\vartheta}
+                     v_n(\z_j(\ell_n+t_*),\ell_n+t_*).
+\]
+After subselection these functions exist by interior bounds and root speeds, with $g_{*i}=0$. The limiting load equations are $(\pd_{t_*}+2)E_{*j}=g_{*j}$. Indeed in \eqref{odeE} the normalized error from the undifferentiated value tends to zero by $\sup |u_n|\to0$, even for a background with just the stated positive exponent. For $\Lambda P_*\ne1$, the limiting bulk equation at a fixed translated center is
+\begin{equation}
+       g_{t_*}+g-s\,\frac{\Lambda P_*}{1-\Lambda P_*}
+                                  (g-g_{*o})=0.               \label{Abel}
+\end{equation}
+Here \eqref{leading} is used before division, the radial coefficient terms tending to zero by unscaled interior Cauchy bounds and $p/y_n^\vartheta\to0$. This includes the natural interpretations at $\Lambda=0,\infty$.
+
+The same angular $g_{*o}$ occurs for every $\Lambda=1/P_0$ with $0<P_0<\infty$. Translate by $-\frac12\log P_0$ in $\z$ from the outer root at $\ell_n$, using the trace limit and $\chi\to-1$. For $s>0$ integrate the derivative of $P_*(1-P_*/P_0)^s g$ up to $P_0$. Both boundary terms are zero, so
+\[
+       \int_0^{P_0}(P_0-P)^{s-1}P\,g_{*o}(\log P)\dd P=0
+                                     \qquad\text{for every } P_0>0.
+\]
+When $s=1$ differentiate in the endpoint. For $0<s<1$ integrate against $(x_0-P_0)^{-s}$ up to $x_0$, obtaining the undamped primitive times a strictly positive beta integral. In both cases $g_{*o}=0$. The homogeneous solutions of \eqref{Abel} are now excluded by the bound at negative infinity and boundedness at the finite root. The constant-drift cases are immediate, as is $s=0$ without use of the integral. Hence all normalized real slope suprema tend to zero. The same holds for the load suprema and dotted loads by \eqref{odeE}.
+
+In fact $\sn{E_n}_{\mathscr A}\to0$. For the term $v_n$ evaluated on a root the weighted Lipschitz norms are bounded by the second derivative bounds, the root speeds and interior Cauchy estimates. Interpolate with the vanishing supremum. The other bulk terms in \eqref{odeE} after weighting are bounded-coefficient multiples of vanishing values in angular H\"older norm, by the same interpolation, interior estimates and the coefficient orders above. The term from $B_b E_n$ is treated by the bounded derivative of the weighted load and the vanishing supremum.
+
+\pg{Small labels at the two edges}
+On a flat edge the principal matrix in $\pd_\ell,y\pd_{\re\upsilon}$ for $\mathcal L_1$ is
+\[
+ \begin{pmatrix}
+ 1 &-y G q C/(\RR f')\\
+ -y G q C/(\RR f')&G q^2/(\RR f'^2)
+ \end{pmatrix}.
+\]
+It has uniformly positive real part as a quadratic form. By \eqref{regular}, the lower diagonal has real part at least $.22/|f'|^2$ and the off-diagonal has modulus at most $.08/|f'|$, including the small changes in the background. This property persists in the convex combination \eqref{path}. The coefficients have bounded scaled H\"older norms. Local interior and flat Dirichlet boundary Schauder estimates thus apply on uniformly small scaled boxes. One may use the elliptic system estimates of Agmon, Douglis and Nirenberg \cite{ADN} on the real and imaginary pair. Strong ellipticity holds by the real-part test, and the complementing condition follows by the frozen half-space energy test with zero Dirichlet data, taking one nonzero tangential frequency. The integrated real part controls both first derivatives of a decaying solution, since the matrices are symmetric in space indices. This reasoning does not require a smallness threshold for the Schauder constant.
+
+On labels bounded below local estimates now give vanishing of the full norms. If the weighted first derivative suprema on the two edges tend to zero, this holds also on the tail. Indeed subtract the central value in each scaled box. The oscillation is then $o(y^\vartheta)$ and the coefficient multiplying the subtracted value is $O(y^\vartheta)$ in scaled H\"older norm. Use $\sup|u_n|\to0$, the small loads and the local estimates, then the strip principle. Otherwise subtract the central value at offending edge points, divide by $y_n^\vartheta$, and pass to a local limit in
+\[
+            X_*=(\re\upsilon-\re\upsilon_n)/y_n,\qquad
+                                      t_*=\ell-\ell_n .
+\]
+This gives a whole-plane solution $u_*$ with a nonzero first derivative at the origin and
+\begin{align}
+ (a_* u_{*,t_*})_{t_*}+c_* e^{t_*}a_* u_{*,X_*X_*}&=0,
+  & |u_{*,t_*}|&\le C e^{\vartheta t_*/2},&
+ |u_{*,X_*}|&\le C e^{(\vartheta-1)t_*/2}.                    \label{plane}
+\end{align}
+Indeed the mixed and radial first derivative terms disappear and the normalized coefficients freeze over the radial scale $y_n$. Here $c_*$ is the limit of $1-s+sGq^2/(\RR f'^2)$ with positive real part. By \eqref{leading},
+\[
+ a_* = e^{t_*},\quad e^{(1+s)t_*},\quad
+        \text{or}\quad e^{t_*}(1-\Lambda e^{t_*})^s ,
+\]
+for $\Lambda=0,\infty$ or finite nonzero, respectively, using the continuous logarithm vanishing for the last factor at $-\infty$. As before the ratio is taken at the centers. For finite nonzero $\Lambda$ the centers are necessarily escaping to the ends. Hence $c_*$ is positive real since $f'\to1$ and the trace limit holds through the pole. The argument of $\Lambda$ is separated from the positive ray by the edge separation at translated labels. Thus in all cases $a_*$ and $c_*a_*$ lie in a common open sector of angle strictly less than $\pi$, with a uniform margin along this limiting plane.
+
+
+Apply the following argument on the plane. Take any smooth Fourier cutoff in $X_*$ compactly supported away from zero frequency, writing $W_*$ for the result. It and its spatial derivative are bounded by $C'e^{(\vartheta-1)t_*/2}$ by convolution of $u_{*,X_*}$, and it is also bounded at $-\infty$ by integration of its time derivative. For $\gamma_R=(1+X_*^2/R^2)^{-2}$, $R\ge1$, the spatial weighted $L^2$ norm of $W_*$ is uniformly bounded by a constant times that of its spatial derivative. Use the smooth compactly supported inverse derivative multiplier on this band, whose Schwartz kernel absorbs the ratio of square-root weights, bounded under translation by $h$ by $2(1+h^2)$. Rotate the equation by the sector phase, test with $\bar W_*\gamma_R\exp[-6(t_*-T)_+]$ and integrate by parts. The growth bounds allow truncation at both ends. In the same weight times $|a_*|$, the integral of
+$|W_{*,t_*}|^2+e^{t_*}|W_{*,X_*}|^2$ is bounded by a constant times the integral of
+\[
+                     (\mathbf1_{t_*\ge T}+R^{-2}e^{t_*})|W_*|^2 .
+\]
+The weighted inverse derivative inequality absorbs this for large $T,R$. All such cutoffs vanish. Thus $u_*$ is polynomial in $X_*$, at most affine by the derivative bound. Its slope is independent of $t_*$ and vanishes at positive infinity. Then $a_*u_{*,t_*}$ is constant and zero by the other end. This contradicts the selected derivative and proves \eqref{semi}.
+
+\subsection{Completing the inverse}
+Since the unit ball is precompact for $J_c$, \eqref{semi} gives finite-dimensional kernel and a lower bound on a closed complement, hence closed range. The index-zero Fredholm property along \eqref{path} is open and also relatively closed. At a limit with kernel dimension $k$, if the codimension of the range were larger than $k$, adjoin $k+1$ independent representatives modulo the range to the restriction on a kernel complement. The resulting map is bounded below, a property which would persist nearby, contradicting index zero there. Thus the limiting operator is Fredholm and local constancy of index gives zero. Starting at the flat inverse proves the assertion at $s=1$.
+
+For any actual solution of the linearized equation with the stated source, including the homogeneous case, evaluation at $\z=0$ gives
+\[
+       (\pd_\ell+1)\big(bp(\la^2/q_i)(v(0)-E_i)\big)=0 .
+\]
+Use the changed trace coefficients here. Boundedness forces $v(0)=E_i$. At infinity Lemma~\ref{finite} applies before assuming a rate or trace. It forces both $V_X^o$ and $\Delta_X$ to tend to zero in local translates at positive labels, since the squared integral with weight $p/A$ is finite on the real line and local translates are precompact. This gives the outer trace, with convergence of derivatives on compact positive label intervals by the same compactness on inner strips. The result extends through the pole for values by integrating the angular derivative as above. For the contour test \eqref{nullidentity}, integrability on the intervening heights at infinity follows from Lemma~\ref{finite}. The two signed traces and the wall condition are now available for \eqref{pert}. In particular the kernel is zero. Index zero gives existence in \eqref{divided}, and the same reasoning gives all the assertions of Proposition~\ref{inverse}.
+

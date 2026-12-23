@@ -1,0 +1,10 @@
+stage 6 endpoints, pole, wall, joins, inversion and crossings OK
+stage 3 endpoints, pole, wall, joins, inversion and crossings OK
+stage 4 endpoints, pole, wall, joins, inversion and crossings OK
+stage 5 endpoints, pole, wall, joins, inversion and crossings OK
+overlap 6 and 3 OK
+overlap 3 and 4 OK
+overlap 4 and 5 OK
+All consistency checks passed.
+
+Half-power tables passed the endpoint, overlap and peak tests.

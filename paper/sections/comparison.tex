@@ -1,0 +1,348 @@
+\section{Comparison without analytic continuation}\label{real}
+For existence, the complex radial domain allowed us to pass around the two singular points. For uniqueness we can work entirely on the real radial axis. This gives a much larger neighborhood and a weaker regularity requirement. The proof uses a multiplier that acts on a \emph{finite} difference of solutions. In particular, it need not follow the light surfaces of the competitor.
+
+\newcommand{\dcomp}{.025}
+\newcommand{\cbase}{\mathsf b}
+\newcommand{\cnew}{+}
+\newcommand{\mult}{\mathsf H}
+\newcommand{\gaA}{\vartheta_A}
+\newcommand{\ca}{\mathfrak a}
+\newcommand{\ccr}{\mathfrak c}
+\newcommand{\ccg}{\mathfrak g}
+\newcommand{\scomp}{\mathscr B}
+\newcommand{\Fcomp}{\mathscr F}
+\newcommand{\Fkin}{\mathscr L}
+\newcommand{\Dcomp}{\mathfrak D}
+\newcommand{\ddt}{\mathsf T}
+\begin{thm}[Real uniqueness neighborhood]\label{realunique}
+Fix any $b$ in \eqref{spinparam}. Use subscript $\cbase$ for the exact solution in \eqref{series}, and $+$ for a real classical solution of the same inverse boundary problem with its own signed loads. In the following class,
+\begin{equation}
+       \sup_{\z\ge0,\ \ell\le0}
+            \max(|D_+-D_\cbase|,|q_+-q_\cbase|)\le \dcomp
+                 \quad\Longrightarrow\quad D_+=D_\cbase .   \label{realtube}
+\end{equation}
+Both loads must therefore agree. The class used here has the following requirements.
+\begin{itemize}
+\item The inverse is regular with $q_+>0$, with the wall and traces of Section~\ref{geom}. Use $C^2$ in the open variables, up to the wall, with classical equations at the light surfaces.
+\item On compact real radial intervals $D_+-\log y$ and its derivatives of order at most two in $\ell,r$ are bounded, up to the future horizon. These bounds may depend on the radial interval.
+\item The two slope functions are $C^1$ at positive labels, with $\dot L_+$ bounded near the axis. At infinity $D_+,q_+$ converge at each positive label to the prescribed type of traces, with $\dot D_{+o}=q_{+o}$.
+\end{itemize}
+There is no hypothesis of a bound on the size of the radial derivatives in the comparison, a convergence rate at infinity, a prescribed number of crossings, or magnetic dominance of the competitor.
+\end{thm}
+For example, to apply \eqref{realtube} using only the finite trial instead of the unknown exact solution one may subtract $1.7\cdot10^{-14}$ from the right endpoint of the allowed distance. The proof below is independent of any continuation in the space of solutions.
+
+\subsection{Completing the density}
+In this section $A=\al>0$, $W=\coth\z$ and
+\[
+ \rho=\log(e\sinh\z),\quad \pd_\rho=W^{-1}\pd_\z,\quad
+ \gaA=A_\rho/A=1-2r A/W,\]\[
+ \mult=\frac{\exp(2\rho)-j^2}{\exp(2\rho)+j^2},
+ \quad j=\begin{cases}3/2&\varpi\le1/2,\\ 5/4&\varpi>1/2.\end{cases}
+\]
+Thus $\mult_\rho=1-\mult^2$, $g=5\mult_\rho/4$. Here $\rho$ is a real radial variable, unrelated to the factor in the direct stream numerator. Use $k=dy$, $\eta=q-r_z\qb$, $\omega=y C$, and set
+\begin{align*}
+ J_q&=\la^2/q,\qquad T_z=\frac{z(1-z)}{A^2}
+                  =2r_+\frac{r+r_+}{r-r_-},\\
+ B&=\frac1{2Sq},\qquad
+ B_m=\frac{-2(a/d) O+a^2 p S O^2+4T_z\la^2 q_o q_i}{2q},\\
+ \Fkin&=(Z^2 c^2/h^2-U^2\mu^2 G)/q
+                 =\K G/(\gamma^2 q).
+\end{align*}
+Add $k^2\la^2 r_z\qb$ to $\Tc$. This depends only on the prescribed loads when varying each bulk separately. After division by $A^2$ the result is
+\begin{equation}
+ \Fcomp=B+k^2B_m-\tfrac12(k/A)^2 J_q\eta^2
+                          +\tfrac12\Fkin(\omega/Z)^2 .        \label{complete}
+\end{equation}
+Indeed $(r_z\qb)^2-\mu^2/\la^2=4z(1-z)q_o q_i$. The measure for this density is $pA\dd\ell\dd\z$.
+
+Let $u=D_+-D_\cbase$, $v=\dot u$, $w=yu'$, $E=\qb_+-\qb_\cbase$. Regard $D,q,yD',\qb$ as the five independent state arguments. In this section $\delta f=f_+-f_\cbase$ and $[f]_2=\delta f-\dd f_\cbase[u,v,w,E]$, with the differential in those arguments at fixed radius and label. Set
+\[
+                        \scomp=[\Fcomp]_2 .
+\]
+Its first three partial derivatives in the differences are the differences of the corresponding derivatives in the bulk equation. The two load differences are constant along each radius. No angular derivative of a load difference enters this gradient.
+
+
+\subsection{The radial identity}
+On $0<L_0<\z<L_1<\infty$ test the difference with $\psi=g u+\mult u'$. Put $g_0=g/W$ and
+\[
+ \Dcomp=-\mult\pd_\rho\big|_{u,v,w,E}
+   +g_0(u\pd_u+v\pd_v+w\pd_w)
+   +(\mult_\rho w+y g_\rho u)\pd_w .
+\]
+The partial radial derivative includes the radial dependence of the base field. For the two loads set
+\[
+         c_o=\frac{a_o+b_o z}{1+2.3p},\qquad
+         c_i=-\frac{a_i+b_i z}{1+4p},
+\]
+\[
+ (a_o,b_o,a_i,b_i)=\begin{cases}
+   (4,0,4,1.2)& j=3/2,\\
+   (2.3,1.45,2.5,1.05)& j=5/4 .
+ \end{cases}
+\]
+Define a quadratic comparison expression, with coefficients depending on the states,
+\begin{equation}
+ \mathcal P_R=
+  \Dcomp\scomp-(\mult_\rho+\mult\gaA)\scomp+
+                \sum_{h'=o,i}(\gaA c_{h'}+c_{h',\rho})(kE_{h'})^2 .
+                                                             \label{posreal}
+\end{equation}
+Then
+\begin{align}
+ \int_{L_0}^{L_1}\!\int_{-\infty}^0 p A W\mathcal P_R\,\dd\ell\dd\z
+  ={}&\left[\int_{-\infty}^0 p A\left\{
+    (g y u+\mult w)\scomp_w-\mult\scomp+
+                  \sum_{h'=o,i}c_{h'}(k E_{h'})^2\right\}\dd\ell
+                                 \right]_{L_0}^{L_1}.         \label{morawetz}
+\end{align}
+In fact the terms multiplying $\mult$ in the undifferentiated weak pairing contain $\mult\,\dd\scomp/\dd\z$ minus its explicit radial derivative times $\mult$. Integrate the total derivative by parts. The last sum in \eqref{posreal} is another total derivative after inclusion of the measure. At the wall $\psi=0$, and on the truncated radial interval the angular boundary at the pole vanishes by the factor $p$. This proves \eqref{morawetz}. The signs of both radial boundary terms in this formula will be important.
+
+\begin{prop}[Finite comparison inequality]\label{positiveReal}
+Choose $n=i$ near the horizon, $n=o$ near infinity as specified in the test below, and $m$ the other index. Use
+\[
+    V=\frac{v-Y^2 r_z E}Z,\qquad W_u=\frac wZ,\qquad
+    e_n=\frac{k E_n}\gamma,\qquad e_m=k E_m .
+\]
+Under \eqref{realtube} one has at every positive finite radius and label
+\begin{equation}
+      \mathcal P_R\ \ge\ 2^{-13}(u^2+V^2+W_u^2+e_o^2+e_i^2).
+                                                            \label{realineq}
+\end{equation}
+\end{prop}
+We first justify the use of this inequality on the open domain. Its proof follows in Sections~\ref{basejets}--\ref{realcert}.
+
+
+\subsection{Two tail estimates for arbitrary real competitors}\label{tailreal}
+We use a radial boundary sequence. The issue is that $\scomp_w$ can be large even where the two solutions are close in \eqref{realtube}. We give the estimates for the competitor, omitting its subscript just in this subsection. Write $B_e=D-D_o$, $v_e=q-q_o$. On a sufficiently far tail, uniformly in the label,
+\[
+ |B_e|,\ |v_e|\le.051,\qquad q,q_o,q_i>.469 .
+\]
+Indeed for the trial the differences from the outer end are $O(A^2)$ by \eqref{referenceend}, the metric formulas and integration in radius. For the true base use also \eqref{realbound} and for the competitor use \eqref{realtube} including its limits at fixed label.
+
+\pg{The region of small $x/y$}
+For a sufficiently large fixed number $N$ we claim
+\begin{equation}
+ \int_{x\le y/(2N)}\frac{p^2}{A}\,(v_e^2+\omega^2)\dd\ell\dd\z<\infty .
+                                                              \label{tailangular}
+\end{equation}
+Work first with $x\le y/N$, where the changes incurred by replacing $z,\be,A^2/p,\be'$ by zero are uniformly small for large $N$. Specifically the density $-\Tc/(bp)$, up to a pure load term, has the form
+\[
+      J_q v_e^2/2 + P\omega^2/2 + R_s,\qquad
+ P=(\mu^2 G-A^2 c^2/(bp h^2))/q,\qquad
+ |\nabla R_s|=O(A^2/p).
+\]
+Here $\omega=y(D'-\be'(1-t))$ as before. This follows directly from \eqref{complete} and $z=O(A^2)$. For sufficiently large $N$,
+\begin{gather*}
+ 0<P\le1.5 d_2,\qquad P\ge d_2/2,\qquad
+ |P_D|\le2.2 P,\qquad P_q=-P/q,\\
+ \la^2(q+q_o)/(2q^2)\ge .69 d_0 .
+\end{gather*}
+The $d_j$ are still the \emph{trial} coefficients. To check the bounds, at the outer trace the ratios of the slopes to the trial slopes differ from one by less than $.052$, so the ratios for $\la$ are between $1/1.052$ and $1/.948$. The same slope estimate holds for the bulk $q$ compared with the trial outer $q_o$ for large $N$. The ratio of $G$ to the trial $G_o$ is between $.94$ and $1.06$, since $|(\log S)_D|\le2/h$ and the change from the trial bulk $D$ is less than $.0251$. Here both $t$ and its trial value lie between zero and one and $\be$ tends uniformly to zero. Use $O=\la q_o$ in $P$, and $q/q_o\le1+.051/.469$ in the last inequality. All estimates have slack for the vanishing metric terms.
+
+
+Take $K_c=\max(0,\min(1,\log_2(y/(N x))))$. On a tail $\z\ge R_0$ with $2Nx<.1$ use measure $p^2/A$ and test
+\[
+ I(B_e-\sigma),\qquad
+ I=K_c^2\Lambda T^2,\quad
+ \Lambda=\exp[-1.01(\z-R_c)_+],\quad
+ \sigma=.055(1-p)\min(1,2N x/y).
+\]
+Here $R_c>R_0$ and $T$ is one up to $R>R_c$ and zero past $R+1$, $|T'|\le2$. The test is supported away from the axis and is zero at the wall. The boundary at $R_0$ has a fixed finite cost. The purpose of $\sigma$ is to make $B_e-\sigma$ negative wherever $\dot K_c>0$ without changing the wall test. This avoids any assumption on $\omega$ in the transition.
+
+Before differentiating $I$, the integrand in this measure is bounded below by
+\[
+ I\big(.63 d_0 v_e^2+.73 P\omega^2
+        -C_0(A^2/p+\dot\sigma^2+(\sigma')^2)\big).
+\]
+In fact the derivative of the static part gives at least $.69d_0 v_e^2$ before the cross term with $\dot\sigma$, and the radial derivative gives $P\omega(\omega+y\be'(1-t)-y\sigma')$. The two coefficient derivatives in the kinetic term cost at most
+$(2.2+.469^{-1})\cdot .106\,P\omega^2/2$ since $|\dot\sigma|\le .055$.
+Use Young's inequality for the cross terms with the remaining margins and $|\omega_D|+y|\be'|=O(y A^2)$. Here and below $C_0$ denotes a finite constant that can depend on $N$. All three errors displayed have integrable weights independent of $R_c,R$ since $A\asymp x$ and $|\sigma|+|\dot\sigma|+|\sigma'|\le C_0 x/y$.
+
+The term from $\Lambda'$ costs at most $I(.5P\omega^2+.52 P p (B_e-\sigma)^2)$. By \eqref{hardymu} the integral of the latter angular loss in measure $p^2/A$ is at most $.43$ times the integral of $I d_0 v_e^2$, plus a finite cost. Indeed apply \eqref{hardymu} to $K_c(B_e-\sigma)$, with
+\[
+ |\pd_\ell(K_c(B_e-\sigma))|^2
+ \le 2K_c^2 v_e^2+4K_c^2\dot\sigma^2+4\dot K_c^2(B_e-\sigma)^2 .
+\]
+The angular derivative of $K_c$ in the test gives a nonnegative kinetic term since $P_q<0$ and $B_e-\sigma<0$ on that transition. Its static cost is bounded there. The terms from $K_c',T'$ cost together at most $.15 I P\omega^2$ plus a bounded constant times $\Lambda$ on the transition or on $[R,R+1]$. The transition $N x\le y\le 2Nx$ has finite measure $p^2/A$ integrated in both variables. On the latter unit interval the weighted error tends to zero for fixed $R_c$ as $R\to\infty$. This proves \eqref{tailangular} by taking $R\to\infty$, then $R_c\to\infty$.
+
+
+\pg{The thin polar region}
+For large $\z$ the condition $\K>0$ implies $y\le C_0 x$. We claim
+\begin{equation}
+         \int_{\z>R_0,\ \K>0}\frac pA \K\omega^2\dd\ell\dd\z
+                          <\infty .                            \label{tailpolar}
+\end{equation}
+For this purpose return to $\Tc$ and replace the middle component $\Gamma_1$ by
+$\widetilde\Gamma_1=\Gamma_1+p L^2/2=-\K(1+G\omega^2)/(2q^2)$.
+In measure $p/A$ this adds a source of magnitude $O(p)$ after angular integration by parts, by the assumption on $\dot L$. Now both differentiated-test entries $\widetilde\Gamma_1,\Gamma_2$ vanish on $\K=0$. Test the modified equation on $\K>0$ with $T^2(B_e-.06)$, with $T$ as above but no taper. One may first insert a cutoff that increases linearly from zero to one on $0<\K<\epsilon$. At fixed compact radial and angular truncations the new cutoff terms tend to zero by dominated convergence, since $|\K|/\epsilon\le1$ on their supports. Then let the lower angular endpoint tend to the pole, using regularity on bounded radial intervals. There is no wall term for $R_0$ large. No regularity of the level set is needed.
+
+Explicitly,
+\[
+ \Gamma_0=\K_D(1+G\omega^2)/(2q)
+      +\K(G_D\omega^2/2+G\omega\omega_D)/q,\qquad
+                       \Gamma_2=\K G\omega/q .
+\]
+The term with $\K_D$ makes a nonnegative contribution, since $\K_D\le0$ and $B_e-.06<0$. For the former sign expand $c^2/S=1/S-2a p\Om+a^2p^2\Om^2 S$ and use $S_D\ge0$. After pairing with the test, the coefficient of $T^2\K G\omega^2/q$ from the other terms is at least
+\[
+                1-2.2\cdot .111/2-.051/(2\cdot .469)>.82 .
+\]
+This uses $|G_D|/G\le2.2$ far out. The terms linear in $\omega$ from $\omega_D$, $\be'$ and $T'$ can be absorbed with half this positive quantity, leaving a cost bounded by $C_0(A^2+p)$ in measure $p/A$ on $y\le C_0 x$. This cost includes the changed source and the remaining static terms, and is integrable. Taking the upper cutoff to infinity proves \eqref{tailpolar}.
+
+\subsection{Discarding the radial boundaries}\label{finishreal}
+Resume the full notation of Theorem~\ref{realunique}. At the horizon $q-q_i=O(\z^2)$ and $\omega=O(y\z)$ for each solution by regularity in $r$. These estimates are uniform at the pole. In \eqref{complete} the ratios $\eta/A^2,\omega/A$ stay bounded, also for the first variation at the base in the direction of the difference. Thus the lower boundary in \eqref{morawetz} tends to zero. For the derivative term use $|g y u+\mult w|=O(y\z)$ and $\scomp_w=O(1/\z)$.
+
+At the outer end write the difference density as
+\[
+ \scomp=\frac{K_+^r}2 w^2+B^r w+C^r,\qquad
+ K_+^r=\frac{\K_+G_+}{A^2q_+},\qquad
+ B^r=K_+^r(\omega_\cbase+y\be'\delta t)-K_\cbase^r\omega_\cbase ,
+\]
+where $K_\cbase^r$ is defined like $K_+^r$. In particular $|K_\bullet^r|+|B^r|+|C^r|\le C_0(1+p/A^2)$ for large $\z$. In the boundary expression the term linear in $w$ times $\mult$ cancels. Since $\mult>1/2$, the contribution of $K_+^r(\mult w^2/2+g y u w)$ is bounded \emph{above} by
+\[
+          C_0\big((K_+^r)_+ w^2+|K_+^r|g^2\big)
+\]
+where $(\cdot)_+$ denotes the positive part. In $y<2Nx$ the terms independent of $w$ are integrable in $p A\dd\ell\dd\z$ by their crude bounds, and the positive part with $w^2$ by \eqref{tailpolar} and bounded $\omega_\cbase$. For $y\ge2Nx$ one has $K_+^r<0$ and $g=O(A^2)$. In this region the only remaining term to control is $C^r$.
+
+In \eqref{complete} at $w=0$, the part $B+k^2B_m$ has bounded second difference, and $|\be'|=O(A^2)$. In the kinetic term the only radial velocities then used are $\omega_\cbase$ and this velocity changed by $O(yA^2)$. In the potential term use $z=O(A^2)$ and $E_o=\lim_{\z\to\infty} v$ at fixed label. These give
+\[
+ |C^r|\le C_0\left(1+\frac p{A^2}
+   \left(\omega_\cbase^2+|q_\cbase-q_{\cbase o}|^2+
+                           |q_+-q_{+o}|^2\right)\right).
+\]
+This is integrable with weight $p A$ by \eqref{tailangular}, which also applies to the base. Hence the upper boundary in \eqref{morawetz} has liminf at most zero. Proposition~\ref{positiveReal} forces the left side to vanish on every compact radial subinterval, proving Theorem~\ref{realunique} subject to the finite comparison inequality.
+
+
+\subsection{Real jets of the exact base}\label{basejets}
+We now prove the bounds on the input to the pointwise calculation. For an expression $f$ let $\nabla_* f=f_\cbase-f_\star$, the difference between the exact solution and the trial, distinct from the difference in Theorem~\ref{realunique}. We require enclosures for
+\[
+ \ca=\eta/A,\qquad \ccr=\frac{\gamma C}{d A}
+                \quad\left(\frac\omega Z=k\ccr\right).
+\]
+The following table gives upper bounds for the moduli of $\nabla_*$ of the listed quantities on the real axis.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & All radii & Additional bound where $x\ge.035$\\
+\midrule
+$F,q,q_o,q_i,q_\rho$ & $10^{-12}$ &\\
+$D_\rho$ & $10^{-11}$ &\\
+$\ccr,\ \ccr_\rho$ & $10^{-6},\ 10^{-4}$ &\\
+$\ca$ & $\min(.002,5.5\cdot10^{-15}/A)$ & $10^{-9}$\\
+$\ca_\rho$ & $\min(.20,4\cdot10^{-13}/A)$ & $10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+Use $M=2\cdot10^{-15}$ as in Section~\ref{physical}. Cauchy with radius $.014$ gives the direct bounds including those with $1/A$, by $|z_\rho|\le2$ and $|\gaA|\le1$. Also $|\nabla_* C|<1.3\cdot10^{-12}$ and $|\nabla_* C'|<2\cdot10^{-10}$. For $x\ge.035$, $\z\ge.01$ one has $A>.00135$. For $0<\z\le.01$ use evenness of the slope changes and oddness of $\nabla_* C$. On the circle of radius $.03$ about zero, $|\nabla_*\eta|\le3 M$, $|\nabla_* C|\le700 M$, and $|\al|\ge.14|\z|$ as in Section~\ref{physical}. Divide by $\al$ and apply Cauchy with radius $.014$, using $\gamma_\rho=\gamma Z^2\gaA$ separately.
+
+It remains to consider $x<.035$. Put $X_c=x/e$ at the real center and $A_c=A$ there. When $X_c\le y/500$, throughout the complex disk of radius $.008$ about this center,
+\begin{equation}
+ p|\nabla_*(q-q_o)|\le .5 A_c^2,\qquad
+ p|\nabla_* C|\le .005 A_c^2 .                              \label{smalldisk}
+\end{equation}
+Repeat the disk computation proving \eqref{endstrong}. For the derivative estimate use radius $.032$ in place of $.04$, still integrating over a subset of the same disk of radius $.04$. The constants $200,150$ can be replaced by $350,260$. In \eqref{pr2} the Cauchy cost for $J_2^o$ is at most $1/.012$. Thus in units $p/X_c^2$ the three terms from $J_j^o$ together cost at most $86\cdot2\cdot10^{11} M$. With $d_0>.06$, $A_c\ge1.95 X_c$ and \eqref{improvedR} this suffices for the first bound. Use the modified \eqref{wouter} for the second.
+
+On these disks $|\al|>1.93X_c$ and $A_c<2.01 X_c$. The direct estimate $|\nabla_* C|<3\cdot10^{-12}$ holds by Cauchy with radius $.006$. Taking a geometric mean yields $y|\nabla_* C/\al|<1.3\cdot10^{-7}$. This last estimate holds also for $X_c>y/500$ since then $y/|\al|<500$. Use Cauchy with radius $.008$ for both $\nabla_* C$ and $\nabla_* C/\al$. Since $\gamma/d\le A/d+y/4$ and $|\gamma_\rho|\le\gamma$, the two $\ccr$ bounds follow by differentiating the product with $\gamma/d$.
+
+For the two $\ca$ bounds it remains only to consider $A_c<2.5\cdot10^{-12}$, hence $X_c<1.4\cdot10^{-12}$. For $p\ge2000X_c$ use \eqref{smalldisk} and $|z|\le5 A_c^2$ to get $|\nabla_*\eta/\al|<.00053$ on the disk. For $p\le2000X_c^2$ use \eqref{smallouterq}, which applies on the full spin interval, and \eqref{referenceend}. Between these two labels use the argument of \eqref{third}, which gives
+\[
+             |q-q_o|\le100 X_c^2+2\cdot10^{-9}p.
+\]
+Indeed $2.06^2\cdot8.01/(2000\cdot .145\cdot1.79)<.066$ and $(.21+.003)2.06^2/(.145\cdot .35)<18$. The bounds on $d_o$ and $F$ used there are uniform, and the center need only have the stated $X_c$ bound. These two small-label estimates give $|\nabla_*\eta/\al|\le 3\cdot10^{-6}$. Thus Cauchy with radius $.008$ finishes the table.
+
+
+\subsection{The real matrix test}\label{realcert}
+We give formulas for reproducing Proposition~\ref{positiveReal}. One can do the comparison without bounding any derivative of the competitor in the radial direction. The quadratic coefficients depend just on the base jets already enclosed and four numbers $u,v,E_o,E_i$, each in $[-\dcomp,\dcomp]$.
+
+\pg{Exact quadratic form}
+Write $\varepsilon_j=k E_j$, so $\varepsilon_n=\gamma e_n,\ \varepsilon_m=e_m$. Let $r_j$ be the two entries of $r_z$, and write $R_m=r_m/A^2$, using the removable expression at the end where index $n$ is selected. Then the needed linear expressions are
+\begin{align*}
+ v&=Z V+\frac{U}{16}(r_n e_n+\gamma Z^2 R_m e_m),\\
+ l_a&=\frac kA(v-r_z E)
+      =U V-Z(r_n e_n+\gamma Z^2 R_m e_m),\\
+ c_w&=\gamma y\be'/A,\qquad
+ l_w=\delta\omega/Z=W_u+c_w\delta t .
+\end{align*}
+For any function of $(D,q,\qb)$ use
+\[
+   \delta_k f=k\,\delta f,\qquad [f]_{2,k}=k^2[f]_2.
+\]
+With $\ca,\ccr$ now evaluated at the true base, the completed remainder is exactly
+\begin{align}
+ \scomp={}&[B]_2+[B_m]_{2,k}
+ -\tfrac12 J_{q,+}l_a^2-\ca l_a\,\delta_k J_q-\tfrac12\ca^2[J_q]_{2,k}
+ \notag\\
+ &+\tfrac12\Fkin_+ l_w^2+\ccr\,\delta_k\Fkin\, l_w
+       +\tfrac12\ccr^2[\Fkin]_{2,k}
+       +\Fkin_\cbase\, k\ccr\, c_w[t]_2 .                     \label{exactB}
+\end{align}
+Expand the two squares in \eqref{complete} to verify this, keeping the coefficient of the squared change at the final state. The last summand occurs because the velocity is affine in $D'$ but nonlinear in $D$.
+
+In applying $\Dcomp$ to this formula use
+\begin{align*}
+ \Dcomp u&=g_0 u,\quad \Dcomp v=g_0 v,\quad
+ \Dcomp\varepsilon_j=0,\\
+ \Dcomp W_u&=(g_0+\mult_\rho+\mult Y^2\gaA) W_u+
+                                      y\gamma(g_\rho/A) u,\\
+ \Dcomp l_a&=\mult\gaA\, l_a+(g_0/A)k v+
+                            \mult (z_\rho/A)(\varepsilon_i-\varepsilon_o).
+\end{align*}
+For a segment parameter $\sigma\in[0,1]$ evaluate each coefficient at the base plus $\sigma$ times the change. Then
+\begin{align*}
+ \Dcomp D_\sigma&=-\mult(D_\cbase)_\rho+g_0\sigma u,\qquad
+ \Dcomp q_\sigma=-\mult(q_\cbase)_\rho+g_0\sigma v,\\
+ \Dcomp F_\sigma&=\frac{S_\sigma}{h_\sigma}
+                   (\Dcomp D_\sigma+\mult\be_\rho(1-p F_\sigma)).
+\end{align*}
+Other explicit radial functions $f$ are differentiated by $-\mult f_\rho$, for instance $\gamma_\rho=\gaA Z^2\gamma$ and $\pd_\rho\log Z=\gaA Y^2$.
+
+\pg{Averaged derivatives}
+In \fn{real/differential.hpp} and \fn{real/real.hpp} each scalar carries its derivative under $\Dcomp$, by the ordinary dual number rules. A second algebra keeps polynomial degrees zero, one and two in the five normalized coordinates $\mathfrak u=(u,V,W_u,e_o,e_i)$. Products are truncated after quadratic order. In particular if $f$ has three rows $f_0,f_1,f_2$, the inverse rows are
+\[
+                 r,\quad -r^2 f_1,\quad r^2(r f_1^2-f_2),
+                 \qquad r=1/f_0 .
+\]
+Use values at $\sigma$ for degree zero and unscaled variation $(u,v,E_o,E_i)$ for the linear inputs, multiplying these inputs by $k$ for the scaled variations. For instance the rows of $F$ are
+\[
+                  F,\quad (S/h)u,\quad (1-t) S u^2/h^3 .
+\]
+The unscaled quadratic row of $B$ is evaluated directly as
+\[
+ B\left\{\left(\frac{p S}{h^2}
+    +2a_1^2(1-\be pS/h)\right)u^2+2a_1 u v/q+v^2/q^2\right\},
+                 \qquad a_1=(1-t)/h .
+\]
+Here the variables on the right are at $\sigma$ except the differences.
+
+Average a linear row with $\dd\sigma$ and a quadratic row with $2(1-\sigma)\dd\sigma$. They give exactly $\delta f,[f]_2$ or their scaled versions by Taylor's formula with integral remainder. Degree zero is evaluated at $\sigma=1$ or $\sigma=0$ for the two explicit endpoint coefficients. Apply these rules also to the dual rows before taking the products in \eqref{exactB}. Thus no integration of sampled coefficients is required.
+
+
+\pg{Finite enclosures}
+Use the quadratic arithmetic of Section~\ref{certificate}, here on seven symbols. The first three describe the compactified radius $x^{1/8}$, the angular panel coordinate and spin. The last four are the changes $u,v,E_o,E_i$ divided by $\dcomp$. Until a row is averaged the latter symbols also carry the common factor $\sigma$. In particular the enclosure of the segment value of $F$ is
+\[
+       F_\star+\frac{S_\star}{h_\star}\sigma u+
+                           [-1,1](4\cdot\dcomp^2+10^{-12}).
+\]
+The intermediate angles remain between the two physical angles. The estimate $|(\log S)_D|\le2/.70$ gives $S\le2.3$ there and $|F_{DD}|/2\le 2.3\max_{0\le v\le1}v/(.70+.30v^2)^3<4$. Use the base table for the constant and linear terms. For $q,q_j$ simply add their changes to the trial and allow $10^{-12}$ error. Enclose unrecorded higher orders in symmetric errors over the entire segment. Averaging now divides coefficients containing one of the four factors by $2$ or $3$ respectively, and those with two such factors by $3$ or $6$. Evaluation at zero sets these terms to zero. Subsequent products use the same four symbols without the factor $\sigma$.
+
+There are seven linear and $28$ quadratic entries. The coefficient matching estimates are unchanged and the lengths of the paths for positive expressions are below $128$, still covered by the $2^{-42}$ allowance. Include coefficient rounding on averaging and on the initial symbol radii. Each box starts dyadic, with at most $30$ further spatial bisections and up to $9$ directional bisections.
+
+The extra rows in \fn{proof/rjets.py} use the $B_w,J_r$ of Section~\ref{atlas} in place of the two endpoint quotients. The real test uses both sets of tables. The two additional tail bounds use $5\cdot10^{-6}$ each on real radii. With $X=r_+/r$ use
+\[
+ \frac{X_\rho}X=-\frac{e^2\sinh^2\z}{r e\cosh\z},\qquad
+ \frac{F_\star'}{A}=-\frac{b X(1+b X^2)}{h_0}B_r,\qquad
+ (B_r)_\rho=(X_\rho/X)(J_r-B_r).
+\]
+Use $B_w$ in place of $B_r$ for $w_t'$. In the formulas for $\ca$ use
+\[
+   \ca=A\left(\frac{q-q_n}{A^2}+R_m(q_n-q_m)\right),
+ \qquad
+   \ca_\rho=\frac{q_\rho}A-\frac{z_\rho}A(q_i-q_o)-\gaA\ca .
+\]
+Use $n=i$ if the central entry of the quadratic model for $x$ exceeds $.26$, and $n=o$ otherwise. Either choice is valid. At the horizon cancel $1-X$ in the difference via the endpoint quotients of the first table, and at infinity cancel $X^2$. The expression for $\ccr$ and its derivative uses $C/A=(h/S)F'/A$.
+
+Start with $64$ equal radial subintervals in $x^{1/8}$, $18$ angular panels and $32$ equal spin subintervals in $\varpi$. At the two corners of the first angular panel one may enclose all angles $(Z,U/4)$ independently by both charts $(1,\tau)/\sqrt{1+\tau^2}$ and its reversal, $0\le\tau\le1$. In those boxes take $\gamma$ between zero and its upper bound, using the ordinary formula for $\gamma^2$. The program \fn{real/positive.cpp} subtracts $2^{-13}$ from the five diagonal entries of the symmetric matrix obtained by \eqref{posreal} and \eqref{exactB} and tests successive real pivots by elimination. The criterion is a lower endpoint greater than $10^{-10}$ throughout. Every starting box must return success. 
+
+The run with \fn{DELT=.025}, \fn{DEPTH=30}, \fn{BOUND=.0001220703125} and the two choices of $j$ above, with all base errors enabled, passed. See Section~\ref{replay}. This proves \eqref{realineq} and completes the comparison.
+

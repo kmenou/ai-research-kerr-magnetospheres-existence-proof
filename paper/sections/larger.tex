@@ -1,0 +1,50 @@
+\section{Real comparison on the higher interval}\label{hrealuniq}
+The conclusion of Theorem~\ref{realunique}, in the same comparison class and with radius $.025$, also holds on \eqref{further}. To apply it with respect to just the second polynomial, subtract $1.9\cdot10^{-14}$ from the allowed distance.
+
+Use $j=5/4$ on the whole of \eqref{further} with
+\[
+                  (a_o,b_o,a_i,b_i)=(1.75,2.48,2.65,.26)
+\]
+in the real multiplier. The proof through Section~\ref{finishreal} is the same, including the numerical estimates. In particular on a sufficiently far tail the slopes still exceed $.469$, the ratios to the outer slopes used there differ from one by less than $.052$, and \eqref{hardymu} has the same constant. For the quadratic arithmetic in Section~\ref{realcert}, use $|(\log S)_D|\le 2/.615$ between the two real angles. This still gives $S<2.3$. Also
+\[
+       2.3\max_{0\le v\le1}v/(.615+.385v^2)^3<4 .
+\]
+The two extra tail allowances stay at $5\cdot10^{-6}$. The program uses the same $32$ intervals of the local spin coordinate for the new data, with the same diagonal subtraction $2^{-13}$ and the same pivot test. We justify the error allowances next.
+
+\subsection{The base estimates revisited}
+Use the table in Section~\ref{basejets} unchanged. Put $M=2.25\cdot10^{-15}$. Direct Cauchy estimates have radius $.010$ since the available height is at least $.05\cdot2/9$. Thus the slope errors are bounded by $M$, the potential error by $8M$ and its derivative by $800M$. The derivative of the slope error costs at most $100M$. Use $|z_\rho|\le2$, $|\gaA|\le1$ to obtain the two bounds with $1/A$. On $x\ge.035,\ \z\ge.01$ use $A>.0009$. For smaller $\z$ the circle of radius $.03$ about zero permits the bounds $3M,830M$ on the changes of $\eta,C$, and $|\al|\ge.093|\z|$. Divide by $\al$ before applying Cauchy with radius $.010$. These give all the additional entries on $x\ge.035$.
+
+For $x<.035$ consider the disks of radius $.008$ of Section~\ref{basejets}. They have $|\nabla_* C|<3.1\cdot10^{-12}$ using radius $.006$, since $e\sinh\xi>3.2$ and the strip contains the larger disks. If $X_c\le y/500$ use \eqref{smalldisk}. In that calculation use the changes in Section~\ref{highmag}, with $I_0=6\cdot10^9 M$, $d_0>.053$. In particular
+\[
+         86\cdot2\cdot10^{11}M/(1.95^2\cdot.052)<.20,\qquad
+                         260 I_0/1.95^2<.001 .
+\]
+The spare margins in \eqref{smalldisk} cover the local remainder and the metric correction to $C$ as before. We obtain
+$y|\nabla_* C/\al|<1.4\cdot10^{-7}$ by taking a geometric mean. When $X_c>y/500$ use $|\al|\ge X_c$ on the same disks by substitution of $x\le.035$ and $X_c\le.152$ in the metric. Thus Cauchy gives the bounds on $\ccr,\ccr_\rho$ as before.
+
+\subsection{The remaining corner for the angular slope}
+Only $A_c<2.5\cdot10^{-12}$ remains, so $X_c<1.4\cdot10^{-12}$. We give a proof with coarse angular estimates, avoiding the sharper polar result of Section~\ref{capfront}. With $m$ as in that section, for $0<p\le10^{-12}$ one has
+\begin{equation}
+       m(p)\le\min(4\cdot10^4p,\ 8p+M p^{1/8}),\qquad
+             m(p)^2/p\le128p+2\cdot10^{-11}.                  \label{hrough}
+\end{equation}
+The second entry of the minimum is the direct approximation estimate. For the first, repeat the proof of \eqref{roughcap}. In units of $\gamma^2$ the cost of $\Gamma_0^*$ is at most $17m^2+25p$ by $|(1/S)_D|\le4.25$, $|(B_1)_D|\le20$, $|C|\le.141$, and the derivative table of Section~\ref{htraces}. For the radial part the products $R_j C$ cost at most $1.27$ and their derivatives at most $32$, by radius $.04$ on the reference and two radii $.0002$ on the change, inside the margin $.218(.05-.047)$. Thus use $75p$ including the term with $\chi$ and the oddness estimate. For the frozen left side use $25p$ since $|z(1-z)|/A^2<15$, $|(B_1)_q|\le20$ and $|(R_j)_q|\le18$. The changes in the state for the intervening slopes cost less than $10^{-10}$ in sum. With the second derivative bound $4000$ for $\pi^*_1$ use $10^{-5}m$ for the linearization error. The root and contour step now gives
+\[
+                m\le252(125p+17m^2+10^{-5}m).
+\]
+For the squared estimate split at $10^{-20}$. Both estimates in \eqref{hrough} continue up to $3\cdot10^{-9}$ directly by the second entry of the minimum.
+
+On the disks of radius $.008$, if $p\ge2000 X_c$ we have $|\nabla_*\eta/\al|<.00053$ by \eqref{smalldisk}. For $p\le2000 X_c^2$ use \eqref{hrough} and $|\al|>1.93 X_c$. They give $|\nabla_*\eta/\al|<.00013$. In between, on the same disk, one has
+\begin{equation}
+                 |q-q_o|\le 3\cdot10^7 X_c^2+10^{-8}p .      \label{hsmallq}
+\end{equation}
+Indeed $|C|<10^{-12}$ and $|C'|<6\cdot10^{-11}$ here by taking a circle of radius $.035$ on the change in potential and using the trial estimate $14 A^2$. As in the proof of \eqref{third}, replace $q$ by $q_o$ in $\Gamma_1^*$. In units of $bp$ the modulus of the divided difference in this slope exceeds $.35$, since the load contributes within $.001$ of $-1/2$ and the opposing term costs at most
+\[
+            \frac{2.06^2}{2000\cdot.375}\frac{8.01}{.799}<.06 .
+\]
+After replacement the static terms are $\al^2/b$ times \eqref{cancelslope}, whose modulus is below $4.1\cdot10^5$ by $|d_o|\le4\cdot10^4$ and $|z|\le5.5 A^2$. The pressure average and remaining quadratic terms cost less than
+\[
+                  30 A^2/b+10^{-9}p .
+\]
+Indeed the $\al^2$ part of the zeroth entry uses $17 m^2/p+25$, while the $bp/16$ part contains only quadratic velocity terms or their $D$ derivatives. Use $|C_D|\le10p A^2$ and $|R_j'|\le400$ by Cauchy, hence $|(R_j C)'|<10^{-9}$ in the radial divergence. The same bounds apply for all smaller labels in the average. This proves \eqref{hsmallq}. In particular $|\nabla_*\eta/\al|<.00005$ in this middle range. Applying Cauchy on the disks to the quotient proves the last derivative allowance of Section~\ref{basejets}. Thus all inputs to the real comparison have the required bounds.
+

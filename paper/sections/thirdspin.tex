@@ -1,0 +1,118 @@
+\section{Spin derivatives including a point trace}\label{upder}
+We now estimate the spin derivative at the equator. The angular derivative of the rate will vanish there. Resolving the direction of the transition requires separate control of the dependence on spin.
+
+Write $W=L_a(1)=2O(1)-1/2$, using this letter only for the observable in this section. With derivatives in the parameter $\varpi$ of \eqref{lastb}, we have
+\begin{align}
+  |\mathcal P-\mathcal P_\star|&< 8\cdot10^{-24},&
+  |\pd_\varpi(\mathcal P-\mathcal P_\star)|&<10^{-9},\notag\\
+  |W-W_\star|&<3\cdot10^{-17},&
+  |\pd_\varpi(W-W_\star)|&<.0004,\qquad
+  |\kappa-\kappa_\star|<2\cdot10^{-11}.                      \label{thirdmove}
+\end{align}
+As in Section~\ref{transfer} write $V$ for the error, $V_1$ for its derivative at fixed $\z,p$. For these estimates use $\tau=.048$. For the two parts of the derivative source we may use different radii in the parameter plane. For the displaced residual $g_\delta$ we use $10^{-6}$ and the bounds
+\[
+       \N((g_\delta,0,0))<10^{-28},\qquad
+              |g_\delta|\le10^{-17} A^2 y^{1/4}
+\]
+verified in the finite check below. For $\Phi_\delta$ we use $3\cdot10^{-5}$. In this section the unstarred gradient suffices throughout.
+
+\subsection{Displacing the metric and the reference}
+With $|\delta|\le3\cdot10^{-5}$ the change in $b$ costs less than $3\cdot10^{-6}$. In the identities of Section~\ref{transfer} use $|\pd_b\log X_r|\le4.8$ and $|\pd_b\Theta|\le2.5$, where $\Theta=\arccos(2v_r-1)$. At the undisplaced spin one has $|\arg X_r|\le.048$, $|1-X_r|\le1.01$. The imaginary angle stays below $.020$ by $|v_r(1-v_r)|<.251$ on the radial ellipse of parameter $1.035$. The changes in $\al_\delta/\al,z,\be$ from their undisplaced values are each below $10^{-4}$, using $|X_r|\le1.002$, $|1+b_\delta X_{r,\delta}^2|>.999$. Also $|\be_\delta'|<1.03 A$, by $|r\be|<.505$ at the center and the metric derivatives.
+
+Use the bound $10$ on both the values and the first spin derivatives of the six columns of Section~\ref{transfer} with ellipse parameters $1.08,1.035$ in spin and radius, respectively. The unmultiplied $V_r,W_r$ have bounds $200$. Thus changes in $F,w_t$ are below $.00075$ by
+\[
+           2+.789(20+.48\cdot10)<22 .
+\]
+The changes in $S,h$ are below $.00152,.00080$ and those in $q,q_j$ below $.008$ using $q=w_t h/S$. For $C$ the relative change in the prefactor of $X_r B_r$ is below $.01$, and the new modulus of the prefactor below $3.2 A$. The additional change of $X_r B_r$ from the radial angle costs at most $10\cdot2.5\cdot3\cdot10^{-6}/.012$. Thus $|C_\delta|<.19$ and $|C_\delta|\le2.8 A$. With the frozen addition $s_1 V$, $0\le s_1\le1$, use the correction to $C$ in Section~\ref{hbench}. For the uniform bound $.19$ this is covered by the slack since $|u'_V|\le 8M/(.166\cdot.002)$.
+
+The following constants include this addition. Use
+\begin{gather*}
+ |s|,|1-t|\le1.02,\quad |S|\le2.07,\quad |S|^{-1}\le1.745,\quad
+ |h|^{-1}\le1.85,\quad |\be|\le.45,\quad |G|\le3.6,\\
+ |q|,|q_j|\le1.14,\quad |q|^{-1}\le2.07,\quad
+ |\mu|\le.30,\quad |O|,|1/2-O|\le.276,\quad
+ |\la|\le.52,\quad |ad|\le.89.
+\end{gather*}
+For $O$ use cross multiplication with positive undisplaced slopes to bound the change by $.008/(2(.99-.016))$. The ratio bound for the two geometric series is $1.032$. With $|t_D|,|t_{DD}|\le1.9,6.1$ and $|r_z|_1\le1.18$, the rational calculation in \fn{analytic/sensitivity.py} gives
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ &0&1&2\\\midrule
+$B_0$&3&17&220\\
+$R_j$&12&220&3800\\
+$J_s$&24&106&\\
+$J_r$&49&201&\\
+$L_1$&6&14&\\\bottomrule
+\end{tabular}
+\end{center}
+As before the end partials of $B_0,R_0$ gain $p$. The factor on each of the two brackets in the transport has modulus below $1.01$.
+
+\subsection{Energy for the derivative}
+For the mixed estimate use
+\[
+ |\omega_c|\le\min(.19,.88Z+k_V),\quad
+ |\omega_D|\le\min(.43,.62Z),\quad |\omega_{DD}|\le\min(1.38,2Z).
+\]
+By \eqref{thirdprod}, in units of $\HH_X$,
+\[
+ \nz{Z^2 b_X}{d}\le351,\quad \nz{Y^2 Z a_X}{d}\le284,\quad
+ \nz{k_X}{d}\le8,\quad \nz{Y^2 k_V a_X}{d}<10^{-6}.
+\]
+The static cost is at most $440\cdot351$ before the transport factor. For each kinetic part use the first variation bound
+\[
+  1100|\omega_c| b_{X,j}+104|w_X+\omega_D u_X|+5 Z|u_X|
+\]
+by $3800\cdot.19+220(1+.43)<1100$ and $440\cdot.19+12(1+.43)<104$, in the notation of \eqref{mixedH}.
+
+On $Z\ge.008$ use $14a_X$ on the variation of $L_1$. Otherwise we are in the exterior and $|X_{r,\delta}|\le1.8 A$, $|z_\delta|\le7.5 A^2$. Using $|F_\delta-F_{o,\delta}|, |w_{t,\delta}-w_{o,\delta}|<520 A^2$ gives $|q_\delta-q_{o,\delta}|<10^4 A^2$ at the displaced reference by $q=w_t(1/S-p\be)$. Thus with the frozen addition use
+\[
+ |q-r_{z_\delta}\qb|\le8Z+k_V,\quad
+ |(r_{z_\delta}-R_E)E|\le4 Z^2\Sigma_E,\quad
+ |z_\delta(1-z_\delta)|\le Z^2,
+\]
+since $A^2<.098 Z^2$. By \eqref{loadcancel} a bound valid in both cases is
+$24 k_X+(2000 Z+106 k_V)a_X$. The combined energy cost is
+\[
+               \N(\Pi_{\delta,X})\le2.5\cdot10^6\HH_X.
+\]
+On the exterior across the intervening heights the same factored argument applies to all sufficiently small $x$ at each label, with $Z\le5.13\nu$. This yields the exterior source condition as in Section~\ref{transfer}. Thus the first differentiated estimate gives
+\[
+ \HH_{V_1}\le380\left(10^{-22}+
+              \frac{2.5\cdot10^6\cdot 8.1\cdot10^{-27}}{3\cdot10^{-5}}\right)
+        <2.6\cdot10^{-13}.
+\]
+The power estimates of \eqref{thirdmove} follow from the argument of Section~\ref{powerpeak} with $[E_X]\le60\HH_X$. Use $2.4$ and $10^5$ for the first partials of $G_1$ and their spin derivatives, by a bound $3$ on the displaced disk. For $\kappa$ use \eqref{spatial}, $|e+1/e-1|<8$, $|f-f_\star|<9\cdot10^{-14}$ at the pole and Cauchy on radius $.045$ at the origin. This radius is inside the strip by the formula for $H_j$ near the origin.
+
+\subsection{Integrated equation at the wall}\label{wallest}
+At $p=1$ use the two \emph{true} real zeros of $\K$. The term multiplying $v_{V_1}$ then vanishes and the two terms multiplying $u_{V_1},u'_{V_1}$ have zero increments. The load matrix in \eqref{div} has dominant margin $.22$ by \eqref{bs} as modified for this interval. Indeed the roots are within $|\K_\star|<.0001\gamma^2$, and the entries change by less than $10^{-8}$ by \eqref{thirdlim} and the derivative table. We estimate the angular integral in \eqref{pressureeq} directly in terms of the energy. The same identity holds for the unstarred gradients.
+
+Here are details valid for the first variations $\Pi_{\delta,X}$ on the displaced disk including zero. Put
+\[
+      (T_0,T_1,T_2)=(640,20000,4.46\cdot10^6)\HH_X .
+\]
+On the real line \eqref{T} holds with these bounds. In the kernel proof of \eqref{traceineq} use distance $.166\cdot.048$ at real points and replace $\sqrt{.025}$ by $\sqrt{.048}$ in the differentiated estimates. The new constants $c_1,c_2$ can be taken to be $210,2250$.
+
+With $\gamma$ evaluated at the upper label $p=1$ the moduli of the zeroth and differentiated radial integrals, after division by $\gamma^2$, have sum at most
+\[
+ \begin{split}
+ &1250\sqrt2\left(\tfrac{10}3 T_0+\tfrac43 T_1\right)
+      +\sqrt{2/5}\cdot2.03(18 T_2+1700T_1+16000T_0)
+                <2.2\cdot10^8\HH_X .
+ \end{split}
+\]
+Indeed for the zeroth entry use $1250a_X$, by direct differentiation and the preceding table, and $\int_{-\infty}^0p|f|\dd\ell\le\sqrt2[f]$. In the radial term of Section~\ref{pressure}, including the two transport factors in the respective $U_j$, use $13,52,44,44,44$ for the coefficients and $70$ times those bounds for derivatives. For the latter use radius $.016$ with frozen increments on the real line, and \eqref{tinyjet} for thawing. The resulting bounds are $18T_1+160T_0$ on $[U_j]$ and $18T_2+1420T_1+11200T_0$ on $[U_j']$. Terms with $\chi$ are covered as in Section~\ref{pressure}. The metric factors outside the integral are those of the center.
+
+For $X=V_1$ this bounds the interior integral in its linear equation. The contribution from $\Phi^{[1]}(V)$ is at most
+\[
+       \frac{1000 M+2.2\cdot10^8\HH_V}{3\cdot10^{-5}} .
+\]
+The first term in the numerator bounds the wall component itself by $(220+14)\cdot 3\cdot1.01 M$ since $u_V,u'_V$ vanish there. The contribution from $g^{[1]}$ is at most $10^{-11}$. Division by the margin $.22$ proves $|E_{V_1}(1)|_\infty<.00027$. The rate $2O=q_o/(q_o+q_i)$ has sum of moduli of first partials below $1.02$ on the real segment. The spin derivatives of those partials at fixed additions are below $10^5$ by the same displaced disk. This gives the derivative bound for $W$.
+
+For the value of $W$ apply the same argument to the undifferentiated difference equation. At the two true roots retain the derivative at the exact state in the wall component. The pointwise quadratic error is at most $10^6 M^2$ by the third derivative table, with $u_V=u'_V=0$. The two integrated terms are bounded by the preceding estimate averaged over the segment. The real reference residual contributes at most $2\cdot10^{-18}$. Thus
+\[
+           |W-W_\star|\le \frac{1.02}{.22}
+     \left(2\cdot10^{-18}+2.2\cdot10^8\HH_V+10^6 M^2\right)
+                  <3\cdot10^{-17}.
+\]
+This completes the proof of \eqref{thirdmove}.
+

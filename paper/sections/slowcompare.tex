@@ -1,0 +1,190 @@
+
+\section{A real comparison with integrated errors}\label{integrated}
+Here we extend Theorem~\ref{realunique} through the slow-rotation calculation with the same distance $.025$. The end slopes of the other solution are free in this comparison. The assertion is local in $D,q$ on the real axis. In particular the competitor need not admit the complex deformation on which our construction rests.
+
+Use the conventions of Section~\ref{real}, including $\rho,\gaA,\mult,\scomp$, with $j=3/2$. In this section the radial measure on the real axis is
+\[
+                 \dd\nu_r=A W\dd\z=A\dd\rho
+                   =\frac{\dd(e\sinh\z)}{R}.
+\]
+Its total is below $\pi/2$ since $R>1+(e\sinh\z)^2$. The issue in a direct uniform limit of Section~\ref{basejets} is that the jet bounds there involve division by $A$ and $d$. We instead keep the exact factors that multiply a load error in the quadratic form. They require only two additional variables.
+
+\subsection{Weighted errors of the two real jets}
+As before set $k=dy$ and let $\nabla_*$ mean exact base minus trial. Write
+\[
+     a_e=k\nabla_*\ca,\quad c_e=k\nabla_*\ccr,\qquad
+     \ca=\frac{q-r_z\qb}{A},\qquad
+     \ccr=\frac{\gamma C}{d A}.
+\]
+At positive finite radius and label define
+\begin{equation}
+  h_f=\max\left(
+  \frac{|a_e|}{3\cdot10^{-6}},\frac{|\pd_\rho a_e|}{4\cdot10^{-4}},
+  \frac{|c_e|}{10^{-6}},\frac{|\pd_\rho c_e|}{1.6\cdot10^{-4}}\right).
+                                                               \label{hfn}
+\end{equation}
+We show that
+\[
+                h_f\le1,\qquad \int h_f^2\dd\nu_r<.01\,k.    
+\]
+Here and in this section use the two error constants
+\[
+ M=8\cdot10^{-13}\,\sigma_d,\quad H=1.03\cdot10^{-22}\,\sigma_d,\qquad
+ \sigma_d=\min(1,(d/d_T)^{3/2}).
+\]
+They follow from \eqref{slowlim} and \eqref{tipresult}.
+
+\pg{Unweighted real jets and the inner end}
+On the real line use Cauchy on circles of radius $.014$ inside the variable strip. This gives
+\[
+ |\nabla_* C|\le610M,\qquad |\nabla_* C'|\le85000 M .
+\]
+Indeed $\nabla_*C=u_V'+\be'\nabla_* t$, $|u_V|\le 8M$, $|\nabla_* t|\le 32 p M$ in the strip. Use $|\be'|\le 2|r\be\al|<.2$ to include the last term and its derivative. In the state table $|\nabla_* F|,|\nabla_* q|,|\nabla_* q_j|,|\nabla_* q_\rho|<10^{-10}$ and $|\nabla_*D_\rho|<10^{-9}$.
+For $x\ge.035$ these estimates imply
+\begin{align}
+ |\nabla_*\ca|&<2\cdot10^{-9},&
+ |\pd_\rho\nabla_*\ca|&<2\cdot10^{-7},\notag\\
+ |\nabla_*C/A|&<4\cdot10^{-7},&
+ |\pd_\rho(\nabla_*C/A)|&<6\cdot10^{-5}.                      \label{jetinner}
+\end{align}
+Use $A>.00135$ for $\z\ge.01$, $|\gaA|\le1$, $|z_\rho|\le2$, and the slope errors in \eqref{supnorm}, including Cauchy with the same radius on their difference from the interpolated traces. For $0\le\z<.01$ the two quotients extend holomorphically using $\al$ in place of $A$. On $|\z|=.03$ their numerators are bounded by $3M,700M$ respectively, as in Section~\ref{basejets}, and $|\al|>.14|\z|$. The maximum principle and a circle of radius $.014$ suffice.
+
+\pg{A radial integral needed for the bulk term}
+For all real radii we claim
+\begin{equation}
+  \|y\nabla_* C\|_{L^2(\nu_r)}\le10^6\sqrt d H,\qquad
+  \|y\pd_\rho\nabla_* C\|_{L^2(\nu_r)}\le10^8\sqrt d H.
+                                                               \label{jetbulk}
+\end{equation}
+This estimate keeps a factor $\sqrt d$ that would be lost in first taking a pointwise supremum. Use the boundary of $S_{.05225}$ parametrized by horizontal distance, extending the real weight $w(\xi)=e\cosh\xi/R(\xi)$ evenly, where $R(\xi)$ uses the real radius. There $w\le1.01 A W$. From \eqref{H} the integral norm of $y(v_V-R_E E_V)$ with $w\dd\xi\dd\ell$ on the two contours of the right half-plane is at most $4\sqrt d H$. For the other part use $|R_E E_V|\le1.07Y^2|E_V|$ and
+\[
+  \sum_\Gamma\int wY^4\dd\xi
+       \le 1.01\cdot26\sum_\Gamma\int A U^2\dd\xi/16<48dy.
+\]
+It follows by \eqref{slowrecover} that the same integral norm of $yv_V$ is below $150\sqrt d H$ there. Reflection and conjugation give $300\sqrt d H$ for the boundary formed by selecting the outer edges. Integration in label from the wall gives the latter bound for $y u_V$ in $w\dd\xi$ for \emph{each} fixed label by $\int_\ell^0 y_s^{-2}\dd s\le y^{-2}$.
+
+For completeness, at a real center $r_0$ in the $\z$ plane use Cauchy on that boundary with Gaussian factor $\exp(-(\z-r_0)^2)$. Transfer the weight through the integral by $w(r_0)/w(\xi)\le\exp(3|\xi-r_0|)$, using $|(\log w)'|\le3$. In absolute value the kernels for order $j=0,1,2$ in $\z$ are bounded after taking the square root of the weight ratio by
+\[
+ \frac{1.03j!}{2\pi}
+  \frac{\exp(1.5|h|-h^2)}{\max(.014,|h|)^{j+1}},\qquad h=\xi-r_0 .
+\]
+The denominator uses the minimum height of the boundary. At order two add twice the order-zero estimate for differentiating the Gaussian. Applying the convolution inequality (integral norm of the kernel times the two-norm of the input) on both edges gives constants below $10^5,10^5,10^7$ respectively multiplying $\sqrt d H$. For the positive orders one may bound the exponential by $1.76$ and integrate the two powers explicitly. The bound for order zero follows by using the constant denominator and integrating the Gaussian. To include $\be'\nabla_* t$ use the same argument on $y\nabla_*t$, whose input is at most four times that for $y u_V$ by the local inverse. The real coefficients $\be',\be''$ are bounded by one. This proves \eqref{jetbulk}.
+
+Combining \eqref{jetbulk} by geometric mean with the pointwise Cauchy estimates and total measure, and using $\sigma_d^2/\sqrt d\le1/\sqrt{d_T}$, gives
+\begin{equation}
+  \frac{\|y\nabla_*C\|_2}{\sqrt k}< 10^{-10},\qquad
+  \frac{\|y\pd_\rho\nabla_* C\|_2}{\sqrt k}<10^{-8}.           \label{jetinter}
+\end{equation}
+This is where the spin and angular gains are used together.
+
+
+\pg{The outer end}
+For $x<.035$ take $u_0=A_c/k$, with $A_c=A$ at the real center. On its disk of radius $.008$ one has
+\[
+ \frac{ k|\nabla_*(q-r_z\qb)|}{|\al|}
+       \le m(u_0):=\min(3M/u_0,u_0),\qquad
+ \frac{k y|\nabla_* C|}{4|\al|}\le m(u_0).
+\]
+For the first entries of the minima use $|\al|>.98 A_c$, $1+|z|+|1-z|\le2.14$, and $y|\nabla_* C|\le2M$ from \eqref{supnorm}. For the second entries it suffices to consider $u_0\le.0038$. Then $\tilde x_c\le y/500$. The area computation in Section~\ref{slowfield} gives throughout this disk
+\[
+        |\nabla_*(q-q_o)|\le.50 u_0^2,\qquad
+        y|\nabla_* C|\le.10 u_0^2.
+\]
+Indeed the $16,616$ bounds are already for the disk by Section~\ref{thirdmag}. For the velocity allow $260$ in place of $150$ in $y|w|\le150\tilde x_c^2 I_0$ and use the corresponding small complex-disk estimates. More explicitly, $|w|\le260\tilde x_c^2 I_0/y\le.034y u_0^2$ by the area estimate, since $I_0=6\cdot10^8 M$. Thus $10^{-6}|w|$ is negligible even before multiplying by $y$. In \eqref{improvedR} one may allow $|\al|\le1.02 A_c$. The local term after separation of the integrated terms costs at most $7500(1.02)^2 M u_0^2+10^{-6}(|\Delta_X|+|w|)$. Absorb the $\Delta_X$ term using the same $.06$ bound on the complex disk. Combining with the $.0083$ factor in Section~\ref{slowfield} gives the displayed allowance. The error from replacing $q_o$ by $r_z\qb$ uses $|z|\le5 A_c^2$. These estimates are also valid for the quotients when taking their real $\rho$ derivatives with an extra cost $125$ by Cauchy.
+
+Since $\gaA<-.7$ on this part,
+\[
+           k^{-1}\int_{x<.035} m(u_0)^2\dd\nu_r
+          \le\frac{1}{.7}\int_0^\infty m(t)^2\dd t
+          =\frac4{2.1}(3M)^{3/2}<8\cdot10^{-18}.
+\]
+For the pointwise bound on $c_e$ here use the sharper second minimum
+$\min(.52M/u_0,.026u_0)$ for $k y|\nabla_*C/\al|/4$ by the same estimates. Its maximum is below $1.05\cdot10^{-7}$.
+
+\pg{Combining the estimates}
+For $c_e$ use $\gamma\le A+k/4$, $|\gamma_\rho|\le\gamma$ in
+\[
+   |c_e|\le y\gamma|\nabla_* C/A|,\qquad
+   |\pd_\rho c_e|\le y\gamma\big(|\pd_\rho(\nabla_*C/A)|+|\nabla_* C/A|\big).
+\]
+For the part with $A$ use \eqref{jetinter} and $|\gaA|\le1$. This contributes less than $.0003\sqrt k$ to $\|h_f\|_2$, and less than $.001$ pointwise. For the part with $k/4$, combined by maximum with the $a_e$ estimates, the contribution on $x\ge.035$ is bounded by $.102 k$ pointwise by \eqref{jetinner}, and on $x<.035$ by $10^6 m(u_0)$, costing less than $.003\sqrt k$ there. Both parts stay below $.6$ pointwise by the sharper minimum and $\sqrt{3M}$ for the first bound. Finally
+\[
+           .102\sqrt{.207\pi/2}+.003+.0003<.062 .
+\]
+This proves both claims after \eqref{hfn}.
+
+
+\subsection{The seven-variable test}
+Keep the first five variables of Section~\ref{realcert}, and add
+\[
+                          f_o=h_f E_o,\qquad f_i=h_f E_i .
+\]
+In the pointwise test treat all seven as independent. In the last two use the following substitution \emph{after} applying $\Dcomp$. For a term $\ca\varepsilon_j$ write
+\[
+        \ca\varepsilon_j=\ca_\star\varepsilon_j+
+                        (a_e/h_f)f_j .
+\]
+In its radial derivative the corresponding multipliers are $\pd_\rho\ca_\star$ and $(\pd_\rho a_e)/h_f$. This is an algebraic rule for the value and its derivative at the point. It does not differentiate $h_f$. At $h_f=0$ take both ratios zero. For $k\ca$ use $k\ca_\star+a_e$ and the analogous derivative. Make the same replacements for $\ccr,c_e$. Bound each error and each divided error independently by the four denominators in \eqref{hfn}.
+
+Here are implementation details in \fn{real/real.hpp}. Given a coefficient depending on $(D,q,q_o,q_i)$, evaluate its jet through second order along the input
+\[
+  \big((k\ca_\star+a_e)u,\ (k\ca_\star+a_e)v,\
+         \ca_\star\varepsilon_o+(a_e/h_f) f_o,\
+         \ca_\star\varepsilon_i+(a_e/h_f) f_i\big).
+\]
+Applied to $J_q$ this gives exactly $\ca\,\delta_k J_q$ from its averaged first variation and $\ca^2[J_q]_{2,k}$ from its averaged quadratic term with the usual second-order weighting. The jet along the analogous input with $\ccr$ gives the two kinetic terms in \eqref{exactB}. The last term there uses $k\ccr$ directly. For the radial operation encoded by pairs of values take the second entries of the errors as independent signed quantities bounded by the respective derivative allowances since $|\mult|\le1$. All nonlinear dependence in the coefficients of this jet on the four \emph{finite} changes still uses the same four segment parameters and the same averaging rule as before.
+
+The test is
+\begin{equation}
+      \mathcal P_R+.02(f_o^2+f_i^2)
+      \ \ge\ 2^{-13}(u^2+V^2+W_u^2+e_o^2+e_i^2+f_o^2+f_i^2).
+                                                               \label{seven}
+\end{equation}
+Indeed this suffices. For $n=j$ use the real interval at the corresponding end up through the first $A=k/4$. It lies in the region where the specified index is used, since $A>.1$ near $x=.26$ and $k/4<.052$. On this interval $|\gaA|\le1$ gives
+\[
+       \int e_j^2\dd\nu_r\ \ge\
+             E_j^2\int_0^{k/4}\frac{k^2\dd A}{A^2+k^2/16}
+                 =\pi k E_j^2.
+\]
+Thus $.02\int f_j^2\dd\nu_r<.0002\,k E_j^2$ for $E_j\ne0$, absorbed with a strict margin by the $e_j^2$ integral. The negative part of the lower bound is integrable including in $p\dd\ell$. Use the boundary sequence in Section~\ref{finishreal}, then monotone convergence for the nonnegative terms. Equation \eqref{morawetz} forces the five differences to vanish. This proves the uniqueness assertion given the matrix calculation.
+
+\subsection{Data for the comparison}
+Use the check with seven pivots in \fn{real/positive.cpp} for A. The columns are now physical and need no factor $b$ on assembly. The same $13$ coefficient tables as in the geometry test suffice, with the two new bulk rows of \fn{proof/rjets.py} taking error $6\cdot10^{-6}$ each at unit radial weight. Indeed the two omitted masses are below $5.12\cdot10^{-6}$ and $5.41\cdot10^{-6}$. The pivot threshold is $10^{-10}$ after subtraction of $2^{-13}$. The state allowances are $10^{-10}$ for $F,q,q_o,q_i,q_\rho$ and $10^{-9}$ for $D_\rho$. In particular the linear term in the Taylor enclosure for $F$ may be computed at the trial as before. Use the same panel and slab counts as in Section~\ref{realcert}.
+
+
+\pg{The common real test below A}
+For $d\le1/64$ use \fn{real/every.cpp}. In addition to the bounds in Section~\ref{slowproof}, require on real radii
+\begin{equation}
+                   |X B_r|/d<.04,\qquad |X J_r|/d<.03.        \label{realjetmass}
+\end{equation}
+The physical rows are computed by \fn{proof/jetsreal.py}, described below. The inputs to the test are justified as follows.
+
+Use the small-spin bounds on $F,w_t,q,q_j$ already given. As $|\pd_\rho F|,|\pd_\rho w_t|<.00060$, the real trial satisfies $|D_\rho|<.0012$ and $|q_\rho|<.0051$. From
+\[
+   \ccr_\star=-\gamma(1+bX^2)\frac{h}{h_0 S}\frac{X B_r}d,
+ \qquad (X B_r)_\rho=(X_\rho/X)X J_r ,
+\]
+use the bounds $.081\gamma,.15\gamma$ for $|\ccr_\star|,|\pd_\rho\ccr_\star|$. Indeed $|X_\rho/X|\le1$, $|\gamma_\rho|\le\gamma$, the remaining prefactor has modulus below $2.01$ and its logarithmic derivative is below $.004$. For the other row write
+\[
+ \ca_\star=\frac{q-q_n}{A}+\frac{r_m}{A}(q_n-q_m),\qquad
+ (\ca_\star)_\rho=\frac{q_\rho}A-\frac{z_\rho}A(q_i-q_o)-\gaA\ca_\star.
+\]
+Here the entries are trial quantities. We have $|\pd_X q|<.00160$ by the bounds on $X B_r,X B_w$ in Section~\ref{slowproof}. Since $|q_i-q_o|<.00185$, obtain $|\ca_\star|<.012$. For $x\ge.256$ use $(1-X)/A<1.94$, $(1-z)/A<3.3$. For $x\le.264$ use $X/A<3.56$, $z/A<2.4$. For example $A=h_0 X\sqrt{(1-X)(1-bX)}/(1+bX^2)$, $1-z=(1-X^2)/(1+bX^2)$. Also $|\ca_\star|<.13 A$ in the inner case and $<7A$ in the outer case by the divided differences of Section~\ref{slowproof}. For the latter include the part $.036\le x\le .264$ by $z/A^2\le 13$ there. For $\pd_\rho\ca_\star$ take $.030$ everywhere, using $|X_\rho|/A\le2.01\tanh\z$, $|z_\rho|/A\le4\tanh\z$. The bound $.012\tanh\z+|\ca_\star|$ also holds.
+
+For this test the first coordinate ranges directly over $256$ equal subintervals of $x$. Use $0\le y\le1$, $0\le d\le1/64$ with dyadic bisection in all three. The rounded input including each of the real-jet errors just described is used independently inside each box. On the first and last subintervals use the two charts for $(Z,U/4)$ over the full quadrant, keeping $d$ as an interval and using the third spatial symbol for the direction parameter with up to seven additional bisections. As before endpoint ratios refer to continuous limiting expressions or enclosing the full quarter circle. With the same secant range, gain and pivot test the result is $4408$ accepted boxes and minimum pivot lower bound exceeding $2.94\cdot10^{-6}$.
+
+
+\pg{Real radial masses}
+To verify \eqref{realjetmass}, operate separately in the three polynomial variables. Multiply the spin coefficients by the first $151$ terms, through degree $150$, of the series for $1/d$. For $r_s=\sqrt{1-s_s^2}$, $z_s=-s_s/(1+r_s)$ these are
+\[
+             \frac1{c_s}\left(\frac2{r_s}-1+
+                    \frac4{r_s}\sum_{k=1}^{150} z_s^k T_k(\varpi)\right).
+\]
+This follows by summing the geometric series. The scalar tail is below $10^{-44}$ by $|z_s|<.41$ and $c_s>10^{-11}$. On T just divide by $d_T$ since scaling the shape by $t_s$ gives the extra factor $\sqrt{t_s}$ in \eqref{realjetmass}. Use the panel matrix of Section~\ref{atlas} and the radial matrices for $2+X\pd_X$ and $(1+X\pd_X)(2+X\pd_X)$. On B multiply by $v^8$ in the radial variable, and on the rational grids multiply by
+\[
+                        u^8((1+u)/2)^{16}.
+\]
+This bounds the needed product on the real radius, since $(4-3u)(1+u)^2\ge4$ on $[0,1]$. Sum absolute values of the resulting coefficients on each panel. The maximum bounds the requested quantity. Higher powers of the same factors are output as diagnostics.
+
+Here are rounding details for this smaller test. All three matrices are made in Arb and checked on conversion to binary64, with error below $10^{-13}$ times the converted absolute entry plus $2^{-200}$. Use the signed ball magnitude for the exact input, with error at most $2\cdot10^{-12}$ times its modulus plus $5\cdot2^{-320}$. This follows from the two-limb rule in Section~\ref{certificate}. In addition to the ordinary three matrix products, form the positive majorant of their total mass by applying the same contractions with absolute values of the input and matrices. In the majorant increase the absolute matrix entries by $10^{-46}$ and the input moduli by $10^{-82}$, so all absolute conversion errors are below $10^{-13}$ times the increased entries. One can sum over the output indices first. Allow $2\cdot10^{-11}$ times this majorant and inflate the final mass including that allowance by $1+10^{-8}$, with a further $10^{-30}$ absolute allowance. Indeed each inner product has length below $400$, so the path in the three matrix products is below $2500$ rounded operations even counting both additions and multiplications. The positive mass sum has fewer than $5\cdot10^6$ summands per panel. Products with a subnormal intermediate may use an extra absolute allowance per operation of $2^{-1020}$. The $10^{-30}$ allowance covers spin truncation as well. For example for the latter use the already bounded row masses, and to bound underflow propagation use that a matrix entry of the spin multiplier is below $10^{12}$, an angular entry below $10^5$ and a radial entry below $10^{11}$, with input entries below $10^4$. The two checks on B give bounds $.02797,.00622$.
+

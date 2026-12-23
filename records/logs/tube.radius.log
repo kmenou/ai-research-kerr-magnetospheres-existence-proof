@@ -1,0 +1,4 @@
+bounds ['.014', '.032', '.009', '.065', '.07', '.0003', '.001'] 256 32
+8820 [278.8427003347181, 1.2138066558392557, 9.867830851704774, 0.06504372856139588, 0.027289189403266977, 0.011868307632782297]
+All root, evolution and derivative inequalities passed on the full spin range.
+Cauchy majorant radius > 1/2500, scaled increment < 1/5.

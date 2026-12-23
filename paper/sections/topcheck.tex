@@ -1,0 +1,90 @@
+\section{Verification on the highest finite interval}\label{topcheck}
+All file names in this section refer to the calculation for \eqref{topb}. The order in which the trial coefficients were found plays no role in the bound. As in the preceding construction the proof starts from dyadic numbers.
+
+\subsection{Spatial and spin residual}
+Use the mesh of Section~\ref{lastcert} for the first thirty angular intervals, followed by $[1/2,11/16]$, $[11/16,7/8]$, $[7/8,1]$. In order the angular degrees are
+\[
+\begin{split}
+&34,15,15,15,15,15,15,15,15,16,17,18,20,21,22,24,25,\\
+&26,27,29,30,31,33,34,35,36,38,39,40,42,45,50,54 .
+\end{split}
+\]
+Keep the endpoint constraints as before. There are $873$ angular rows and $288$ radial entries in each row, with $200$ bits after the binary point, and the spin indices are $0$ through $66$. Use $v=X^{1/8}$. The degree in the quotient operation for the numerator is bounded by $2766$ as checked in \fn{proof/continuum.py}. Use $.885$ in the common spatial alias bound. The fourteen mass coordinates, radial weights and quotient estimates of Section~\ref{lastcert} are unchanged. The angular lower endpoint in each of the three new panels still satisfies $l\ge r_d/2$. For the mesh proof take $b_-=.782,b_+=.885$. The largest $D_x$ of Section~\ref{meshproof} is below $.255$. In particular the radial weight $1.035$ suffices also on the full strip used for geometry.
+
+In the integral estimate of Section~\ref{meshproof} retain the exact angular interval and integrate the known weight in the label. On each spatial cell set $\kappa_x=b_-/(16a_x^2 R_x^2)$ and replace $r_d^2 Z_x^2$ by
+\[
+ \int_{l^2}^{r_d^2}\frac{\dd p}{1+\kappa_x p}
+       =\kappa_x^{-1}\log\left(1+
+               \frac{\kappa_x(r_d^2-l^2)}{1+\kappa_x l^2}\right).
+\]
+This follows from $p\dd\ell=\dd p$ and $A\le a_xR_x$ on that cell. It also applies for $l=0$. The remaining factors in the estimate are independent of the integration label. The same weight is used in the displacement estimate, which uses the center norm.
+
+For the spin ellipse replace the parameters in Section~\ref{lastcert} by
+\[
+         g_s=21/4,\qquad X_s=3(R_s+1/R_s)/32 .
+\]
+Use the same majorant $B_s$. Both $(g_s-1)X_s^2<1+g_s$ and $(g_s-1)X_s<1+g_s$ hold for all ellipse parameters in the survey up to $8$. The node envelope and its integration use $\tau=.077$, giving \eqref{topres} on success of the two tests in \fn{proof/continuum.py}.
+
+\subsection{Geometric bounds}
+For the nine rows merge the first fourteen panels as before, giving twenty in total. For the affine enclosures keep the reserve per entry for all spin degrees $12$ and up at $2\cdot10^{-9}$ on the first four and $3\cdot10^{-7}$ on the remaining five. Use radial weight $1.035$ on all these rows and on the extra rows of Section~\ref{topspin}. Check the real-spin bound $80$ on $F_p$. At spin weight $1.04$ the two unmultiplied bulk rows are bounded by $600$ and the values and spin derivatives for the six specified columns by $24$. Here the derivative bound uses $k^2$ times the weight at degree $k$.
+
+The tests are implemented in \fn{geometry/check.cpp} as in Section~\ref{certificate}. The straight strip tests use Section~\ref{top}, with $D_c>.36$, $|1-w_t|<1.26$, $|\sigma|>.965$, $q_o^2 S_o>.375$ and $.76<(4O/w_o)^2<1.35$. For the residual prefactor take the following values of $C_r$ for the eight parts in $x$ of Section~\ref{lastcert}, using the original numbering of the angular panels before merging.
+\begin{center}\small
+\begin{tabular}{crrrrrrrr}
+\toprule
+Panel, zero based &1&2&3&4&5&6&7&8\\\midrule
+$0$--$28$&75&135&260&630&1700&4500&9000&12000\\
+$29$&51&75&160&320&850&2100&5000&8000\\
+$30$&16&25&45&85&165&280&460&590\\
+$31$&8&10&12&17&23&35&50&62\\
+$32$&5&5&5&6&7&9&11&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the constants and the two curves of Section~\ref{top} in the contour tests.
+
+\pg{Displacement}
+To obtain \eqref{toptransport}, take $\tau=.051$ before displacement, keeping the mesh at $.077$ and the norm at the central spin. Keep the spin ellipse of parameter $1.002$ for this step. For $n_s\le128$ and $R_s\ge3$ the interpolation costs in Section~\ref{spinres} are still below two. By the bounds in Section~\ref{topspin},
+\[
+ |\pd_b\log v_r|<1.13,\quad
+ |\pd_b\log(1-v_r)|<9,\quad
+ |\pd_b\Theta|\le10\sqrt{v_+},\quad
+                       D_x>.058\sqrt{v_+}.
+\]
+Use $|1-X_r|\le1.01$, $|v_r|\le1.001$ and the metric identities, as in Section~\ref{lastcert}. Hence the extra angle is below $.001D_x$. For the lower bounds used for the radial factors a reduction by $.9999$ again suffices. In the prefactor of \eqref{dctlift} the changes in $D_c,\sigma,\rho$ are below $.0007,.0002,.00002$. Use $|\delta X_r|\le7\cdot10^{-7}$, the changes in the trace rows of Section~\ref{topspin}, $|1-bX_r|>.112$, $|\rho|\ge1$, $|w_t|>.21$ and the two lower bounds before the table. The resulting loss is less than a factor $1.02$. Five times \eqref{topres} suffices, including the transport of $\al$.
+
+\subsection{Integration}
+Use the proof of Section~\ref{hbench} with $D_c>.36$. Replace $3.25,1.68,.625$ in its bound on $|\delta D_c|$ by $3.77,2.24,.885$. On the angular ellipse take $(d_1,d_2,d_3)=(.018,.018,0)$. On the spin ellipse of parameter $1.04$ take $(.040,0,.003)$. Indeed $|b_{s_c}|<.067$ there and the displacement is at most $.040$, with the four trace tests in \fn{proof/enclose.py} using $.003,.885$. The changes in $D_c$ are below $.319,.348$ respectively. Thus $10^6$ on the integrand is sufficient, using
+\[
+  \tfrac34(1.018)^3\cdot2.28\cdot 2.21^3\cdot1.888^2/.012^2 <10^6.
+\]
+The same bound on the axial coefficient follows from the three axial mass tests and $|b|<.888$. Use $2520$ nodes in the spin variable, keeping $76$ low coefficients for the differentiated interpolation. Retain $10^{-33}$ for the angular quadrature budget. For $\kappa,\mathcal P,\pd_{s_c}\mathcal P$ use the tests of Section~\ref{hbench} on $2048$ equal cells with \eqref{topmove}. The derivative of the trial wall observable printed by \fn{proof/critical.py} is only a diagnostic.
+
+\subsection{Identifying the common branch}
+Use $b=157/200$ in \fn{proof/contact.py}. The spin coordinates in the earlier and new trials are
+\[
+            (625b-445)/(89-53b),\qquad (400b-336)/(63-51b).
+\]
+Take the common refinement of the two angular partitions. On each subinterval apply the affine Chebyshev restriction recurrence of Section~\ref{lastcert}. Compare the four end rows and $V_r,W_r,B_r$ after multiplication of these last three by $v^{16},v^{16},v^8$ respectively. Take absolute coefficient sums with radial weights $1.025^k$. It suffices that each of the seven differences be below $10^{-15}$. Then the differences of the two real trial functions $D,q$ are below $10^{-12}$ by the definitions and the lower bounds on $F,S$ in both calculations. The axial logarithm cancels before comparison. Adding the exact corrections by \eqref{toplim} and the preceding estimates keeps both distances below $10^{-10}$. All conditions for comparison in Section~\ref{thirdreal} hold by the respective regularity and end estimates, with available radius $.015$. This identifies the two solutions first in a neighborhood by continuity, then on the entire overlap by analyticity.
+
+\subsection{Results of the finite checks}
+At $n_s=70$, $R_s=8$, the Lebesgue factor is below $3.758$ and the absolute spin tail before interpolation below $2.373\cdot10^{-41}$. At $.077$ the integrated bound is below $1.369\cdot10^{-28}$ and the weighted supremum below $3.389\cdot10^{-19}$. The largest individual contributions are from angular panels $31$ and $0$, respectively. All seven comparison errors at the overlap are below $8.169\cdot10^{-21}$.
+
+The tests of $\kappa,\mathcal P,\pd_{s_c}\mathcal P$ just described give, with the allowances \eqref{topmove} included,
+\[
+\begin{aligned}
+ .8578&<\mathcal P<.9182,\qquad -.0349<\pd_{s_c}\mathcal P<-.0257,\\
+ .0111&<\pd_{s_c}(12\power/\pi)<.0336,\qquad -.317<\kappa<-.157.
+\end{aligned}
+\]
+In particular $\mathcal P$ decreases and $\power$ increases strictly on \eqref{topb}.
+
+In each of the four geometry checks partition $[-1,1]$ into $32$ equal closed subintervals and include all twenty merged panels in every subinterval. The numbers of accepted boxes are
+\[
+   \begin{array}{c|rrrr}
+   \text{mode}&0&2&1&-1\\\hline
+   \text{accepted}&664187&53607&1588247&2076411 .
+   \end{array}
+\]
+The smallest reported pivot lower bound in the Hermitian test exceeds $3.86\cdot10^{-9}$. In the separate real comparison below, again in $32$ equal subintervals, the number accepted is $135022$ and the corresponding minimum exceeds $8.81\cdot10^{-7}$. These are diagnostics from the interval tests. The proof uses positivity in every box.
+

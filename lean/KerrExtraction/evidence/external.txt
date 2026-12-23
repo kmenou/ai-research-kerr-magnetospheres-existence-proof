@@ -1,0 +1,15 @@
+Build completed successfully (2633 jobs).
+{"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b", "version": "4.24.0"}}
+Export SHA256  e32662f22c1a9d6153bacd8f852206ede95c300fad9b1482d17fa525a4ed4ec7
+All declarations  45045 [('axiom', 3), ('ctors', 942), ('def', 8642), ('opaque', 38), ('quot', 4), ('recs', 854), ('thm', 33710), ('types', 852)]
+Project roots  1999 [('ctors', 26), ('def', 363), ('recs', 26), ('thm', 1558), ('types', 26)]
+Axioms  ['Classical.choice', 'Quot.sound', 'propext']
+PASS    All project declarations present in the export
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 45045 declarations with no errors
+PASS    External type check

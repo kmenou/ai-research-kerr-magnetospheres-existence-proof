@@ -1,0 +1,51 @@
+
+\section{The joint outgoing and polar limit}\label{slowjoint}
+Here is a useful transfer from a weighted end estimate to the bounds of a real comparison problem. We can apply it to every fixed positive subextremal spin in the construction, including all four earlier intervals. Constants in this section may depend on the chosen spin. Put $X_o=1/r$, comparable to $x=\exp(-\xi)$ at this end. We claim
+\begin{align}
+ |q-q_o| &\le C_1\min(p,x^2),\notag\\
+ |D-D_o|+|C| &\le C_1 x^2\left(1+\left|\log(p+x^2)\right|\right),
+                                                          \label{outcorner}
+\end{align}
+on the real line near this end. These estimates also hold with any fixed number of Euler derivatives in $X_o$, changing the constant. Here $D_o$ is reconstructed from $q_o$ and the zero wall value. The first bound is stronger than the separate boundedness at positive labels and the polar bound.
+
+\begin{proof}
+Work on disks of fixed sufficiently small radius about large real centers, writing $x$ for its value at the center. Use smaller disks as needed. By Section~\ref{polar} we have $q-1/2,q_j-1/2=O(p)$ uniformly. The end estimates for each interval give
+\begin{equation}
+                  p(|q-q_o|+|C|)=O(x^2).                    \label{pweighted}
+\end{equation}
+For the first three constructions use \eqref{smalldisk}, its variant in the second interval, and \eqref{thirdstrong}. For the fourth use \eqref{lowstrong}. In Section~\ref{slowfield} the area estimate for $J_j^o$ and $y|w|$ gives the same order throughout $|\z-R_c|\le.008$, by the Cauchy estimate on radius $.036$ with $A_c$ comparable to $|\al|$. Only a fixed positive $d$ is needed. Use \eqref{referenceend} for the reference parts, and on the complementary labels $p=O(x^2)$ use the boundedness of all the indicated quantities. Cauchy's inequality gives \eqref{pweighted} also for a first radial derivative.
+
+To gain the missing factor of $p$ use \eqref{presscap}, with $|\al|\asymp x$, $\be,\be',z=O(x^2)$. At a running label $u\le p$ the neutral part of $\Gamma_0^*$ costs $O(u x^2)$, by $N(q)=O(u^2)$ and the explicit $u$ in front of $B_1$. The load row in \eqref{signed} has no zeroth component. For the quadratic and radial terms we have
+\[
+  |C|+|C'|=O(\min(1,x^2/u)),\qquad
+       u(x^2+u)\min(1,x^2/u)\le 2u x^2 .
+\]
+In detail, the kinetic term is $u(\al^2R_0+(bu/16)R_1)C^2/2$. Its $D$ partial uses bounded derivatives of $R_j$ and $C_D$. The term $\sqrt u\,\Gamma_2^*$ is the corresponding linear expression in $C$ with the same prefactor. Its radial derivative uses bounded $R_j'$ on the smaller disks. Thus the two right-hand entries before averaging are $O(u x^2)$. The averaging preserves the bound $O(p x^2)$.
+
+In $\Gamma_1^*$ set the bulk slope equal to $q_o$, leaving the other data fixed. The neutral term is $O(p x^2)$ by $N'(q_o)=O(p)$, and the kinetic term has the same bound. In the load term use
+$\mu^2-\la^2 q_o^2=z(-O+z/4)=O(x^2)$.
+Now compare to the actual slope by a divided difference on the complex line segment. For $p$ sufficiently small and $p\ge K_1 x^2$ the derivative divided by $bp$ is
+\[
+                 -\mu^2/q^3 + O(x^2/(bp))+O(x^2+p).
+\]
+Indeed the first term is the derivative of the load term, the second comes from the neutral term, and the third from the kinetic term. The first is uniformly near $-1/2$ since $O$, the rescaled rotation, tends to $1/4$. Taking $K_1$ large at this spin gives a divided difference of modulus at least $bp/4$ before division. This proves $|q-q_o|=O(x^2)$ on these intermediate labels. For $p<K_1 x^2$ the bound follows from $O(p)$, and at labels separated from zero use \eqref{pweighted}.
+
+Integrating the minimum against $\dd u/u$ from the wall gives the second bound for $D-D_o$. Cauchy's inequality on smaller disks and $\be'=O(x^2)$ give the claim for $C$ and the derivatives. At infinity $\pd_{\log X_o}$ is a bounded analytic multiple of $\pd_\z$.
+\end{proof}
+
+\subsection{Chart regularity and identification at small spin}
+In particular $|p_{X_o}|/p=O(x(1+|\log x|))$ by $p_\z|_t=-p C/q$. With the retarded time and outgoing azimuth the additional coefficient in $\dd r\wedge\dd t$ is
+\[
+           \frac{R}{(r^2-2r+a^2)w_t}
+                    \big(L(q_o-q)-\Omh z\big).
+\]
+It is $O(x^2)$ uniformly, so the corresponding coefficient in $\dd X_o\wedge\dd t$ is bounded. In regular transverse coordinates $\dd t$ vanishes at the pole and the coefficient involving $p_{X_o}\dd\phi_{\rm out}$ tends to zero there. Also $p_t$ has joint limit $1/F_o(0)$ by \eqref{outcorner} and $q-1/2=O(p)$. Thus the two-form has a joint continuous limit at the outgoing pole in these coordinates. In the magnetic invariant this gives
+\[
+        \lim_{\substack{r\to\infty\\p\to0}}
+                   \frac{R^2}{2}\F_{ab}\F^{ab}
+                            =\frac{1}{F_o(0)^2}.
+\]
+For the last identity use the outer factorization in Section~\ref{physical}, in which the final term is $O(p)$ by the first bound of \eqref{outcorner}. This statement about the outgoing pole does not concern the extremal horizon pole.
+
+
+

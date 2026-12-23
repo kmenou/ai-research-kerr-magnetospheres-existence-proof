@@ -1,0 +1,131 @@
+\section{Third-interval checks}\label{lastcert}
+
+\subsection{Spatial and spin enclosures}
+We describe the changes to Sections~\ref{atlas}--\ref{events} and \ref{hcheck}. Use \eqref{lastb}. Split the last angular panel into $[1/2,13/16]$ of degree $61$ and $[13/16,1]$ of degree $68$ in $y$. Keep the same endpoint constraints. Thus there are $849$ rows and $282$ radial entries in each row. Keep $208$ bits after the binary point. Use spin indices $0$ through $66$. One can discard the construction of the data and start from the dyadic integers.
+
+Use $.788$ in the common spatial alias bound. Keep the first two masses $Q_0,Q_1$ of Section~\ref{spinres}. For the next twelve use the polynomial for $Q_1$ multiplied by
+\[
+           v^{3+3m}(1-v)^j,\qquad 0\le m\le 2,\quad 0\le j\le3,
+                 \qquad i=2+4m+j .
+\]
+The alias cost is still below two by $1.0165^{12}<2$. Divide out the lower bounds on these extra factors for $Q_*$, at each point taking the least of the available bounds. Use the radial weights
+\[
+    1.009,\ 1.012,\ 1.015,\ 1.016,\ \ldots,\ 1.027,\ 1.030,\ 1.033
+\]
+with steps $.001$ from $1.015$ through $1.027$. The positive sums for the masses are shorter than the previous length limits. For the angular width bound the lower endpoint $l$ of either new panel is at least $r_d/2$, so the same bound for $Z$ using $r_d/2$ applies. Set $b_-=.622,\ b_+=.788$ in the radial mesh.
+
+For the spin ellipse majorant use
+\[
+       g_s=89/36,\quad X_s=(R_s+1/R_s)/10,\qquad
+           B_s=\frac{g_s(1+X_s)}{1+g_s+(g_s-1)X_s}.
+\]
+Indeed for $w=\varpi/5$ take $|w|\le X_s$. On its circle the squared modulus of $g_s(1+w)/(1+g_s+(g_s-1)w)$ increases with $\cos\arg w$ since $(g_s-1)X_s^2<1+g_s$. The degree bound for the quotient operation remains $2712$.
+
+\pg{Geometry}
+For the nine affine rows merge the first fourteen panels as before, giving nineteen in total. The spin tail checks and reserves from degree $12$ are unchanged. The real-spin bound on the mass for $F_p$ is $10$. Use radial weight $17/16$ for the unmultiplied end rows and $V_r,W_r$, and $1.035$ for the further bulk rows of Section~\ref{upder}. At spin weight $1.08$ check bounds $200$ for the two unmultiplied bulk rows and $10$ for both the value and the spin derivative in the bounds of that section.
+
+The straight strip tests are those in Section~\ref{beyond} with $D_c>.472$, $|1-w_t|<.97$, $|\sigma|>.965$ and $.83<(4O/w_o)^2<1.30$. For the residual prefactor use the following $C_r$ in order of increasing $x$. Break at $2^{-7},2^{-6},\ldots,2^{-1}$. These are grid points of \fn{measure.py}. As in Section~\ref{hcheck}, an interval covering a cut uses the earlier bound.
+\begin{center}
+\begin{tabular}{crrrrrrrr}
+\toprule
+Panel, zero based &1&2&3&4&5&6&7&8\\\midrule
+$0$--$28$&30&38&64&128&300&690&1300&1650\\
+$29$&24&30&46&86&186&390&710&880\\
+$30$&10&12&16&26&48&86&134&164\\
+$31$&4&4&4&4&5&6&7&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the deforming contours use the constants in Section~\ref{beyond}. In particular the last joint estimate of mode $1$ uses $25.99<5.1^2$. The actual real comparison has its own choice of multiplier and tables.
+
+\pg{Transport of the residual}
+Use the argument of Section~\ref{spinres} for $|\delta|\le10^{-6}$, keeping the weights of the norms at the central real spin. The spin displacement ellipse has parameter $1.002$, so both growth costs are below two for $n_s\le128,\ R_s\ge4$. For the metric displacement $|\delta b|\le10^{-7}$, restrict to $|\im\z|\le.048$. The formulas give
+\[
+ \left|\pd_b\log v\right|<.6,\qquad
+ \left|\pd_b\log(1-v)\right|<4.9,\qquad
+ \left|\pd_b\Theta\right|<5\sqrt{v_+}.
+\]
+Use $|1-X|\le1.01$, $\sum_{j=0}^7|v|^j\le8.02$ and $\pd_b\log X=(1-X)/(1-b)$. The estimates for the vanishing factors use continuation of the ratios. The change in angle is below $.001D_x$ by $D_x>.077\sqrt{v_+}$. Use $.9999$ for the reductions of the lower bounds of Section~\ref{spinres}, allowing even twelve factors. Also $|\al_\delta/\al|\le1.0001$.
+
+Here $|\delta X|\le5\cdot10^{-7}$ and $|\delta F|,|\delta w_t|\le2.5\cdot10^{-5}$ by the argument of Section~\ref{upder}. In \eqref{dctlift} the changes of $D_c,\sigma,\rho$ are below $.00025,.0001,.00002$. Use $|1-bX|>.21$, $|\rho|\ge1$, $|w_t|>.29$, $|\sigma|>.965$ and $D_c>.472$ at the center. Thus the loss in the prefactor is below a factor $1.02$. Five times the real-spin bounds at $.077$ suffice for the displaced residual in Section~\ref{upder}.
+
+
+
+\subsection{Integral and contact}
+Use the integration proof of Section~\ref{hbench} with $D_c>.472$ at the real argument. The angular test now uses $(d_1,d_2,d_3)=(.024,.024,0)$. For the spin ellipse use parameter $1.08$, with displacement less than $.077$. Since $b_\varpi=32040/(625+53\varpi)^2$ has modulus less than $.10$ here, one can take $(.048,0,.008)$ by the four trace tests. The latter tests can even use $.012$ for the cost multiplying the full mass of a trace row. Keep $s,t_0,v$ in that proof and replace $3.25,1.68,.625$ in the change in $D_c$ by $3.576,1.96,.788$. This gives changes below $.357,.366$ respectively. The integrand has modulus at most
+\[
+       \frac34(1.024)^3\cdot 2.009\cdot 2.156^3
+                    \cdot 1.796^2/.106^2<4700.
+\]
+On the spin ellipse use the same mass test on the three axial entries as before, with $|b|<.796$ so the bound $5000$ again suffices. Use $1280$ nodes in the spin variable. The angular quadrature budget is still $10^{-33}$. In \fn{critical.py} keep orders zero and one of $\mathcal P$ and order zero of $\kappa$. The axial and power errors and the two errors on $W$ are those of \eqref{thirdmove}. Use $2048$ equal spin intervals with the same polynomial tests as in Section~\ref{hbench}. The wall check uses the angular sums at $Y=1$, then ordinary powers for the trace rows before rational combination.
+
+For the contact with \eqref{further}, use $b=5/8$ which is $\varpi=-145/149$ in \eqref{lastb}. Take \fn{link.py} in the second calculation and \fn{contact.py} in the third, with common datum \fn{data/H625.json}. Restrict each column of the unsplit comparison polynomial to each new panel using $T_{j+1}(z)=2zT_j(z)-T_{j-1}(z)$ for $z$ affine in $Y$. The recurrence is applied to polynomials, enclosing all coefficients. Compare angular slopes using the physical $y$ in each panel. The nine tests of Section~\ref{hcontact} and the real comparison of the second interval give the identification, first near $b=5/8$ and then on the common domain by analyticity. The real zeros of the light-surface function stay simple on this overlap.
+
+
+In this pair of runs the threshold in the two comparison programs is $10^{-20}$. Even allowing $10^{-16}$ in the transformed state after summing the mismatch, the comparison radius has ample slack.
+
+\subsection{The equatorial transition}\label{wallnumber}
+Put $\varpi_0=3941/4096$. From the checks of $W$ at $.96227718579033355\pm5\cdot10^{-15}$, and strict decrease on the third interval, the unique zero $a_{\rm w}$ satisfies
+\begin{equation}
+       .9927176022942068<a_{\rm w}<.9927176022942071 .       \label{awnumerical}
+\end{equation}
+Thus $\varpi>\varpi_0$ at the event. By \eqref{thirdhem} and \eqref{upR}, at this spin every interior label rotates more slowly than $\Omh/2$, and from there to the end of the interval the equator joins them as soon as $a>a_{\rm w}$. At spins just below $a_{\rm w}$ precisely one band adjoining the equator still rotates faster.
+
+Define $\power^{\rm fast}$ by integrating the northern power over this band, and write $p_z$ for its lower flux label. If $\delta=a_{\rm w}-a\downarrow0$ then
+\begin{equation}
+\begin{aligned}
+   1-p_z&=C_{\rm w}\sqrt{\delta}+O(\delta^{3/2}),
+             &4.27509&<C_{\rm w}<4.27641,\\
+   \power^{\rm fast}&=D_{\rm w}\sqrt{\delta}+O(\delta^{3/2}),
+             &1.22413&<D_{\rm w}<1.22451 .
+\end{aligned}                                                     \label{lastpower}
+\end{equation}
+Put $R_{\rm w}=\lim_{p\to1}\pd_p L_{a_{\rm w}}/(1-p)$. The estimate of Section~\ref{eventprecision} implemented in \fn{proof/onset.py} gives
+\[
+  .20120559513<R_{\rm w}<.20120559521,\qquad
+  -1.840<W_a(a_{\rm w})<-1.838.
+\]
+By angular reflection $L$ is analytic and even in $1-p$ near the wall, jointly analytic with spin by the same construction with a spin parameter. The derivative with respect to $(1-p)^2$ at the event is $-R_{\rm w}/2$. The analytic implicit function theorem now gives the first expansion with
+\[
+ C_{\rm w}=\sqrt{-2 W_a/R_{\rm w}},\qquad
+ D_{\rm w}=\frac{\pi\Omh^2}{2q_o(1)} C_{\rm w}
+                 \quad\text{at }a=a_{\rm w}.
+\]
+For the second expansion use evenness of both loads and $q_o=q_i$ at the event, so the integrated density is its event value times the width with error $O(\delta^{3/2})$. The intervals in \eqref{lastpower} use the unrounded bounds from the same program.
+
+
+\subsection{Verification record at the highest spins}
+The SHA-256 digest of the third input is
+\begin{center}
+\fn{49629cf8f328873818f9ce63fa6b8ec5}\\[-2pt]
+\fn{f874495cb45466218715334e741353e4}.
+\end{center}
+The counts have the meanings in Section~\ref{replay}.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Calculation & Spin intervals & Box calls & Accepted tests\\
+\midrule
+Straight strip & 32 & 567\,624 & 303\,268\\
+Real invariants and roots & 32 & 59\,714 & 49\,313\\
+Two contours & 32 & 2\,788\,188 & 1\,433\,006\\
+Hermitian form & 32 & 4\,612\,166 & 2\,344\,995\\
+Real comparison & 32 & 238\,392 & 138\,924\\
+\bottomrule
+\end{tabular}
+\end{center}
+The smallest pivot lower endpoints reported in the last two rows exceed $3.31\cdot10^{-8}$ and $2.31\cdot10^{-7}$. The same $k_b$ convention applies, with $k_b=1$ only on panel $31$ counting from zero. With $n_s=72$, $R_s=8$ the bounds are $L<3.780$, $M_s<3.165\cdot10^{23}$ and $3.283\cdot10^{-41}$ for the first tail. At $.077$ the bounds in the order of \eqref{resid} are below $6.170\cdot10^{-30}$ and $2.277\cdot10^{-19}$.
+
+The observable checks after the allowances of \eqref{thirdmove} give
+\begin{align*}
+ .9152&<\mathcal P<.9880,&
+ -.0372&<\pd_\varpi\mathcal P<-.0342,\\
+ .0345&<\pd_\varpi(b\mathcal P)<.0755,&
+ -.163&<\kappa<-.0627,\\
+ -.0103&<\pd_\varpi W<-.0068 .
+\end{align*}
+In particular the northern luminosity is increasing even though both $\mathcal P$ and the equatorial rotation ratio decrease. At $b=89/113$ the endpoint test gives
+\[
+ .1887302922636570425698<\power<.1887302922636570425699 .
+\]
+

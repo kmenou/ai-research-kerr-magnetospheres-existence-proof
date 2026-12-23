@@ -1,0 +1,53 @@
+\section{Rotation on the last band}\label{highangle}
+Use $p_c=2^{-44}$ and write $d_j=(q_j-1/2)/p$ as in Section~\ref{thirdcap}. Here the computed polar derivative satisfies $\kappa<-.30$.
+
+\subsection{Uniform estimates up to the pole}
+With $M=2.6\cdot10^{-13}$ we have on $S_{.047}$ up to $p_c$
+\begin{equation}
+ m(p)\le\min(200000p,750p+M p^{1/8}),\qquad
+                 m(p)^2/p\le1125000p+10^{-8}.            \label{highrough}
+\end{equation}
+Here $m$ is as in \eqref{roughcap}. The second member of the minimum follows from the trial and gives $m(p_c)<4.27\cdot10^{-11}$. For the first, in the argument for \eqref{roughcap} take $\gamma^2$ as unit. Allow $40m^2+42p$ for the zeroth component by $|(1/S)_D|\le6.18$, $|(B_1)_D|\le15$ and $42\cdot.202^2/2+11\cdot.202\cdot.436<2$ on the extra terms. For the radial terms allow $145p$ by $|R_j C|<2.23$, first derivative bound $60$, and the oddness estimate when $|\chi|>30$. Use radius $.04$ on the trial and two radii $.00024$ on the change, within $.14(.05125-.047)$. Use $56p$ for the frozen left side by $|z(1-z)|/A^2\le75$, $|(B_1)_q|\le13$, $|(R_j)_q|\le23$. During slope restoration the distance to the trial in the five state entries is less than $10^{-9}$ in sum, using $|u|\le8M$, $y\le2^{-22}$ on the radial derivative of the potential change, and the bound just obtained on $m(p_c)$. Thus $20000$ for the second partials of the slope entry gives an error below $7\cdot10^{-5}m$. The two roots and maximum principle give
+\[
+ m(p)\le479(270p+40m(p)^2+7\cdot10^{-5}m(p)).
+\]
+This proves the first member. Use it below $10^{-19}$ and the second above for the square estimate.
+
+\pg{Outer trace}
+For $x_o=\exp(-\xi)/e\le10^{-6}$ use the metric bounds of Section~\ref{thirdcap} and
+\[
+           |F-F_o|\le220 x_o^2+2\cdot10^{-11}.
+\]
+Indeed integrate the trial bound on $C$ and allow $8M$ on the potential at each end of the difference. The actual outer root satisfies
+\[
+        .018p<A^2<.123p,\qquad .06 y<x_o<.18 y
+\]
+by $.335<S<2.05$, \eqref{highrough} and the root relation, with positive sign of $\K$ at $x_o=10^{-6}$. Hold this radius fixed at all smaller labels. Then $|C|<6\cdot10^{-11}$, $|C'|<3.1\cdot10^{-9}$ by radius $.04$ on the trial and on the error in the potential. The pressure estimate for $H_{\rm a}$ preceding \eqref{outeracc} uses $40 m(p_s)^2/p_s$ for the neutral term at integration label $p_s$. We have $|(B_1)_D|<300p_s$ by the expression for $B_1$. In the radial terms use $bp_s/(16A^2)<3.3$, $|R_j'|<400$, $|\chi|\le1.01$ and $|C_D|\le12p_s A^2$. This gives $|H_{\rm a}|<10^{-5}$. The square-root identity there now gives
+\[
+                         |d_o(p)-f_o/4|<10^{-4}.
+\]
+In fact $|1-h|\le p^2$ gives error below $10^{-5}$ in the contribution $(1-ad)F/4$, and $2r/R\le4.1x_o$ gives error below $2\cdot10^{-6}$ in $ad F/4$. Also $|F_o-f_o|<3\cdot10^{-10}$ by integration of the second member in \eqref{highrough}.
+
+\pg{Inner trace}
+In the horizon equation in the proof of \eqref{dicost} use $s_0\ge1/70$ and $\Lambda_0<75$. For $|\z|\le.04$ the regular part of the potential differs from its polar limit by at most $750p+8M p^{1/8}$ by integration. Thus
+\[
+ |F_i-f_i|<2\cdot10^{-10},\qquad
+ |q''(0,p)|,\ |C_1-C_a'(0)|<5.4\cdot10^{-8}
+\]
+by Cauchy and $|\be''(0)t_i|\le p$. On the circle $|C/\al|<7.31$, $|R_1 C/\al|<81$, so $|C_1/s_0|<7.31$ and the latter product has second derivative at zero bounded by $102000$. The error in replacing $N'(q_i)/(p S_i)$ by $4d_i(p)/f_i$ is below $.007$ since $|S_i-2f_i|<4.2\cdot10^{-10}$, $S_i,2f_i>.335$, $|d_i|\le200000$ and the Taylor error in $N'$ is at most $26m(p)^2$. The next four terms have combined error below $.0002$ from their leading values of Section~\ref{capfront}, the $q''$ term costing at most $.943\cdot.251\cdot5.4\cdot10^{-8}\cdot70^2/.999$. The radial average has error below $10^{-5}$ by $|R_0-2|<10^{-8}$ at these labels. The zeroth entry is below $10^{-5}$ by the neutral estimate just used, the same static bound and $|C_D/\al|\le5p$. Multiplication by $f_i/4<.26$ gives
+\[
+                   |d_i(p)-d_i(0)|<.003 .
+\]
+By the identity in Section~\ref{thirdcap}, $L_a(p)/p<-.298$ for $0<p\le p_c$.
+
+\subsection{All remaining labels}
+In the trial the tests in \fn{proof/hemisphere.py} require
+\begin{align}
+  g_\star(-1)&<
+   \begin{cases}-.22 & 2^{-44}\le p\le2^{-30},\\
+                 -.001 & 2^{-30}\le p\le1,\end{cases}\notag\\
+  \pd_{s_c}g_\star(s_c)&<-.00001\qquad (-1\le s_c\le1,\quad 2^{-44}\le p\le1).
+ \label{highhem}
+\end{align}
+Use the same formulas as in Section~\ref{uphemi}, through the last right endpoint, and $96$ equal spin subintervals for the derivative. The error in $L_a/p$ is less than $3\cdot10^{-13}p^{-7/8}$ by the quotient of positive slopes and \eqref{highlim}. This costs below $.117$ on the first part and $.000024$ on the second. This completes the proof of $\Om<\Omh/2$ at every positive label throughout \eqref{highb}.
+

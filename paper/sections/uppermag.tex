@@ -1,0 +1,112 @@
+\section{Magnetic dominance at the upper spins}\label{thirdmag}
+On \eqref{lastb} put $M=5.1\cdot10^{-15}$, and let $X$ denote the limiting difference in \eqref{thirdlim}. We give the proof allowing for the reduced horizon scale and for this larger $M$.
+
+\subsection{The inner end and ordinary radii}
+The changes of $S,C$ are bounded by $70M,1100M$ on the real line using Cauchy with radius $.008$. On $.01\le\z\le-\log(e/204)$ one has $A>.0005$ and the change in the numerator of \eqref{mag} is less than $5000 M$. For $0\le\z\le.01$ the inner factorization in Section~\ref{physical} has $(1-z)/\al^2<23$, and on $|\z|=.03$ we have $|\al|\ge.052|\z|$. The change in $(q-q_i)/\al^2$ is therefore below $9\cdot10^5 M$, and its reference modulus below $1.2\cdot10^6$ by the same parity argument. The change in $C/\al$ is below $6\cdot10^6 M$ by using the same circle and an additional Cauchy estimate on radius $.008$. Thus $\mathfrak m>.29$ on this part by the real check $\mathfrak m_\star>.30$.
+
+\subsection{The outer end}
+For $0<\tilde x=x/e\le1/204$ we prove
+\begin{equation}
+              p|\Delta_X|\le .018 A^2,\qquad
+          p|\nabla_* C|\le .0015 A^2 ,                         \label{thirdstrong}
+\end{equation}
+where $\nabla_*$ denotes the change from the trial. If $\tilde x>y/500$ use the direct bounds and $A\ge1.95\tilde x$.
+
+Use the exact gradient difference of Section~\ref{physical}. In \eqref{improvedR} take $50000$ as the first coefficient. In addition, for $\tilde x\le1/204$ we have
+\begin{equation}
+      |\Phi_0|,|\Phi_2|\le(2+50000\nu^2)M .                  \label{thirdphi}
+\end{equation}
+For these estimates, average the derivative evaluated on the segment from the trial. In the $\al^2/(bp)$ part use $|N|\le2.5 y^{1/4}$, $|N'|\le9 y^{1/4}$, $|N''|\le8.5$ and the $1/S$ derivative bounds of Section~\ref{beyond}. The neutral terms cost at most $3000M y^{1/4}$ in sum before division. The $pB_1$ term costs less than $7500M y^{1/4}$ using $2\cdot311\cdot12$, and the kinetic terms less than $300M y^{1/4}$ using $|\omega_c|\le .0014 y^{1/4}$ and $|\omega_D|,|\omega_{DD}|\le 5.6 y A^2,16 y A^2$ respectively. In the other bracket use the estimates of Section~\ref{upinfty}. Each $\nu^2M$ term of the load row gains $y^{1/4}$ from the slopes. For the kinetic terms keep $|\omega_c|\le14.01yA^2+|w|$ with the derivative bounds just given. The cost is at most $9000\nu^2 y^{1/4}M+10^{-6}k_X^o$. The source is covered by the remaining allowance by \eqref{resid}. For \eqref{thirdphi} use the bound following \eqref{thirdflux} also off the exterior, with the contribution of the source bounded by $\nu^2 M$.
+
+In the test with $Q_c$ from Section~\ref{physical} use the Hardy constant $3.6$, $d_0>.048$ and $d_2>.054$. This gives $.0035 I^2-4.4 I_{\rm tr}^2$ before the cutoff derivative terms. Indeed $.048(1-1.1\cdot2.76/3.6)>.0035$, $.069\cdot.054>.0035$ and $11\cdot2.76\cdot.51/3.6<4.4$. The transition costs still apply. Consequently
+\[
+ .0035 I^2\le4.2\cdot10^{15} M^2+
+             (2\cdot10^6 M+2\cdot10^{-6} I)(6 I+3\cdot10^8 M).
+\]
+We can again take $I_0=6\cdot10^9 M$.
+
+\pg{Area estimates for the pressure}
+Write $x_c=\exp(-R_c)/e\le y/500$, $A_c=\al(R_c)$. We prove \eqref{thirdstrong} also on $|\z-R_c|\le.008$, with $A_c$ on the right. Take area measure on the disk $D_c$ of radius $.045$ about $R_c$. For $450 x_c\le y_s\le1$ one has $K_c=1$ there. Integrating the preceding energy estimate across the curves $|t_c|\le.048$ gives
+\[
+ \|(\Delta_X,w)\|_{L^2(D_c\times\{y_s\ge450x_c\},\dd^2\z\,p_s^2\dd s)}
+ \le\sqrt{.096\exp(4.1\cdot.045)}\,x_c^2 I_0<.34 x_c^2 I_0.
+\]
+At the points of the smaller disk use the derivative estimate on radius $.036$. Thus $\|\Delta_X'\|_{L^2(p_s^2\dd s)}\le210 x_c^2 I_0$ on these labels. Integrating from the wall and using $\int_\ell^0 p_s^{-2}\dd s\le1/(2p^2)$ gives
+\[
+                     y|w|\le150 x_c^2 I_0 .
+\]
+With $|\be'|\le3A^2$ this proves the second bound in \eqref{thirdstrong}.
+
+For $j=0,2$ let $J_j^o$ be given by \eqref{pr2}. We have
+\[
+       \|(p/x_c^2)J_j^o\|_{L^2(D_c)}
+                         \le .10 I_0+3\cdot10^5 M.
+\]
+Indeed on the upper labels use $d_2<.27$ and \eqref{improvedR} as modified above to bound the joint norm of either component of $\Phi$ by
+$x_c^2(.093 I_0+10^5 M)$. Here $A<2.12 x_c$, $\int_{-\infty}^0 y_s^{1/2}\dd s=4$ and $\sqrt{|D_c|}<.08$. The angular integration costs at most one after multiplication by $p$ by Cauchy--Schwarz with $\int_{-\infty}^\ell p_s^2\dd s=p^2/2$. On the lower labels direct integration of \eqref{thirdphi} costs at most
+\[
+            (450^4+50000\cdot4.6\cdot450^2)M/500^2
+                                  <4\cdot10^5 M
+\]
+pointwise in the same scaling. This proves the stated area bound.
+
+At points in the smaller disk, the value and first derivative cost factors below $16,616$ by the area estimates on radius $.036$. Thus with $|\chi|\le1.1$ the cost of the three terms from $J_j^o$ in \eqref{pr2}, in units of $A_c^2/p$, is at most
+\[
+   (616+2.1\cdot16)(.10 I_0+3\cdot10^5 M)/1.95^2 <.00053 .
+\]
+Use $d_0>.048$, \eqref{improvedR} and the estimate for $y|w|$ in the local term, absorbing $10^{-6}|\Delta_X|$. This proves \eqref{thirdstrong} on the smaller disk.
+
+Finally in the outer factorization the reference bracket is below $22$, and $p$ times its change at most $.018+15M$. With $|q+q_o-z(q_o+q_i)|<2.23$ and $|\la|<.506$ the last term of the factorization changes by less than $.009$. With $p|C|,p|C_\star|\le14.01 A^2$ and $A<.01$ the middle term changes by less than $.004$. The first term changes by less than $.001$ by the real estimates. Thus the field obeys $\mathfrak m>.28$ throughout the exterior.
+
+
+\section{A real comparison at the upper spins}\label{thirdreal}
+Theorem~\ref{realunique} holds on \eqref{lastb} with distance $.015$ in the same class. For a test against the third polynomial alone subtract $4.1\cdot10^{-14}$. Use $j=31/32$ in the real multiplier. To record the new choices for the null terms in \eqref{posreal}, put
+\[
+ c_j=\frac{\epsilon_j}{1+B_jp}
+     \left(P_{j0}(z)+\frac{p}{1+B_jp}P_{j1}(z)\right),
+ \qquad (\epsilon_o,B_o)=(1,2.3),\quad(\epsilon_i,B_i)=(-1,4).
+\]
+Here the subscript denotes the end. The coefficients in increasing powers of $z$ are
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+End & \multicolumn{3}{c}{$P_{j0}$} & \multicolumn{3}{c}{$P_{j1}$}\\\midrule
+$o$ & $2.472$ & $4.763$ & $4.872$ & $-4.245$ & $-12$ & $-12$\\
+$i$ & $4.036$ & $5.771$ & $-1.639$ & $-12$ & $-12$ & $-12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof through Section~\ref{finishreal} applies with $.44$ in place of $.43$ for the angular loss in the tail, since $2\cdot1.5\cdot.52/3.6<.44$. The other tail bounds hold with the smaller comparison radius and $q_j>.495$ at the reference. The real matrix test uses $19$ angular panels, $32$ spin intervals and the same $2^{-13}$ subtraction. On the interpolation segment
+\[
+ |\pd_D\log S|\le2/.559,\quad S<2.3,\qquad
+ |F_{DD}|/2\le2.3\max_{0\le v\le1}v/(.559+.441v^2)^3<4 .
+\]
+Use the same extra tail allowances for the real radial jets.
+
+\subsection{Enclosing the base jets}
+In the table of Section~\ref{basejets} use
+\[
+ \min(.002,1.1\cdot10^{-14}/A),\qquad
+ \min(.20,7\cdot10^{-13}/A)
+\]
+respectively for the last two global bounds. The other entries are unchanged. To prove the direct estimates use radius $.008$, $|z_\rho|\le 2$ and $|\gaA|\le1$ with $M$ as in Section~\ref{thirdmag}. For $x\ge.035$ use $A>.0005$ if $\z\ge.01$. Otherwise take the circle of radius $.03$ at zero as in that section and use $|\nabla_*\eta|\le3M$, $|\nabla_* C|\le1100M$ there. Divide by $\al$ and apply Cauchy at radius $.010$.
+
+For $x<.035$ use the disks of radius $.008$ of Section~\ref{basejets}. Here $e\sinh\xi>1.69$ at the center, so the strip contains the larger disks of radius $.014$ by the formula for $H_{27/32}$. Thus $|\nabla_* C|<7.1\cdot10^{-12}$ on the former disks. If $X_c=x/e\le y/500$ take the geometric mean with \eqref{thirdstrong} to get $y|\nabla_* C/\al|<1.2\cdot10^{-7}$. For $X_c>y/500$ use $|\al|\ge.64 X_c$ on the same disks, by $X_c<.295$ and the formula for $\al$. This proves the same estimate, hence the two $\ccr$ entries by Cauchy.
+
+For the absolute bounds on $\ca,\ccr$ and their derivatives we are now left with just $\ca,\ca_\rho$ for $A_c<5.5\cdot10^{-12}$, hence $X_c<3\cdot10^{-12}$. Here is an estimate for those labels that are too small to use \eqref{thirdstrong} alone. With $m(p)$ as in Section~\ref{capfront} we have up to $p=7\cdot10^{-9}$
+\begin{equation}
+ m(p)\le\min(72000p,20p+M p^{1/8}),\qquad
+                 m(p)^2/p\le800p+6\cdot10^{-11}.              \label{thirdrough}
+\end{equation}
+The second member of the minimum follows directly from the trial. To verify the first up to $10^{-12}$ repeat the argument for \eqref{roughcap}. In units of $\gamma^2$ allow $27m^2+35p$ on the zeroth entry of \eqref{presscap}, by $|(1/S)_D|\le6.4$, $|(B_1)_D|\le28$, $|C|\le.17$ and the third derivative table in Section~\ref{beyond}. For the products $R_j C$ take $1.87$ and derivative bound $49$ using radius $.04$ on the trial and two radii $.0002$ on the change within $.166(.05-.047)$. Thus allow $120p$ on the radial term. On the frozen left use $40p$, since $|z(1-z)|/A^2\le21.5$, $|(B_1)_q|\le28$ and $|(R_j)_q|\le22$. In restoring the slopes to first order the state changes from the reference cost less than $1.5\cdot10^{-10}$ in sum. The bound $9000$ on second derivatives of $\pi_1^*$ permits $10^{-5}m$ for this error. The two roots and maximum principle now give
+\[
+                  m\le342(195p+27m^2+10^{-5}m).
+\]
+This establishes the minimum. Use a split at $10^{-20}$ for the square, and the second member of the minimum for $p\ge10^{-12}$.
+
+On the disks in question for $p\ge2000 X_c$ use \eqref{thirdstrong} to get $|\nabla_*\eta/\al|<.00003$. For $p\le2000 X_c^2$ use \eqref{thirdrough} and $|\al|\ge1.93 X_c$ to get $|\nabla_*\eta/\al|<.00046$. In between, the replacement of $q$ by $q_o$ in \eqref{presscap} gives
+\[
+                    |q-q_o|\le 3\cdot10^7 X_c^2+10^{-8}p .
+\]
+For clarity, the divided difference in $q$ in units of $bp$ exceeds $.35$ in modulus. The load contribution is within $.001$ of $-1/2$ and the principal competing term costs at most $2.06^2\cdot8.01/(2000\cdot.622\cdot.579)<.05$. The static terms after replacement cost at most $1.14\cdot10^6 A^2/b$ by \eqref{cancelslope} with $|d_o|\le72000$. On this disk $|C|<1.3\cdot10^{-12}$ and $|C'|<10^{-10}$ by radius $.035$ on the change in potential and the outer trial bound. With $|R_j'|\le400$, $|C_D|\le10p A^2$, the pressure average and remaining quadratic terms cost less than $40 A^2/b+10^{-9}p$ as in Section~\ref{hrealuniq}. This proves the replacement bound, hence $|\nabla_*\eta/\al|<.00007$ in this middle range. Cauchy on radius $.008$ completes the last derivative allowance.
+

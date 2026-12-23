@@ -1,0 +1,6 @@
+1. coefficient of dr^dt
+2. H'(0) = -2(Om_H-Om(0)), axis value = -Om_H (r+r_+)/(r-r_-) p_t
+3. limit -a p_t/(2 sqrt(1-a^2)) for a<1, simple pole for a=1; factor at a = sqrt(1155)/34: 16.9926
+4. B_r = 0 is d/dt[(Sigma/s) d_r t|_p] = -(2/s)(1+Sigma Om/(1-2 Om))
+5. d_r t|_p contains -2 t log t
+all identities hold

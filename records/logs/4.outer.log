@@ -1,0 +1,8 @@
+chart 4 size 8896
+cell 1 z [-1,-0.96875] b [0.375,0.37890625] D 1.00125317216 test 14
+cell 32 z [-0.03125,7.1054273576e-15] b [0.49609375,0.5] D 1.00131097174 test 14
+cell 64 z [0.96875,1] b [0.621093749999,0.625000000001] D 1.0018798558 test 14
+levels 64 64 64 64 64 64 64 64 64 64 64 64 64 0 64 0 0 0 0 0 0  overlap 0
+ratios 1.0018798558 0 0
+wall margin 0.00108633109129 largest gap 2 separation 140
+Sturm tests passed on 64 spin cells

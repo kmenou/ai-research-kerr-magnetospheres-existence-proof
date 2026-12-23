@@ -1,0 +1,334 @@
+\clearpage
+\section{Further continuation toward extremality}\label{higher}
+We apply the construction a second time, with a different polynomial and a different contour estimate. Except in statements explicitly comparing the two intervals, use
+\begin{equation}
+      b=\frac{4+\varpi}8,\quad |\varpi|\le1,\quad
+      \frac{3}{13}\le e\le\frac5{11},\quad
+      .612<d<.791,\quad ad<.77.                               \label{further}
+\end{equation}
+The spin coordinate $\varpi$ in this part is local to \eqref{further}. Throughout, the definitions of $D,q$, the signed traces and the boundary problem are unchanged. We give the replacement estimates with details so the higher-spin calculation can be checked against the proofs in the preceding sections. Here program paths refer to the second set of data and checks.
+
+\subsection{Two new curves}
+Use \eqref{curves} with $j=7/8,11/8$ and $3/64\le\tau\le5/64$. The lower bound on $h_b$ is now $2/9$. By the same calculation $|H_j'|<1.5$, $|J|<1.009$ and we use distance $.218\lambda_0$ in the strip-loss estimates. Replace the coefficient $.08$ in \eqref{point} and \eqref{H} by $.048$. Keep $T_E$. In \eqref{tilt} use, inside the diagonal and preserving its two signs, the functions
+\[
+   \frac{P_0(\zzr)+pP_1(\zzr)/(1+Bp)}{1+Bp},
+           \qquad B_o=2.3,\quad B_i=4.
+\]
+Here the rows give the coefficients of $P_0,P_1$ in increasing powers.
+\begin{center}
+\begin{tabular}{ccrrrrrr}
+\toprule
+$j$ & End & \multicolumn{3}{c}{$P_0$} & \multicolumn{3}{c}{$P_1$}\\\midrule
+$7/8$ & $o$ & $-1.516$ & $3.224$ & $4.046$ & $9.104$ & $-10$ & $-5.481$\\
+ & $i$ & $3.436$ & $5.679$ & $-.223$ & $-10$ & $-10$ & $-10$\\
+$11/8$ & $o$ & $4.515$ & $6.499$ & $.428$ & $-10$ & $-10$ & $-10$\\
+ & $i$ & $3.667$ & $2.461$ & $-3.022$ & $-10$ & $-8.725$ & $10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+As before the entire term integrates to zero. The derivative in $\xi$ is taken before adding to the matrix.
+
+\pg{Data for the estimates}
+The pointwise tests now use the following version of \eqref{regular} on the same $.09375$ straight strip. For each entry we display a real interval followed by a bound on the modulus of the imaginary part.
+\[
+\begin{array}{ccc}
+ F:\ (.40,1.03),\ .025 & w_t:\ (.40,1.68),\ .029 & q:\ (.492,1.11),\ .014\\
+ S:\ (.80,2.04),\ .050 & h:\ (.598,1.015),\ .024 & G:\ (.80,2.88),\ .095\\
+ \multicolumn{3}{c}{Gq^2/\RR:\ (.19,2.78),\ .085}
+\end{array}
+\]
+Also
+\begin{gather*}
+ |\mu|<.29,\quad|\al|<.219,\quad|z|<1.06,\quad |z|+|1-z|<1.14,\quad
+ |\be|<.395,\quad |r\be|<.49,\\
+ |C|<.14,\quad |C/\al|<1.32,\quad |yG q C/\RR|<.075 .
+\end{gather*}
+Use $|C|\le14 A^2$, $|q-q_o|\le5.5 A^2$ and $|z|\le5.5 A^2$ on $x\le.036$. The traces satisfy
+\[
+ .495<q_o<1.074,\quad .495<q_i<1.015,\quad
+ .245<O<.268,\quad .235<\la<.505.
+\]
+In \eqref{dd} use $.053<d_0<.51$ and $.05<d_2<.29$, with both ratio tests unchanged. Keep \eqref{hardymu}. In \eqref{am} replace $3.65,3.5$ by $4.1,4.3$. In \eqref{ks} replace $.085,2.55$ by $.052,4$. In \eqref{bs} replace $.33$ by $.27$. These last three changes also give the two-root lemma throughout the new range of heights, by the same zero count.
+
+\pg{Contour estimate}
+We can take
+\begin{equation}
+ \HH\le(12/\tau)\N(F_{\rm s}),\qquad
+       \nz{(Zu,v-R_E E,w)}{d}\le4.74\HH .                   \label{hext}
+\end{equation}
+Indeed the proof of \eqref{hgain} now gives $\nz{\dot\psi}{d}\le9.51\HH$ and $\nz{y\psi'}{d}\le10\HH$. The squared factors are bounded by $(4/.048+(2\tau\cdot4.3)^2)/.93$ and $4(1+(4.1\tau)^2)/(.93\cdot.048)$. The angular Hardy step is unchanged.
+
+\subsection{Traces and products}\label{htraces}
+We use the bounds
+\begin{equation}
+ [E_o]\le11\HH,\qquad [E]\le60\HH,\qquad
+ \nz{ZUE}{d}\le312\HH,\qquad
+                 (c_0,c_1,c_2)=(130,125,960) .              \label{he}
+\end{equation}
+For $x/e\le1/18$ use
+$1.55 x/e<A<2.04 x/e$ and $1-\zzr>.90$ by the metric formula of Section~\ref{traces}. The contribution on $x/e\le y/18$ for $E_o$ from a single curve exceeds
+\[
+ .005\cdot .90\cdot .93\cdot1.55\,y^4
+ \int_0^{y/18}\frac{.375\dd t}{2.04^2t^2+.375y^2/16}
+ >.00495 y^3 .
+\]
+On $0\le\xi\le1/2$ take $AW\ge.086$, $\zzr\ge.88$ and $A\le.17\sqrt{\xi^2+.079^2}$. Use the earlier integral for $E_i$ with these constants and $.375$. Its value for $y\ge.005$ exceeds $.00043 y^3$ by splitting at $.02$. In particular $[1_{y\ge.005}E_i]\le35\HH$.
+
+On both individual contours $A>.0042$ up to $\xi=2$. Up to $.05$ use $|H_j|>.998$ and $e/(2r_+)\ge.09375$. On $[.05,.5]$ and $[.5,2]$ use the lower bounds on $\sinh\xi$ as before. Thus the small-label cutoff $.005$ permits $|(R_E)_j|<.059$ up to $\xi=2$ for either column. Also $\tau h_b\ge.045$ on $[0,.25]$ and $\ddc\ge.306 y^3$, so the two terms in the small-label Cauchy estimate are bounded by $38\HH$ and $.12([E_o]+[1_{y<.005}E_i])$. This proves the first two inequalities of \eqref{he}. For the third use $AU^2\le2dy$ up to $\xi=\log(18/e)$ followed by integration with $1.55 x/e<A<2.04x/e$. This gives $\sum_\Gamma\int AU^2\dd\xi<27y$. Finally the differentiated kernels of Section~\ref{traces} with $.306,.048,.218,60$ in place of $.183,.08,.28,70$ give coefficients below $121,123,956$.
+
+In \eqref{lsmall} and \eqref{prod1} we take
+\begin{gather}
+ \nz{l_X}{d}\le125\HH_X,\qquad Z b_X\le2.83l_X,\qquad
+             ZY a_X\le2.1 l_X,\notag\\
+ \nz{Y^2k_T a_X}{d}\le(42000\M_T+23\BB_T)\HH_X .             \label{hprod}
+\end{gather}
+Indeed $p/Y<1.75$. Off the exterior $Z>.021$. For $\xi\ge2$ use $A\ge x$ from the metric denominator at the two extreme $e$ values and $A\ge1.05 x/e$ for $x\le.036$. On the exterior $1.95x/e\le A\le2.02x/e$ as before, $Z\le.065$, $\ddc\le.0392 y^4/A$ and $|(R_E-e_o)E|\le1.22 Z^2\Sigma_E\le.081 ZY\Sigma_E$. The first three terms of the exterior product bound in Section~\ref{variation} now cost less than $210\M_T\HH_X$, by $\nz{v-E_o}{d,\cte}\le14\HH_X$. For the remaining terms use $\sqrt{.0392}(15+11+60\sqrt2)<23$.
+
+
+\subsection{Variations at higher spin}
+For $\M_V\le10^{-8}$ use the following table in place of that in Section~\ref{variation}.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ &0&1&2&3\\\midrule
+$B_0$&2&9&72&880\\
+$R_0$&9&48&550&9200\\
+$R_1$&9&127&1670&30400\\
+$B_1$&6&20&177&2530\\
+$B_0^*$&7&23&198&2770\\
+$J_s$&21&91&571&\\
+$J_r$&40&162&988&\\
+$L_1$&5&12&71&\\\bottomrule
+\end{tabular}
+\end{center}
+The rational arithmetic is in the second \fn{analytic/borders.py}. Use $|h|^{-1}\le1.68$, $|S|^{-1}\le1.26$, $|G|\le2.89$, $|\mu|\le.291$, $|\beta|\le.396$, $|\be'|\le.98A$, $|\omega_c|\le.141$. Keep $1.003,1.034,2.05,2.04$ for $|s|,|2-t|^{-1},|S|,|q|^{-1}$. Use $|q|\le1.111$, $|r_z\qb|\le1.23$ and $|q_j|\le1.075$. The three $D$ derivatives of $t$ are bounded by $1.69,4.1,32$ by $|1-t|^2+|s|\le1.06$ and the earlier formulas. For $N,N'$ use $.69,1.64$ in the static calculation. For instance, for $q=u+\iu v$, $|N'|^2=4+(1/4-2u^2+2v^2)/(u^2+v^2)^2$. The bound follows by maximizing over $.491<u<1.111, |v|<.015$. The angle estimates follow by continuation with $|t_D|\le3.45p$. First partials of either $R_j$ in $q,q_i,q_o$ cost $18,16,16$ respectively. The end-slope factors of $p$ for $B_0,R_0$ still hold.
+
+On the deformed curves use
+$|z(1-z)|\le13.5 A^2\le1.20 Z^2$ by $\gamma<.296$ and $2(1+e)(1+1/(e\cos(.094)))<13.5$. Therefore $|(r_z-R_E)E|\le2.26 Z^2\Sigma_E$. The test $|q-r_z\qb|\le Z$ extends to $x\le.035$ by $5.5(1+.58)A^2\le Z$. At the changed state it is bounded by $1.001 Z+k_V$. In the normalization $a_X=a_T=1$ the cost for the second variation of $L_1$ is then at most
+\[
+          2200 Z+571 k_V+91(k_X+k_T).
+\]
+Use $|\omega_c|\le.40Z+k_V$ and $.50Z,1.20Z,9.4Z$ for its first three pure $D$ derivatives. Thus the cost of the last component of the $R_1$ gradient is at most
+\[
+        1670|\omega_c|+127(k_X+k_T+Z)+10.8Z,
+                     \qquad \text{and also at most }501.
+\]
+For each term with $\omega_c^2/2$ use
+\[
+    (30400\cdot.141/2+3340+127\cdot1.20)|\omega_c|
+                                         +127(k_X+.50Z).
+\]
+The extra term with $\omega_D$ costs less than $330 Z$ by the same product rule. This permits $8100Z+13600k_V+475 k_X+220 k_T$ for the whole bracket with $Y^2$. For the $Z^2$ bracket the static terms cost at most $5540$. The two terms with $\omega_c^2/2$ each cost at most $305$, the radial entry at most $186$ and the extra term at most $145$. Take $7000$ for this bracket, with $b_X$ in place of $a_X$. By \eqref{hprod} we can replace \eqref{second} by
+\begin{equation}
+ |\pi_{XT}|\le38000 l_Xa_T+
+                       Y^2(220k_T+13600 k_V a_T)a_X .          \label{hvar}
+\end{equation}
+For the precise norm conclusions replace \eqref{small} by
+\begin{equation}
+                 \M_V\le2\cdot10^{-12},\quad
+                    \BB_V\le10^{-7}.                           \label{hsmall}
+\end{equation}
+The cost of the change of linearization is then at most
+$(6.7\cdot10^7\M_V+5060\BB_V)\HH_X$. For a Taylor remainder use $k_X\le l_X$ in the term with coefficient $220$. Consequently
+\begin{equation}
+        \HH_X\le320\N(F_{\rm s}),\qquad
+        \N(\mathcal T_X)\le3.4\cdot10^7\M_X\HH_X .             \label{hpert}
+\end{equation}
+Indeed the first factor in \eqref{hext} is at most $256$ before perturbation. The new hypotheses are imposed along the entire segment for a remainder.
+
+
+\subsection{The replacement pressure estimate}
+Keep \eqref{tinyjet}. With $0<\eta\le.025$ and the heights in Section~\ref{pressure} we obtain
+\begin{equation}
+ \M_X\le 5\cdot10^6\eta^{-5/2}\HH_X+270\mathcal A(F_{\rm s};\sigma),
+ \qquad
+ \mathcal A(\mathcal T_T;\sigma)\le (260000/\eta)\M_T^2 .     \label{hpressure}
+\end{equation}
+For the reference use $|q-1/2|\le8p$. For $p\ge.1$ this follows from the rectangle. At smaller labels use $q=F/S-\be pF+pF_p(1/S-\be p)$, $|F_p|\le5$ by the coefficient test, and $|F/S-1/2|\le .54p$. Now use $|N|\le2.5|q-1/2|$, $|N'|\le9|q-1/2|$, $\min(8p,.612)<.86 y^{1/4}$. The coefficients for the right sides of \eqref{pressure0}--\eqref{pressure1}, in their original order, can be taken as
+\[
+       (900,350,22,22,80),\qquad (350,3,150000).
+\]
+Indeed the derivatives of $1/S$ cost $4.25,32,350$. The $DD,Dq,Dq_j$ partials of $B_1$ cost $177,18,.62$. For the radial terms use
+$|\omega_c|\le.141y$, $|\omega_D|\le.37y$, $|\omega_{DD}|\le.90y$. The four coefficients contributed in \eqref{pressure0} cost at most
+\[
+  1670\cdot .141^2/2+254\cdot .141\cdot .37+
+            9(.37^2+.141\cdot.90),\qquad 18,\quad 18,\quad 22 .
+\]
+In \eqref{pressure1} use $4000$ as an unweighted second derivative bound for $\pi^*_1$ by the table and the calculation of \eqref{hvar}, and $a_V\le12\M_V$.
+
+The five coefficients of either $U_j$ now cost $9,22,3,3,3$, or $65$ times these bounds after differentiation as in Section~\ref{pressure}. The same radius $.016$ is available for frozen perturbations. State partials of these coefficients cost less than $3000$ by the table and the bounds on $\omega_D/y,\omega_{DD}/y$. Hence
+\[
+ [U_j]\le12T_1+37T_0,\qquad [U_j']\le12T_2+817T_1+2405T_0.
+\]
+Using the same bounds on $\chi$ the divided radial contribution after angular averaging is bounded by $\sqrt{2/5}\,y^{1/2}$ times
+\[
+ \max\left\{12T_2+1177T_1+3515T_0,\ 
+                2.02(12T_2+817T_1+2405T_0)\right\}.
+\]
+Thus the divided slope row $y^{-1/4}|\mK v+\mB E|$ costs at most
+\[
+  18500\eta^{-5/2}\HH_X+
+      1.52\cdot10^5\M_V\M_v+\mathcal A(F_{\rm s};\sigma).
+\]
+For the root estimate and maximum principle the combined factor is
+$(1/\sqrt{.052}+2/.27)/\sigma<252$. For $w$ split at $y^{3/4}=\eta/300$ and use $64/(.218\cdot300)<1$. This proves the first bound in \eqref{hpressure}.
+
+For the remainder on the full strip use
+$|\omega_c|\le.141 y^{1/4}$, $|(\omega_c)_T|\le4 y^{1/4}\M_T$ and $|(\omega_c)_{TT}|\le.90\cdot64y\M_T^2$. With the notation at the end of Section~\ref{pressure}, $|f_j|\le24000 y^{1/4}\M_T^2$ since
+\[
+        (1670\cdot144\cdot.141+254\cdot12\cdot4+9\cdot.90\cdot64)/2<24000 .
+\]
+For each other component allow $350000\gamma^2 y^{1/4}\M_T^2$. In these units the $pB_1$ terms cost at most $2530\cdot144/2$, the load term at most $71\cdot9/2$. The neutral terms cost less than $50000$ by $|N|\le2.2y^{1/4}$, $|N'|\le8y^{1/4}$, $|N''|\le8.5$, $|N'''|\le52$ and the bounds for $1/S$. The kinetic terms cost below $60000$ by the same product rule as in \eqref{hvar}, retaining $y^{1/4}$ from either $\omega_c$, its increments or its pure $D$ derivatives. The last-component differentiation costs at most $\max(1/(.218\eta)+30,2.02/(.218\eta))$. This proves \eqref{hpressure}.
+
+
+\subsection{Exterior flux and the first lift}\label{hextflux}
+Use the same transition $204\le ey/x\le408$, definitions of $S_2,S_\infty,S_c$ and starting bounds \eqref{Sinit}. Keep \eqref{nus}, \eqref{Bm} and the exterior hypotheses before Lemma~\ref{errlim}. For \eqref{Bm} use $1.22 Z^2\Sigma_E$ and $Z\le6.54\nu$. We can take
+\begin{align}
+ |\mathcal R_X^o|&\le |\widehat F|+(8000\nu^2+200 k_V^o)\M_X+
+                                             10^{-7} k_X^o,\notag\\
+ S_2&\le40000\M_T^2+300\M_T\XX_T,\quad
+ S_\infty\le40000\M_T^2+300\M_T\BB_T^o,\quad
+ S_c\le1.5\cdot10^6\M_T^2.                                   \label{hflux}
+\end{align}
+For the first line we include details of the individual errors. Throughout $x\le e/204$ one has $A<.01$, $|\beta|\le1.35A^2$ and $|\beta'|\le3A^2$ by the formula for $\beta/\al^2$ and $|r\al|<1.1$. Use
+\[
+ |\omega_c|\le.0014,\; |\omega_c|\le14.01 A^2+|w_V|,\;
+ |\omega_D|\le5.1A^2,\; |\omega_{DD}|\le12.3A^2,\;
+ |(\omega_c)_X|\le1.005\M_X .
+\]
+The part with factor $\al^2/(bp)$ costs $110a_X\nu^2/b$ by allowing $72$ for each static entry and $.1,.1,9.2$ for the radial-gradient entries before applying the factor.
+
+For $j_s,j_r$ of Section~\ref{lift} use $|j_s|\le1.32$ and first derivatives $5.7,10.2$. Now
+\[
+ |q-r_z\qb|\le8.7 A^2+|\Delta_V|,\quad
+ |j_s-d_0|\le36A^2+69\M_V,\quad |z(1-z)|\le5.6A^2.
+\]
+As before change the bulk slope to its end value and set $z=0$. The load row after subtracting $d_0\Delta_X$ costs at most
+$(1400\nu^2+69 k_V^o)\M_X+10^{-8}|\Delta_X|$. Indeed $(r_z-e_o)E$ costs $11A^2 \M_X$. With $P=-R_1/16$ use
+\[
+  |P|\le .563,\quad |P_{(1)}|\le8,\quad |P_{(2)}|\le105,
+           \qquad |P-d_2|\le25A^2+96\M_V.
+\]
+For the latter estimate $|t'|\le28.8 pA^2$ at the reference gives $|F-F_o|\le16 A^2$ and $|G-G_o|\le40A^2$. In estimating $t'$ here use $|\beta|<.000135$. The change in $\mu^2$ from $O^2$ is at most $1.5A^2$. The last two terms of $P w+P\omega_Du+P_X\omega_c$ cost at most $(24A^2+96|\omega_c|)\M_X$. For the other two components allow $(19|\omega_c|+4A^2)\M_X$ in total. These give the first line of \eqref{hflux}. In component zero one may omit the $k_X^o$ term, in component one replace it by $|\Delta_X|$. Off the exterior but still with $x\le e/204$ this reasoning gives in particular
+\begin{equation}
+ |\Phi_0|,\ |\Phi_2|\le (2+8000\nu^2)\M_X+S_c(1+\nu^2).
+                                                               \label{hlow}
+\end{equation}
+The load row is absent from both components. For the entire vector one can take $(8000\M_X+S_c)(1+\nu^2)$.
+
+For the quadratic source the $\al^2/(bp)$ bracket now costs at most $1.4\cdot10^6\nu^2\M_T^2$, using $7000\cdot144/(2b)$. For the other bracket apply the proof of \eqref{hvar} with $Z\le6.54\nu$, $k_T\le k_T^o+1.1\nu\M_T$ and similarly for the moving base. Use the reference end estimates at these heights and the division by $16$. The result is bounded by
+\[
+ (250000\nu+62000 k_V^o)\M_T^2+300 k_T^o\M_T .
+\]
+Off the exterior $7000$ is also an unweighted second derivative bound for the second bracket by $|\omega_c|\le.0014$, using $L_1$ directly. This proves the second line of \eqref{hflux}.
+
+Now use $.053$ in place of $.06$ in $\rho_c$. This gives $W_c d_2>.013$. The numerical bounds for $J,\pd_\xi J,\pd_\xi\log(\al/(JA))$ in Section~\ref{lift} are still valid, since $1-H_j^2<.00075$ on $x/e\le1/204$ and $|\coth\z-1|<.000011$. In the taper take $x<10^{-6}$. In the final inequality of Lemma~\ref{finite} use $.011$ on the left, with the same right side since $8000\cdot.00083+200\cdot10^{-3}<7$. Thus $I\le1400 M+350(S_2+7M)$. Including the transition gives
+\begin{equation}
+                 \XX_X\le4300\M_X+350 S_2 .                  \label{hXX}
+\end{equation}
+
+
+\subsection{Using both angular weights at infinity}\label{twoext}
+There is an improvement available in estimating $\BB^o$. Use the full energy $\HH_X$ at every height from $3/64$ to $\sigma$, where $.05\le\sigma\le .077$. Write $H_c=10^5\HH_X$. We claim that on any single exterior curve up to height $\sigma$, including smaller heights down to zero,
+\begin{equation}
+     \left(\int_{\cte}\frac{p^2}{A}
+            (|\Delta_X|^2+|w|^2)\dd\ell\dd\xi\right)^{1/2}
+                   \le H_c.                                   \label{squarep}
+\end{equation}
+Here and below one can use suprema of the energy over the indicated heights.
+
+For the proof take $f(\z)=p\exp(\z/2)(\Delta_X,w)$. On all the original contours with $\xi\ge0$, $\exp(\xi)A\le2.04/e$ by the metric formula. Thus the contribution to the $L^2(\dd\ell\dd\xi)$ norm from $(v-R_E E,w)$ is at most $20\cdot4.74\HH_X$, since $p^2\exp(\xi)\le400\ddc$. The exterior contribution from $(R_E-e_o)E$ costs below $180\HH_X$ by the estimate in Section~\ref{htraces}. On $x>ey/204$ use $|(R_E-e_o)E|\le2.07|E|$ and $\int\exp(\xi)\dd\xi\le884/y$ on either curve. This adds at most $2.07\sqrt{1768}\cdot60\HH_X$. The norm on the two full edges of $S_\sigma$ thus costs at most $11500\HH_X$, including the four reflections. Also $1/A\le \exp(\xi)$ throughout the exterior, proving \eqref{squarep} directly for the original heights.
+
+On lower curves apply Cauchy's formula to $f(\z)\exp(-(\z-\z_0)^2)$ with center $\z_0$ on the curve. The distance to the edges is greater than $.00068$ by $.218(.05-3/64)$. In horizontal measure the absolute kernel on each edge is bounded by
+\[
+           \frac{1.04}{2\pi}\frac{\exp(-s^2)}
+                                   {\max(.00068,|s|)}
+\]
+at displacement $s$. This has integral less than $3$ by splitting at $.00068,1$. Vertical sides disappear by the Gaussian and boundedness on the strip. Young's convolution inequality proves \eqref{squarep}.
+
+Put $M=\M_X$, $D_H=(\XX_X H_c)^{1/2}$ and use the brackets of Section~\ref{Btrace}. For $0<\delta_0\le.02$ we obtain
+\begin{equation}
+       \BB_X^o\le
+       \frac{12D_H+900M+100S_c+55S_\infty}{\delta_0}            \label{hBB}
+\end{equation}
+on heights at most $\sigma-\delta_0$. Indeed in estimating $V_X^o$ we have the choice of \eqref{hXX} or \eqref{squarep}. They give
+\[
+ y\langle V_X^o\rangle_y\le
+     \min(\sqrt y\,\XX_X,\ y^{-1/2} H_c)\le D_H,\qquad
+ \langle w\rangle_y^-\le 2D_H/\delta_0 .
+\]
+The second estimate uses Lemma~\ref{Bcauchy}, unchanged here.
+
+In \eqref{pr2} use \eqref{hlow} on $y_s<204x/e$. For either integral this part is bounded by
+\[
+    (1+8000(2.02/204)^2)M(204x/(ey))^4+
+                             .501S_c(204x/(ey))^4 .
+\]
+Since $\langle(204x/(ey))^4\rangle_y\le
+\sqrt{204/(7\cdot1.95)}$ this costs at most $7 M+2S_c$. For the other labels the error without $10^{-7}k_X^o$ in \eqref{hflux} costs $\tfrac47(S_\infty+8M)$ by Minkowski in either integral. In the last integral retain $y_s$ for the principal term and the $10^{-7}$ term. Use Cauchy--Schwarz with either $p_s/A$ or $p_s^2/A$ as before. This part costs at most
+\[
+ .291\min\left(\frac{\sqrt y}2\XX_X,\frac{H_c}{\sqrt{3y}}\right)
+                                                    \le .17 D_H .
+\]
+It follows that $\langle J_0^o\rangle_y\le12 M+2S_c+S_\infty$ and $\langle J_2^o\rangle_y$ is bounded by the same quantity plus $.17D_H$. Apply the Cauchy estimate to this entire last function. In component one of the local error absorb the $10^{-7}|\Delta_X|$ term, and use $d_0>.053$. We obtain
+\[
+ \langle\Delta_X\rangle_y^-
+ \le19\left(20 M+2S_c+2S_\infty+
+   (2.1/\delta_0)(12 M+2S_c+S_\infty+.17D_H)\right).
+\]
+Adding the bound on $w$ and the $32 M$ transition cost proves \eqref{hBB}.
+
+
+\subsection{Inverse and iteration on the second interval}
+Use the proof of Proposition~\ref{inverse}, with the updated heights and bounds. The corner of the upper graph is now at $t_r=\sqrt{77}/8$ and the outer boundary uses $H_{7/8}$. The slope bound $.16$ remains valid. In the principal matrix estimate the new lower diagonal has real part at least $.15/|f'|^2$, since $.19\cos(.32)-.085\sin(.32)>.153$, and the off-diagonal has modulus below $.08/|f'|$. The real-part argument remains strict throughout the deformation. The two real root rows retain the margin of \eqref{bs} with the stated replacement. Injectivity uses \eqref{hpert} with \eqref{hXX} to justify the contour estimates applied to the homogeneous solution. The flat inverse, comparison on the limiting plane and elimination of slope derivatives require no other numerical change.
+
+Take the bounds of \eqref{resid} and \eqref{start} now at $\tau_0=.077$. Use the smoothing of Section~\ref{newton} and put
+\[
+ \eta_n=.014/4^n,\quad\delta_n=.004/4^n,\quad
+ \sigma_n=\tau_n-9\eta_n/8,\quad
+ \tau_{n+1}=\sigma_n-\delta_n-.0005/4^n .
+\]
+Thus $\tau_\infty=.05$. With $c_0=1$, $c_{n+1}=.001\cdot32^n c_n^2$ we obtain
+\begin{equation}
+ \HH_n\le6.7\cdot10^{-27}c_n,\quad
+ \M_n\le2.2\cdot10^{-15}c_n,\quad
+ \XX_n\le9.7\cdot10^{-12}c_n,\quad
+ \BB_n^o\le6\cdot10^{-10}4^nc_n .                            \label{hind}
+\end{equation}
+Use \eqref{hpert}, \eqref{hpressure}, \eqref{hXX} and \eqref{hBB}, with the same domain conventions as for \eqref{ind}. At step zero the four bounds cost at most $6.56\cdot10^{-27},1.99\cdot10^{-15},9.47\cdot10^{-12},4.96\cdot10^{-10}$. In the induction $\sum16^n c_n<1.017$, so the Cauchy bound from the margin $.218\delta_j$ costs below $4.8\cdot10^{-8}$ for the sum of second derivatives, sufficient for \eqref{tinyjet}. The other smallness requirements follow by summation. At step $n+1$ the respective bounds on $S_2,S_\infty,S_c$ from \eqref{hflux} are
+\[
+             (6.6\cdot10^{-24},4\cdot10^{-22}4^n,
+                                     7.3\cdot10^{-24})c_n^2.
+\]
+This gives the four bounds
+\[
+ (1.61\cdot10^{-31},\
+   1.22\cdot10^{-18}32^n,\
+   5.3\cdot10^{-15}32^n,\
+   1.11\cdot10^{-12}128^n)c_n^2 ,
+\]
+completing the induction. Summing \eqref{series}, the new analogue of \eqref{realbound} is
+\begin{equation}
+ \HH_{V_\infty}<6.8\cdot10^{-27},\quad
+ \M_{V_\infty}<2.25\cdot10^{-15},\quad
+ \XX_{V_\infty}<10^{-11},\quad
+ \BB_{V_\infty}^o<6.1\cdot10^{-10} .                         \label{hreal}
+\end{equation}
+
+The local comparison of Section~\ref{localuniq} holds with $M^\circ(X)\le 8\cdot10^{-11}$. In the proof use \eqref{hvar}. The extra cost of $k_X$ coming from the base on the segment is at most $6800(12M^\circ(X))^2\cdot125\HH_X$ in $\N$, covered by \eqref{hpert}. The contraction factor is at most $320\cdot3.4\cdot10^7\cdot8\cdot10^{-11}<1$. We obtain spin continuity, pole regularity and the analytic implicit function statement as in Sections~\ref{newton} and \ref{polar}. The argument uses the strict local comparison and the smaller strip bounds, including \eqref{squarep} and \eqref{hreal}. The outer matching and the expansion at the axis in Section~\ref{poleturn} are unchanged in form.
+
+
+\subsection{Magnetic dominance on the higher interval}\label{highmag}
+Use $M=2.25\cdot10^{-15}$ and the real check $\mathfrak m_\star>.30$. The real changes in $S,C$ are below $60M,830M$ respectively, using disks of radius $.010$. On $.01\le\z\le-\log(e/204)$ we have $A>.0009$ and the numerator of \eqref{mag} changes by less than $3000 M$ by the displayed bounds. Near zero $(1-z)/\al^2<15$ and $A\ge.093\z$ on $0\le\z\le.01$. On the circle of radius $.03$ we still have $|\al|\ge.093|\z|$. Thus in the inner factorization of Section~\ref{physical} use $3\cdot10^5 M$ for the change of $(q-q_i)/\al^2$ and $3\cdot10^5$ for its reference modulus by evenness and $|q-q_i|\le2M$ for the change on the circle. For $C/\al$ the change costs below $3\cdot10^6 M$. We obtain $\mathfrak m>.29$ throughout this part.
+
+For $\tilde x=x/e\le1/204$ use \eqref{endstrong} unchanged. Here are the numerical details for its proof. Use $50000$ for both constants $30000,35000$ in and immediately after \eqref{improvedR}. For the part with factor $\al^2/(bp)$ the neutral terms cost at most $3000 M y^{1/4}$ before multiplication by that factor. Use the bounds on $N$ and its derivatives in the proof of \eqref{hpressure}. The $pB_1$ term costs below $4300 M y^{1/4}$ and the quadratic term below $200 M y^{1/4}$ by the outer bounds with $y$ retained, as in Section~\ref{physical}. For the other bracket apply the estimates of Section~\ref{hextflux} with $|\omega_c|\le14.01 y A^2+|w_X|$ and $|\omega_D|,|\omega_{DD}|$ bounded by $5.1yA^2,12.3yA^2$. Allow $5000 \nu^2 M y^{1/4}+10^{-6}k_X^o$. The regularized source is covered by the margin using $b\ge.375$.
+
+The same exterior test with $Q_c$ and $|t_c|\le.048$ is available. Replace $.0037$ by $.0034$ in the lower bound by $.069 d_2>.00345$ and $d_0>.053$. The transition costs are unchanged. The final inequality becomes
+\[
+ .0034 I^2\le4\cdot10^{15} M^2+
+             (2\cdot10^6 M+2\cdot10^{-6} I)(6 I+3\cdot10^8 M).
+\]
+Thus $I_0=6\cdot10^9 M$ suffices. For $x_c\le y/500$ repeat the disk calculation of Section~\ref{physical} with this new $I_0$. Use $12 I_0+6\cdot10^5 M$ in the bound on the divided norm of $\Phi$ above $450x_c$. The smaller labels cost at most $2\cdot50000\cdot .501\cdot450^4 M/500^2$ as before. Thus $(p/x_c^2)(|J_0^o|+|J_2^o|)\le 2\cdot10^{11}M$ remains valid. After Cauchy's estimate with factor $50$, the resulting contribution to $p|\Delta_X|/A^2$ is less than $53\cdot2\cdot10^{11} M/(1.95^2\cdot.052)<.13$. The local $\mathcal R_X^o$ terms with \eqref{wouter} are absorbed in the remaining allowance. This proves the first inequality of \eqref{endstrong}, and the second follows directly from \eqref{wouter}.
+
+In the outer factorization now take $18$ as the reference bound for the bracket and $.2+11M$ for $p$ times its change. Use $|q+q_o-zQ|<2.20$, $|\la|<.506$ and the upper bound on $b$. The last term changes by less than $.072$. In the middle term both $p|C|$ and $p|C_\star|$ are below $14.01 A^2$ and $A\le.01$. This costs less than $.003$, and the first term changes by less than $.001$. We obtain $\mathfrak m>.22$ over the entire physical exterior.
+

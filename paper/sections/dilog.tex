@@ -1,0 +1,109 @@
+
+\section{A direct comparison with the analytic slow-spin profile}\label{dilog}
+The first indicial root is very close to an integer at small spin. Even an absolute error of $10^{-20}$ is eventually too large to separate them. We give an additional comparison that makes the \emph{relative} error go to zero. It also identifies the first nonconstant term in the two signed loads independently of assuming any earlier slow-spin branch.
+
+Write $[f]^2=\int_0^1\sqrt p\,|f|^2\dd p$ as before, using the Euclidean length for a pair. The following proposition concerns
+\[
+    0<d\le d_L=8\cdot10^{-9}.
+\]
+Let $X=r_+/r$ and use the ordinary real dilogarithm to define
+\begin{align*}
+ \varphi(X)&=4\mathcal R(2/X),\qquad L_0=\log(r_0/2),\\
+ \mathcal B_2(r_0)&=\pi^2/6-\operatorname{Li}_2(1-2/r_0),\\
+ 72 r_0\mathcal R(r_0)
+   &=24+11r_0+36r_0^2-36r_0^3+
+        (6r_0+18r_0^2-36r_0^3)L_0\\
+   &\hspace{6mm}+9r_0^3(2r_0-3)\mathcal B_2(r_0).
+\end{align*}
+This is the second-order BZ radial function. Our comparison is the \emph{uncut} profile
+\begin{equation}
+    \widetilde F=1-b(1-p)(2-p)\varphi(X).                       \label{dilprofile}
+\end{equation}
+In particular its outgoing angle is $p$. Read both loads from its actual end slopes.
+\begin{prop}\label{dilestimate}
+On the constructed branch the two end slopes satisfy
+\[
+             [\qb-\widetilde{\qb}]<10^5 d^3 .
+\]
+In particular, with $s_p=p(2-p)$,
+\[
+  \left[\frac{2\Om}{\Omh}-1-\frac{1-\varphi(1)}{2}\,b s_p\right]
+       <4\cdot10^5 d^3,\quad
+  \left[\frac{-4 H_{\rm pol}}{d s_p}-1-\frac{1-\varphi(1)}2\,b s_p\right]
+       <4\cdot10^5 d^3 .
+\]
+\end{prop}
+
+\subsection{Residual, with a growing weight allowed}
+By differentiating the dilogarithm or expanding $\mathcal B_2$ in $X$ at zero, one gets
+\[
+  (X^2(1-X)\varphi_X)_X=6\varphi-2X-2X^2,\qquad
+   \varphi(1)=\frac{6\pi^2-49}{18},\quad
+   \varphi(X)=X/2+O(X^2(1+|\log X|)).
+\]
+In the expansion one may use
+$\mathcal B_2=\sum_{n\ge1}X^n(1/n^2-\log X/n)$.
+At $X=1$ the function is analytic. By comparison with $X/2,.6 X$, we have
+\[
+        X/2\le\varphi\le .6X,\qquad
+        |\varphi_X|\le3,\qquad |X\varphi_{XX}|\le30.
+\]
+Indeed the operator on the left minus six sends $X$ to $-4X-3X^2$. An interior extremum of wrong sign for either comparison is impossible and the endpoints are ordered. Let $V=6\varphi-2X-2X^2$. On $X\le1/2$ integrate from zero using $|V|\le1.6 X$. This gives $|\varphi_X|\le1.6$ there and $|X\varphi_{XX}|\le 10$ by the equation. On $X\ge1/2$ integrate back from one using $|V|\le X$, giving $|\varphi_X|\le(1+X)/(2X^2)\le3$. Then $|V_X|\le24$. Differentiating $\varphi_X=-X^{-2}\int_0^1 V(X+t(1-X))\dd t$ gives the last bound.
+
+
+The residual in the normalization of \eqref{rD} satisfies
+\begin{equation}
+             |\widetilde r_D|\le 310\,p\,b^2/X.                  \label{dilres}
+\end{equation}
+Here are details, including a small reproducible arithmetic check in \fn{proof/dilog.py 24}. Use the unscaled coefficients of Section~\ref{atlas}, so
+\[
+ U_r=-P\varphi,\quad W=-Q\varphi,\quad T=6(1-p)\varphi,
+ \quad P=(1-p)(2-p),\quad Q=2-6p+3p^2.
+\]
+Use $X B_r=-P\varphi_X,\ X B_w=-Q\varphi_X,\ XJ_r=-P X\varphi_{XX}$. These identities hold at $X>0$ without polynomiality. Write
+\[
+   \frac{X\mathcal G}{1-X}
+       =\frac{G_0}{X(1-X)}+\mathcal R_1 .
+\]
+In the radial term $\mathcal R_1$ cancel $1-X$ from $M_r$ and use the three bounded products just given. Substitution of the differential equation at $b=0$ gives $G_0+X(1-X)\mathcal R_1=0$ identically. The script checks this rational identity. For each $b$ we have $G_0=0$ at both ends by the two signed conditions of Section~\ref{atlas}. In particular the outer derivative term in $D_1$ now vanishes like $X^2$, which suffices.
+
+Take $D_\flat=1-p/2-10^{-12}<D_c$ by \eqref{angdc} for $0\le b\le10^{-15}$. Then
+\[
+ \left|\frac{X\mathcal G}{(1-X)D_c^3}\right|
+ \le b\left(2\sup\frac{|\pd_X\pd_b G_0|}{D_\flat^3}
+                    +\sup\frac{|\pd_b\mathcal R_1|}{D_\flat^3}\right)<73 b.
+\]
+For the first term integrate from the nearer end. Use ordinary interval operations on $24\times24$ equal cells in $X,p$ with $|b|\le10^{-15}$, $|\varphi(1)-.56765|\le.001$ and the above bounds on the three radial entries. For the first expression propagate the value, both first derivatives and their mixed derivative by the product rule. For the second use just the $b$ derivative at fixed radial entries. This gives respective upper bounds $27.71,17.27$, including the division by $D_\flat^3$. In \eqref{dctlift} the remaining factor $\rho^2/(h_0^2(1-bX)(w\sigma)^3)$ is below $4.1$.
+
+\subsection{Applying the real multiplier with a source}
+Use \eqref{dilprofile} as the base in Section~\ref{real}. The exact solution is the competitor. Since $|F-1|,|w_t-1|<.00046$ and $|q-1/(2-p)|<.00161$ by the small-spin bounds and \eqref{slowlim}, the distance in $D,q$ from this base is below $.005$. In the test of Section~\ref{integrated} use $f_o=f_i=0$ everywhere, with all reference jet errors zero. In particular the analytic base fits the same boxes. To see this note that
+$|(\widetilde F-1)/b|,|(\widetilde w_t-1)/b|\le1.2$,
+both $X$ derivatives are bounded by $6b$ and both $X$ times second derivatives by $60b$. Also $|X B_r|,|XJ_r|\le60 b$ in the physical coefficient convention. Thus the bounds on $\ccr$ and its derivative hold even after division by $d$. For $\ca$ use the argument following \eqref{realjetmass}, which only requires the $.13A$ improvement at the inner end. Indeed there $1-X\le 11 A^2$ and $|\pd_X q|\le20b$. We leave the outer value bounded by $.012$ even at arbitrarily small $A$.
+
+With $\dcomp$ replaced by $.005$ and $2^{-13}$ replaced by $1/256$, the same verification using \fn{every 0 256} with \fn{DELT=.005 BOUND=.00390625} gives $2476$ accepted boxes, minimum pivot bound $>2.86\cdot10^{-6}$. Write $\mathbb R_0^2$ for the integral of the sum of the five squares in \eqref{realineq} against $\dd p\,\dd\nu_r$. Then
+\begin{align}
+ \frac{\mathbb R_0^2}{256}
+ \ \le\ 
+ \left|\int\widetilde r_D (g u+\mult u') A\,\dd p\,\dd\z\right|
+ &\le \mathbb R_0
+ \left(\int\widetilde r_D^2(g^2+Z^2/p)
+                  (A/W)\,\dd p\,\dd\z\right)^{1/2}.           \label{dilsource}
+\end{align}
+Indeed integration by parts tests the difference against this same multiplier, giving the residual term with one sign. First use the truncated identity. The boundary estimates of Section~\ref{finishreal} still hold. At the new base $\omega,q-q_o=O(A)$ at the outer end, which suffices in the bound on $C^r$ there. The exact solution has the tail integrals by Section~\ref{tailreal}, independently of this calculation. Equivalently use the stronger estimates of Section~\ref{slowjoint} above. Since the source norm is finite as shown next, use Cauchy--Schwarz on the truncated interval and the boundary sequence to bound $\mathbb R_0$ there, then pass to the full limit.
+
+Use $A\,\dd\z\le|\dd X|/r_+$, $W\ge1$, $g\le1.25$ and $g\le12 X^2$ on $X\le1/2$ by its formula. Since $Z\le\min(1,2.01X/(dy))$,
+\[
+ \int_0^1 g^2 X^{-2}\dd X<8,\qquad
+ \int_0^1 Z^2 X^{-2}\dd X\le4.02/(d y).
+\]
+Thus the second factor on the right of \eqref{dilsource} costs at most
+\[
+     310 b^2\sqrt{(8/3+ 2.68/d)/r_+}<370d^{7/2}.
+\]
+Use $\pi d [E]^2\le\mathbb R_0^2$ from the integral after \eqref{seven}. This proves the trace estimate. Direct expansion of $\widetilde q_i$ gives
+\[
+  \widetilde q_i=\frac{1}{2-p}-b(1-\varphi(1))p+O(100 b^2),
+               \qquad \widetilde q_o=\frac{1}{2-p}.
+\]
+For the first remainder the coefficient $100$ follows by expanding $1/S_i$ to first order with $|\Delta S_i|\le2.5b$. Substitution gives the two load estimates by $q_o+q_i>.99$ and the derivative bounds of $2q_o/(q_o+q_i)$ and $2/((2-p)(q_o+q_i))$, each of Euclidean norm below $3$ on this small-spin range.
+

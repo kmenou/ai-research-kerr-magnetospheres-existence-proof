@@ -1,0 +1,86 @@
+\section{Power above spin .9929}\label{topspin}
+We continue to use the benchmark $\mathcal P=12\power/(\pi b)$. With $s_c$ from \eqref{topb} the required error allowances are
+\begin{align}
+ |\mathcal P-\mathcal P_\star|&<2\cdot10^{-22},&
+ |\pd_{s_c}(\mathcal P-\mathcal P_\star)|&<3\cdot10^{-5},\notag\\
+ |\kappa-\kappa_\star|&<10^{-9},&
+ |L_a(1)-L_{a\star}(1)|&<10^{-13}.                       \label{topmove}
+\end{align}
+Here $L_a(p)=\Om(p)/\Omh-1/2$. Only the integrated quantity requires differentiation in spin.
+
+\subsection{Transport in spin}
+Use the proof of Section~\ref{upder}, with $\tau=.051$ and parameter displacements $|\delta|\le10^{-6}$ for both parts of the source. In the unstarred gradient use
+\begin{equation}
+ \N((g_\delta,0,0))<1.3\cdot10^{-27},\qquad
+        |g_\delta|\le1.5\cdot10^{-16} A^2 y^{1/4}
+ \label{toptransport}
+\end{equation}
+from the checks below. For $\Phi_\delta$ use the bounds in Section~\ref{transfer} on the following enlarged rectangles.
+
+First $b_{s_c}=8064/(400+51s_c)^2$, so $|\delta b|\le6.7\cdot10^{-8}$. The metric identities of Section~\ref{transfer} give $|\pd_b\log X_r|<9$ and $|\pd_b\Theta|<4.5$ in the radial ellipse $1.035$ by $|v_r(1-v_r)|<.251$. For the latter use $|v_r|\le1.001$. At the real spin $|\arg X_r|\le.051$ and $|\im\Theta|<.019$ as before. The displacement keeps $|\im\Theta|<.020$, $|X_r|<1.002$, $|1-X_r|\le1.01$ and $|1+b_\delta X_{r,\delta}^2|>.999$. Thus the changes in $\al_\delta/\al,z,\be$ are below $10^{-5}$. Use $|\be_\delta'|\le1.03A$ by $|r\be|<.505$ before displacement.
+
+Take the bound $24$ on values and first spin derivatives of the six columns of Section~\ref{transfer} with ellipse parameters $1.04,1.035$ in spin and radius. The unmultiplied $V_r,W_r$ have bounds $600$. Changes in $F,w_t$ are less than $.00007$, by
+\[
+        .067\cdot48+.886(48+9\cdot.067\cdot24)<60 .
+\]
+The changes in $S,h$ are below $.00015,.00010$ respectively. The formula $q=w_t h/S$ gives changes in all slopes below $.002$. In the formula for $C$ the relative change of the prefactor of $X_r B_r$ is below $.002$, and the displaced prefactor has modulus below $4.8 A$. For $X_r B_r$ the contribution from the radial angle costs at most $24\cdot4.5\cdot 6.7\cdot10^{-8}/.012$ by Cauchy. Thus $|C_\delta|\le\min(.195,4.55A)$ before the addition of the correction.
+
+The following bounds include any fixed addition $s_1V$, $0\le s_1\le1$, as in Section~\ref{transfer}. For the changes in $t$ and $C$ use $|\delta t|\le 4p|u_V|$ and the argument of \eqref{toplim} on the common strip, with $|u_V'|<10^{-4}$.
+\[
+ \begin{gathered}
+ |s|,|1-t|\le1.02,\quad |S|\le2.07,\quad |S|^{-1}\le2.4,\quad
+ |h|^{-1}\le1.93,\quad|\be|\le.48,\quad|G|\le3.82,\\
+ |q|,|q_j|\le1.21,\quad |q|^{-1}\le2.07,\quad
+ |\mu|\le.30,\quad |O|,|1/2-O|\le.276,\quad
+ |\la|\le.52,\quad|ad|\le.95 .
+ \end{gathered}
+\]
+Indeed $|\im t|<.026$, $0\le\re t\le1.031$. Use cross multiplication for the rate, as in Section~\ref{upder}. Use $|t_D|,|t_{DD}|\le1.98,6.5$ by $s/h,2(1-t)s/h^3$ and $|s|+|1-t|^2\le1.01$. For the load series use ratio $1.032$ with $|r_{z_\delta}|_1<1.18$. The rational check in \fn{analytic/sensitivity.py} gives
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+&0&1&2\\\midrule
+$B_0$ &4&24&260\\
+$R_j$ &13&270&5200\\
+$J_s$ &25&110&\\
+$J_r$ &55&225&\\
+$L_1$ &6&14&\\\bottomrule
+\end{tabular}
+\end{center}
+The end partials of $B_0,R_0$ retain $p$ and the two transport factors are bounded by $1.01$.
+
+\subsection{The derivative estimate}
+Take
+\[
+ |\omega_c|\le\min(.20,1.5Z+k_V),\quad
+ |\omega_D|\le\min(.46,.67Z),\quad
+ |\omega_{DD}|\le\min(1.50,2.2Z)
+\]
+using $A/Z=\gamma<.322$. In units of $\HH_X$ the norms in $\ddc$ of
+$Z^2 b_X,Y^2 Z a_X,k_X,Y^2 k_V a_X$ are bounded by $351,284,9,10^{-6}$ respectively by \eqref{toprecover}--\eqref{topprod}. The two static $B_0$ entries therefore cost at most $520\cdot351$. For each kinetic part use
+\[
+  1600|\omega_c| b_{X,j}
+       +136|w_X+\omega_D u_X|+6Z|u_X|
+\]
+as in the proof of \eqref{mixedH}, since $5200\cdot.20+270(1+.46)<1600$ and $540\cdot.20+13(1+.46)<136$.
+
+On $Z\ge.005$ use $14a_X$ for the variation of $L_1$. Otherwise we are in the exterior region of the calculation of Section~\ref{top} in the sense of small $x/e$. Use $|X_{r,\delta}|\le1.8A$, $|z_\delta|\le7.6A^2$ and
+$|F_\delta-F_{o,\delta}|, |w_{t,\delta}-w_{o,\delta}|\le 1800 A^2$ at the reference. Thus $|q_\delta-q_{o,\delta}|<60000 A^2$ by $q=w_t(1/S-p\be)$. With the frozen addition,
+\[
+ |q-r_{z_\delta}\qb|\le35 Z+k_V,\qquad
+ |(r_{z_\delta}-R_E)E|\le4 Z^2\Sigma_E,\qquad
+ |z_\delta(1-z_\delta)|\le Z^2,
+\]
+since $A^2<.098 Z^2$ on this region. By \eqref{loadcancel} both regions are covered by
+$25k_X+(4500Z+110k_V)a_X$. With the preceding estimates this gives
+\[
+                  \N(\Pi_{\delta,X})<8\cdot10^6\HH_X
+\]
+for $\HH_X>0$. On the exterior at intervening heights use the factored load estimate for all sufficiently small $x$ at fixed positive label and $Z\le4.6\nu$. This gives finiteness before estimation by the argument of Section~\ref{transfer}.
+
+From \eqref{toppert}, \eqref{toplim}, \eqref{toptransport} and Cauchy's formula at fixed addition,
+\[
+ \HH_{V_1}\le 420\cdot10^6
+    (1.3\cdot10^{-27}+8\cdot10^6\cdot1.21\cdot10^{-25})<4.1\cdot10^{-10}.
+\]
+The bound $[E_X]\le66\HH_X$ with the proof of Section~\ref{powerpeak} gives the two power estimates in \eqref{topmove}. Use $2.4,3\cdot10^6$ as bounds on first partials of $G_1$ and their spin derivatives with the addition fixed. For the other two results apply \eqref{toplim} directly to $L_a(1)$ and use \eqref{spatial} with $|e+1/e-1|<16$, $|f-f_\star|<3\cdot10^{-12}$ at the pole and Cauchy on radius $.045$ about zero.

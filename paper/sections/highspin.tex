@@ -1,0 +1,88 @@
+
+\section{Variation of power close to extremality}\label{highspin}
+With $s_c$ from \eqref{highb}, we use the following allowances,
+\begin{align}
+ |\mathcal P-\mathcal P_\star|&<8\cdot10^{-22},&
+ |\pd_{s_c}(\mathcal P-\mathcal P_\star)|&<3\cdot10^{-5},\notag\\
+ |\kappa-\kappa_\star|&<10^{-9},&
+ |L_a(1)-L_{a\star}(1)|&<4\cdot10^{-13}.                       \label{highmove}
+\end{align}
+
+\subsection{Displaced profiles}
+Use $\tau=.051$, $|\delta|\le10^{-6}$ in spin. For the gradient term independent of the correction, use the verification below of
+\begin{equation}
+ \N((g_\delta,0,0))<9\cdot10^{-27},\qquad
+ |g_\delta|\le2\cdot10^{-16} A^2 y^{1/4}.                      \label{hightransport}
+\end{equation}
+In \eqref{highb}, $b_{s_c}=110/(60+10s_c)^2$, so $|\delta b|\le4.5\cdot10^{-8}$. For the other gradient term, use Section~\ref{transfer} with $|\pd_b\log X_r|<18$, $|\pd_b\Theta|<9$ while in the radial ellipse $1.035$. At the real spin $|\arg X_r|\le.051$ and $|\im\Theta|<.019$. Hence $|\im\Theta|<.020$, $|X_r|<1.002$, $|1-X_r|\le1.01$, $|1+b_\delta X_{r,\delta}^2|>.999$. Changes in $\al_\delta/\al,z,\be$ are below $10^{-5}$ by the same identities, and $|\be_\delta'|\le1.03A$.
+
+Use $24$ on the six rows as in Section~\ref{topspin} and $600$ on $V_r,W_r$. Changes in $F,w_t$ are below $.00007$ by
+\[
+ .045\cdot48+.944(48+18\cdot.045\cdot24)<66 .
+\]
+Changes in $S,h$ are below $.00015,.00010$ and in $q,q_j$ below $.002$. For the latter use relative changes in $w_t,h,S$ with the trial bounds. In $C$ the prefactor of $X_r B_r$ has relative change below $.002$ and displaced modulus below $4.9A$. The change of this row due to the radial angle costs at most $24\cdot9\cdot4.5\cdot10^{-8}/.012$ by Cauchy. Thus $|C_\delta|\le\min(.205,7.35A)$ at the displaced trial.
+
+Include the addition $s_1 V$, $0\le s_1\le1$, as in Section~\ref{transfer}, using $|\delta t|\le4.1p|u_V|$ for this change and $|u'_V|<10^{-4}$ by \eqref{highlim}. Then
+\[
+\begin{gathered}
+ |s|,|1-t|\le1.02,\quad |S|\le2.07,\quad |S|^{-1}\le3.04,\quad
+ |h|^{-1}\le1.98,\quad|\be|\le.493,\quad|G|\le4.10,\\
+ |q|,|q_j|\le1.25,\quad |q|^{-1}\le2.07,\qquad
+ |\mu|\le.30,\quad |O|,|1/2-O|\le.28,\quad
+ |\la|\le.52,\quad |ad|\le.98.
+\end{gathered}
+\]
+For the rate use cross multiplication with the undisplaced slopes. Use $|t_D|,|t_{DD}|\le2.04,7$ by $s/h,2(1-t)s/h^3$ and $|s|+|1-t|^2\le1.01$. With the ratio $1.032$ and $|r_{z_\delta}|_1<1.18$, $|r_{z_\delta}\qb|<1.48$, the rational derivative check in \fn{analytic/sensitivity.py} gives
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+&0&1&2\\\midrule
+$B_0$&6&32&350\\
+$R_j$&14&300&6100\\
+$J_s$&26&115&\\
+$J_r$&58&240&\\
+$L_1$&6&14&\\\bottomrule
+\end{tabular}
+\end{center}
+The end partials of $B_0,R_0$ retain $p$, with both transport factors bounded by $1.01$.
+
+\subsection{Energy of the spin derivative}
+Use the bounds
+\[
+ |\omega_c|\le\min(.21,2.5Z+k_V),\qquad
+ |\omega_D|\le\min(.48,.72Z),\qquad
+ |\omega_{DD}|\le\min(1.95,3Z).
+\]
+Indeed $\gamma<.327$, $|\be_\delta'|\le1.03A$ and $\omega_D=y\be_\delta' t_D$.
+
+
+By \eqref{hightrace}--\eqref{highprod}, in units of $\HH_X$ the norms of $Z^2 b_X,Y^2 Z a_X,k_X,Y^2 k_V a_X$ are bounded by $165,139,9,10^{-6}$. Hence the two static entries cost at most $700\cdot165$. In the argument for \eqref{mixedH} use for each kinetic part
+\[
+   1800|\omega_c|b_{X,j}+155|w_X+\omega_D u_X|+10Z|u_X|
+\]
+by $6100\cdot.21+300(1+.48)<1800$, $600\cdot.21+14(1+.48)<155$ and $14\cdot.21\cdot3<10$.
+
+Where $Z\ge.0022$ use $14a_X$ for the load variation. Else $A<.00054$, so the point is at large radius by the lower bound through $\xi=2$ in Section~\ref{high} and the metric formula thereafter. More explicitly, for $t_r=e\sinh\xi\ge.106$ and $t_r\le500$, $A\ge t_r/(2+2\sqrt{e^2+t_r^2}+t_r^2)>.0019$. Therefore in the small-$Z$ case we have $|X_{r,\delta}|\le1.8 A$ and $|z_\delta|\le7.6 A^2$. At the displaced trial
+\[
+ |F_\delta-F_{o,\delta}|,|w_{t,\delta}-w_{o,\delta}|\le1950 A^2,
+ \qquad |q_\delta-q_{o,\delta}|<120000 A^2
+\]
+using $q=w_t(1/S-p\be)$. Including the addition, we have
+\[
+ |q-r_{z_\delta}\qb|\le35 Z+k_V,\qquad
+ |(r_{z_\delta}-R_E)E|\le4 Z^2\Sigma_E,\qquad
+ |z_\delta(1-z_\delta)|\le Z^2
+\]
+since $A^2<.060Z^2$ here. Thus \eqref{loadcancel} gives the common bound $26 k_X+(7000 Z+115 k_V)a_X$. This proves
+\[
+                     \N(\Pi_{\delta,X})\le10^7\HH_X .
+\]
+As in Section~\ref{topspin} the factored form for sufficiently small $x$ at fixed positive label gives finiteness at intervening heights.
+
+By \eqref{highpert}, \eqref{highlim}, \eqref{hightransport} and Cauchy at fixed addition, the derivative satisfies
+\[
+ \HH_{V_1}\le320\cdot10^6(9\cdot10^{-27}+10^7\cdot6.46\cdot10^{-25})
+          <2.07\cdot10^{-9}.
+\]
+With $[E_X]\le29\HH_X$ this implies the two power estimates in \eqref{highmove} as in Section~\ref{powerpeak}, using $2.4,3\cdot10^6$ for the bounds on first partials of $G_1$ and their spin derivatives at fixed addition. The wall result follows by the slope estimate in \eqref{highlim}. At the pole $|f-f_\star|<4.4\cdot10^{-12}$ by $|f_\star|<1.04$. Use \eqref{spatial} with $|e+1/e-1|<34$ and Cauchy on radius $.045$ about zero for the remaining bound.
+

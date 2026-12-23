@@ -1,0 +1,67 @@
+\section{Proof of the main theorems}\label{assembly}
+We collect where each statement is proved. On every band the argument has the same steps. The approximate solution of the band has a residual below the stated tolerance. The Hermitian form is positive on the contours of the band. The linearized equation is solvable, with the stated bounds. The iteration of Section~\ref{newton}, with the constants of the band, converges to a solution $D$ of $\Ec=0$ that is real, even and holomorphic in a strip. Table~\ref{assemblytable} gives the places.
+
+\begin{table}[ht]
+\centering\small
+\caption{Where the parts of Theorem~\ref{main} are proved. The sections on the first band, \fn{stage3}, contain the full arguments and the appendices the changes.}\label{assemblytable}
+\begin{tabular}{lllll}
+\toprule
+Band & Inverse and iteration & Residual and boxes & Magnetic dominance & Local uniqueness\\\midrule
+\fn{stage3} & \ref{cont}--\ref{newton} & \ref{atlas}, \ref{certificate} & \ref{physical} & \ref{real}\\
+\fn{stage4} & \ref{higher} & \ref{hcheck} & \ref{highmag} & \ref{hrealuniq}\\
+\fn{stage5} & \ref{beyond} & \ref{lastcert} & \ref{thirdmag} & \ref{thirdreal}\\
+\fn{stage6} & \ref{lower} & \ref{lowcheck} & \ref{lowfield} & \ref{lowreal}\\
+\fn{stage10} & \ref{top} & \ref{topcheck} & \ref{topmag} & \ref{topreal}\\
+\fn{stage14} & \ref{high} & \ref{highcheck} & \ref{highfield} & \ref{highreal}\\
+\fn{A}--\fn{I}, \fn{T} & \ref{uniformslow} & \ref{slowproof} & \ref{slowfield} & \ref{integrated}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The bands of Table~\ref{bandtable} cover $0<b\le33/35$. For the slow bands this is the exact covering of Section~\ref{slowcompleted}. Fix a spin and a band containing it, and let $D$ be the solution constructed there.
+
+(i) On the real axis $q>0$ and $h>0$, so $t$ increases strictly with $p$ from $0$ to $1$ at each radius. Hence $p$ is a single-valued function on the open hemisphere. Its analyticity for $p>0$ is stated in Section~\ref{physical} and uses Morrey's theorem \cite{Morrey} away from the light surfaces, together with the analyticity in $\z$ at them.
+(ii) The regularity at the axis and on the future horizon is Section~\ref{polar}. The outgoing condition holds by the choice of $L$, Section~\ref{maxwell}.
+(iii) The sections in the fourth column of Table~\ref{assemblytable} give a positive lower bound of $\K\RR+pL^2q^2$ divided by the vanishing factors, including at $\z=0$, so \eqref{invinverse} is positive.
+(iv) Both end slopes are positive. Therefore $0<\Om<\Omh$ and $-\Om H_{\rm pol}>0$ for $p>0$. The integrand in \eqref{powerdef} is bounded.
+(v) This is Lemma~\ref{roots} and its counterpart on each band.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{family}]
+Local analyticity in the spin on one band is Section~\ref{analytic}. Where two bands overlap, both constructions give a solution at the comparison spin. The two approximate solutions differ there by less than the comparison distance, by the finite calculation named in the section on checks of the band. Each exact solution is much closer to its own approximation. The comparison theorem identifies the two solutions at that spin, and the identity theorem for analytic functions identifies them on the overlap. The comparison radius is at least $.004$ on every band (Theorem~\ref{realunique} and the sections in the last column of Table~\ref{assemblytable}). This gives the second statement.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\caption{Bounds for the power on the finite-spin bands, from the sections named in the last column. Here $\pd$ is the derivative with respect to the spin parameter of the band, which increases with $a$.}\label{powertable}
+\begin{tabular}{lllll}
+\toprule
+Band & $\PP$ & $\pd\PP$ & $\pd(b\PP)$ & Section\\\midrule
+\fn{stage6} & $1.0130$ to $1.0422$ & $.0108$ to $.0170$ & positive & \ref{joinlow}\\
+\fn{stage3} & $1.0364$ to $1.0473$ & $-.029$ to $.016$ & positive & \ref{events}\\
+\fn{stage4} & $.98698$ to $1.0430$ & $-.0441$ to $-.0119$ & positive & \ref{crossbenchmark}\\
+\fn{stage5} & $.9152$ to $.9880$ & $-.0372$ to $-.0342$ & above $.0345$ & \ref{lastcert}\\
+\fn{stage10} & $.8578$ to $.9182$ & $-.0349$ to $-.0257$ & above $.0111$ & \ref{topcheck}\\
+\fn{stage14} & $.818$ to $.861$ & $-.0284$ to $-.016$ & above $.0031$ & \ref{highcheck}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{mainpower}]
+By Section~\ref{powerpeak} the ratio of $\power$ to $\pi\Omh^2/3=\pi b/12$ is
+\[
+   \PP=12\int_0^1y^3\frac{q_o}{(q_o+q_i)^2}\dd y ,\qquad p=y^2 .
+\]
+It is a continuous function of the spin by Theorem~\ref{family}, and $b=4\Omh^2$ increases strictly with $a$. So the signs of the derivatives on the bands decide everything.
+
+\emph{Monotonicity.} For $0<d\le33/160$ the ratio $\PP$ increases strictly by Theorem~\ref{slowrise}. Table~\ref{powertable} covers the remaining spins. On \fn{stage6} the ratio increases, and on \fn{stage4}, \fn{stage5}, \fn{stage10} and \fn{stage14} it decreases. On \fn{stage3} it has exactly one critical point, a strict maximum, which is enclosed with its value in Section~\ref{events}. There $b=.28496\ldots$, which belongs to no other band. Hence $\PP$ increases up to this point and decreases from there on. It exceeds one up to the maximum, since it increases from the limit one. On the decreasing part it passes through one exactly once, in \fn{stage4}, at the spin enclosed in Section~\ref{crossbenchmark}. The power $\power=\pi b\PP/12$ increases strictly for $d\le33/160$ and on \fn{stage6}, where both factors do. On the other bands this is the fourth column of the table.
+
+\emph{The limit.} As $d\downarrow0$, Proposition~\ref{dilestimate} and the expansion of the comparison slopes at the end of Section~\ref{dilog} show that $q_o$ and $q_i$ tend to $1/(2-p)$ in the norm $[\,\cdot\,]$ used there. The first partial derivatives of $q_o/(q_o+q_i)^2$ are bounded there, since $q_o+q_i>.99$, and $12\int_0^1y^3|f|\dd y\le6\sqrt{4/5}\,[f]$ as in Section~\ref{powerpeak}. Therefore
+\[
+   \PP\to12\int_0^1y^3\,\frac{2-y^2}4\dd y=3\Big(\frac12-\frac16\Big)=1 .
+\]
+
+\emph{The expansion.} By \eqref{rising}, $d\,\pd_d\PP=\frac85(1-\varphi(1))d^2+O(d^{7/2})$, where $1-\varphi(1)=(67-6\pi^2)/18$. Divide by $d$ and integrate from zero, where $\PP=1$. This gives $\PP=1+\frac45(1-\varphi(1))d^2+O(d^{7/2})$ with $d=2\Omh$.
+\end{proof}
+

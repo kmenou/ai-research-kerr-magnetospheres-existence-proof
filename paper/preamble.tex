@@ -1,0 +1,114 @@
+% Preamble and macros
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,top=1.07in,bottom=1.02in,headheight=15pt,headsep=19pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\renewcommand{\ttdefault}{pcr}
+\usepackage{microtype,booktabs,graphicx,xcolor,enumitem,fancyhdr,titlesec,mathrsfs}
+\definecolor{ink}{HTML}{162A41}
+\definecolor{teal}{HTML}{066C71}
+\definecolor{burnt}{HTML}{9D421E}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered]{hyperref}
+% shown on the title page and in the footer
+\newcommand{\paperversion}{Version 0.1, 23 December 2026}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\runninghead}
+\fancyhead[R]{\sffamily\small\color{ink}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[L]{\small\sffamily\color{ink}\paperversion}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+% The section right after a part title does not start another page: \partheading switches \clearpage off, the section title switches it on again.
+\let\realclearpage\clearpage
+\titleformat{\section}{\global\let\clearpage\realclearpage\sffamily\Large\bfseries\color{ink}}{\color{teal}\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{\thesubsection}{.6em}{}
+\setlist{leftmargin=*,itemsep=3pt}
+\newtheoremstyle{result}{9pt}{7pt}{\normalfont}{}{\bfseries\sffamily\color{teal}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pd}{\partial}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sn}[1]{\lVert #1\rVert}
+\newcommand{\fn}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\Ec}{\mathscr E}
+\newcommand{\Dc}{\mathcal D}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\wbar}{\widetilde w}
+\newcommand{\Ebar}{\widetilde E}
+\newcommand{\Oc}{\Omega}
+\newcommand{\oh}{\Omega_H}
+\newcommand{\ih}{\mathrm i}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\ds}{D_*}
+\newcommand{\power}{P_{\rm N}}
+\newcommand{\rem}{\mathfrak r}
+\newcommand{\kz}{k_0}
+\newcommand{\er}[1]{\cdot 10^{#1}}
+\newcommand{\ddotop}{\partial_\ell^2}
+\newcommand{\tD}{\mathsf D}
+\newcommand{\vect}{\boldsymbol}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[2]
+\newcommand{\Om}{\Omega}
+\newcommand{\Omh}{\Omega_H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\N}{\mathcal N}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\Y}{\Upsilon}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ddc}{\mathfrak d}
+\newcommand{\gam}{\gamma}
+\newcommand{\om}{\omega}
+\newcommand{\la}{\lambda}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\eps}{\epsilon}
+\newcommand{\z}{\zeta}
+\newcommand{\qb}{\boldsymbol q}
+\newcommand{\zq}{\boldsymbol\gamma}
+\newcommand{\et}{\eta}
+\newcommand{\de}{\delta}
+\newcommand{\cte}{\mathrm{ext}}
+\newcommand{\zz}{\mathfrak z}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\exd}{\mathrm e}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\zzr}{z_{\rm r}}
+\newcommand{\ar}{\alpha_{\rm r}}
+\newcommand{\pg}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\nz}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\rstar}{\mathfrak r_\star}
+\newcommand{\DM}{D_\star}
+\newcommand{\Qm}{\mathbb Q}
+\newcommand{\Hm}{\mathbb H}
+\newcommand{\Dm}{\mathbb D}
+\newcommand{\Am}{\mathbb A}
+\newcommand{\Bm}{\mathbb B}
+\newcommand{\Cm}{\mathbb C}
+\newcommand{\Xm}{\mathbb X}
+\newcommand{\jm}{\mathfrak j}
+\newcommand{\mB}{\mathbf B}
+\newcommand{\mK}{\mathbf K}
+\newcommand{\brac}[1]{\left(#1\right)}
+\newcommand{\op}{\operatorname}
+\raggedbottom
+\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}\renewcommand*\l@subsection{\@dottedtocline{2}{2em}{2.8em}}\makeatother
+% heading of an appendix: a page of its own is not needed, the first section follows on the same page
+\newcommand{\partheading}[1]{\clearpage\phantomsection\addcontentsline{toc}{part}{#1}\noindent{\sffamily\LARGE\bfseries\color{ink}#1\par}\vspace{6pt}\hrule\vspace{10pt}\global\let\clearpage\relax}

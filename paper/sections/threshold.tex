@@ -1,0 +1,272 @@
+\section{Is the first sub-half-speed region polar?}\label{capfront}
+Here we go beyond a purely local expansion at the axis. We shall show that for every labeled line throughout \eqref{spinparam} with $a\le a_c$ one has $\Om>\Omh/2$, with the limiting equality only on the axis. Above $a_c$ a genuine interval next to the axis rotates below half speed. We also enclose the lowest rate anywhere on the hemisphere at one such spin.
+
+The difficulty is to distinguish the small positive term at $a_c$ from zero arbitrarily close to the pole. We include quantitative estimates for this purpose. In this section
+\[
+ p_c=2^{-40},\qquad
+ d_i(p)=\frac{q_i-1/2}{p},\qquad d_o(p)=\frac{q_o-1/2}{p},
+ \qquad g_a(p)=\frac{L_a(p)}p .
+\]
+These two $d_j$ are used only in this section. Values at zero are limits. We use the following bounds on the reference at the outer end, with their verification below,
+\begin{equation}
+ .90<F_{o\star}<1.02 \quad(0\le p\le10^{-6}),\qquad
+ .21<d_{o\star}<.26 \quad (p_c\le p\le10^{-6}).
+                                                               \label{foedge}
+\end{equation}
+
+\subsection{A quantitative polar bound}
+For $0<p\le p_c$ let $m(p)$ be the supremum of $|q-1/2|$ and $|q_j-1/2|$ on $S_{.047}$ over all positive labels up to $p$. Then
+\begin{equation}
+ m(p)\le \min(1.6\cdot10^4 p,\ 5p+2\cdot10^{-15}p^{1/8}),
+           \qquad m(p)^2/p\le 50p+2\cdot10^{-13}.            \label{roughcap}
+\end{equation}
+The second term in the minimum follows from the trial and \eqref{realbound}. Thus $m(p_c)<4.6\cdot10^{-12}$. In the exact pressure equation
+\begin{equation}
+ \Gamma_1^*=\mathcal I\big(\Gamma_0^*-
+                         y(\pd_\z-\chi)\Gamma_2^*\big)           \label{presscap}
+\end{equation}
+on the two contours and the real line use $\gamma^2$ as the unit. The first entry $\Gamma_0^*$ costs at most $14m^2+14p$. This follows from $N=2(q-1/2)^2/q$, the derivative table and $|C|\le.101$. The radial term costs at most $50p$. In fact
+\[
+    y\Gamma_2^*=p\big(\al^2 R_0 C+(bp/16)R_1 C\big).
+\]
+The two products $R_j C$ have modulus at most $.81$ and their derivatives have modulus below $21$. Take radius $.04$ on the trial and $.0005$ on the difference. On these smaller circles the change in $C$ is below $4\cdot10^{-11}$ by a further Cauchy estimate of radius $.0005$ and the margin $.28(.053125-.047)>.0017$. Use $|\chi|<30$ or the oddness argument of Section~\ref{pressure}. The averaged bounds remain valid.
+
+On the left, freeze the three slopes at $1/2$, with $D,C$ held fixed. The resulting entry is bounded by $17p$, since $L_1=-8z(1-z)$ and
+\[
+     |z(1-z)|/A^2=2r_+|(r+r_+)/(r-r_-)|<12.
+\]
+Here $8 Y^2 A^2\le bp/2$. Restore the slopes with the row \eqref{div} of the trial. The error of this linear approximation costs at most $10^{-6}m$: all state changes from the reference during this calculation have total size less than $3\cdot10^{-11}$ and first partials of the row are below $2000$ by \eqref{signed} and the derivative table. Evaluating at the two trial roots and then the edges as for \eqref{Mgain} yields
+\[
+ m(p)\le 177(81p+14m(p)^2+10^{-6}m(p)).
+\]
+This proves the first assertion. For the second use the first bound below $6\cdot10^{-22}$ and the square of the other bound with a factor two above it.
+
+\subsection{Inner estimate}
+On the circle $|\z|=.04$ one has
+\[
+  .0056<A<.009,\quad |\chi|<26,\quad |C/\al|<.72,\quad
+                   |(R_0 C)'|<2 .
+\]
+Use the metric formula, \eqref{regular} and the interior margin. For the derivative use $|R_0|<2.01$ at these labels, $|\al'|<.24$, and Cauchy of radius $.04$ on $R_0 C/\al$ for the trial. The change of the derivative of $R_0 C$ is less than $10^{-6}$ by two circles of radius $.001$. In particular
+\begin{equation}
+               |q-1/2|\le4p\qquad(|\z|\le.04).               \label{qincap}
+\end{equation}
+Indeed on the circle divide \eqref{presscap} by $p\al^2$. Apart from $N'(q)/(pS)$ the left side has modulus less than $5$. The $B_1$ contribution is below $1.2$, the frozen load contribution is bounded by $b\cdot12/2$, and changing the slopes there costs less than $10^{-5}$ by \eqref{roughcap}. The radial quadratic term is below $.001$. Before averaging, $|\Gamma_0^*/(p\al^2)|<10^{-6}$ by \eqref{roughcap}, $|(B_1)_D|,|(R_0)_D|,|C_D|\le100p$ and the factor $bp/(16A^2)<8\cdot10^{-10}$ for the other radial term. The radial divergence costs less than $2.5$ by the circle estimates. Use $|N'(q)|\ge7.99|q-1/2|$, $|S|<2.05$ and then the maximum principle.
+
+
+We will use $|d_o|<.27$ on these same labels, proved independently in the next subsection. Write $s_0=\al'(0)=(1-b)/4$, $\Lambda_0=(z(1-z)/\al^2)(0)$ and $C_1=C'(0,p)$. The claim for the inner trace is
+\begin{equation}
+                    |d_i(p)-d_i(0)|<12000p.                  \label{dicost}
+\end{equation}
+A useful way of retaining the cancellation is to set $\z=0$ \emph{after} dividing by $\al^2$. The quotient of the left side of \eqref{presscap} by $p\al^2$ becomes
+\[
+ \frac{N'(q_i)}{pS_i}+(B_1)_q
+  -\frac{b\la\Lambda_0}{2q_i}
+  -\frac{b\la^2 q''(0,p)}{2q_i s_0^2}
+  +\frac{bp\la^2 G_i C_1^2}{2s_0^2}.
+\]
+In fact $\mu=\la q_i-(1-z)/2$, $q-q_i=q''(0,p)\z^2/2+O(\z^4)$ and $C/\al$ tends to $C_1/s_0$. In the same quotient the radial term before averaging is
+\[
+  2 R_0 C_1+\frac{bp}{16s_0}(R_1 C/\al)''(0,p).
+\]
+This follows by applying $\pd_\z-\chi$ to a multiple of $\al$. The average after division sends a constant to half the constant.
+
+For detail, $|F_i-f_i|\le20p$ by \eqref{qincap}, integrating the slope and using the definition of $D$. Cauchy's estimate gives $|q''(0,p)|\le5000p$ and $|C_1-C_a'(0)|\le5001p$, using also $|\be''(0)t_i|<p$. Here $C_a=f'/(2f)$. In the left side above the errors on replacing the first three terms by
+\[
+       4d_i(p)/f_i,\qquad 2\be(0)-1+ad,\qquad -b\Lambda_0/2
+\]
+are below $2000p,100p,150p$, respectively. Use $|N'(q)-8(q-1/2)|\le26|q-1/2|^2$, $|S_i-2 f_i|<44p$, $|\la-1/2|<2.2p$ and $|O-1/4|<1.1p$. The last two terms cost at most $26000p$ and $p$, since $s_0>.1437$ and $|C_1/s_0|\le.72$. For the radial average the error relative to $2 C_a'(0)$ is below $11800p$, using $|R_0-2|\le30p$, $|C_1|<.16$ and $|(R_1 C/\al)''(0,p)|\le7200$. The averaged zeroth entry is below $400p$, since the neutral term costs at most $14\cdot16p$ before averaging and $|C_D/\al|<3p$. The leading constants are exactly those in Section~\ref{poleturn}. Multiplying the sum of errors by $f_i/4<.26$ proves \eqref{dicost}.
+
+
+\subsection{At the outer zero}
+In the remainder of this section write $x_o=\exp(-\xi)/e$. For $x_o\le 10^{-6}$ use
+\[
+    1.99 x_o<A<2.01 x_o,\quad
+    |z|<4.5 A^2,\quad |\be|<2 A^2,\quad |\be'|<3 A^2 .
+\]
+The first inequality follows from $r=1+\tfrac12\exp(-\iu\im\z)/x_o+O(x_o)$ where the error is bounded by $x_o/2$. The others follow as in \eqref{referenceend}. Integrating $C_\star+\be'(1-t_\star)$ along a horizontal ray gives
+\begin{equation}
+ |D_\star-D_{o\star}|\le34 x_o^2,\qquad
+                  |F-F_o|\le130x_o^2+1.1\cdot10^{-13}.       \label{farcl}
+\end{equation}
+Use \eqref{realbound} and $F_D=S/h$ for the second estimate, allowing for the $\be$ term. These estimates include the complex arguments used below, by the convergence in Section~\ref{fred}.
+
+At the actual outer zero for $0<p\le p_c$, the relation $\K=0$ gives
+\begin{equation}
+    .0085p<A^2<.055p,\qquad .045 y<x_o<.12 y.               \label{osroot}
+\end{equation}
+Indeed $\K>0$ at $x_o=10^{-6}$, and beyond this point use the bounds on $S$, $c$, $z$ and \eqref{roughcap}. With all angles and derivatives taken at this fixed real radius, put
+\[
+      H_{\rm a}=\frac{\Gamma_1^*}{p\al^2},\qquad
+      B=q_o-z(q_o+q_i)>0.
+\]
+At the zero, differentiating the original density and subtracting the null contribution gives
+\begin{align*}
+ S p H_{\rm a}&=2(1-t)/h-c^2/(2B^2),\\
+ q_o&=\frac c2\sqrt{\frac h{1-t-h S p H_{\rm a}/2}}+z(q_o+q_i).
+\end{align*}
+For $|H_{\rm a}|\le1$ this implies
+\begin{equation}
+ \left|d_o-\frac F4-\frac{ad F}{2}A\right|
+             \le .27 |H_{\rm a}|+50(p+m(p)).                 \label{outeracc}
+\end{equation}
+In the square root use $|(1-v)^{-1/2}-1-v/2|\le |v|^2$ for $|v|<.01$, $|1-h|\le p^2$ and $c=1-ad\,O\,p S$. The term in the first quotient gives $(1-ad)F/4$ in $d_o$, up to $.27|H_{\rm a}|+10(p+m(p))$. Use
+\[
+  z/p=2r_+ b\mu^2 S c^{-2}(1-2r/R)^{-1},\qquad
+              |(1-2r/R)^{-1}-1-2A|\le 12A^2
+\]
+for the other term, with $|O-1/4|\le m(p)$ and $|\mu^2-1/16|\le m(p)+p$.
+
+First, uniformly for all smaller labels at this radius, $|C|<1.3\cdot10^{-12}$ and $|C'|<5\cdot10^{-11}$. Take a circle of radius $.04$ on the trial $C_\star$ and the potential correction. Use \eqref{referenceend}, $|u_V|\le1.6\cdot10^{-14}$ and \eqref{osroot}. Then \eqref{presscap} gives $|H_{\rm a}|<10^{-8}$. In fact, dividing each term before averaging by $\al^2$ times the corresponding integration label, the neutral contribution costs at most $14m(p_s)^2/p_s$, with $p_s$ that label. The $B_1$ term costs at most $100p_s$. In all radial terms $bp_s/(16 A^2)<1.1$ by the root formula. Use $|R_j'|\le 300$ by Cauchy, $|\chi|\le1.01$ and $|C_D|\le 10p_s A^2$. In particular \eqref{outeracc} and \eqref{farcl} give
+\begin{equation}
+              |d_o(p)-f_o/4|<2\cdot10^{-7}.                 \label{doclear}
+\end{equation}
+Here $|F_o-f_o|<10^{-10}$ by integrating \eqref{roughcap} in its second form. This proves the independent bound used in \eqref{dicost}.
+
+
+\subsection{A uniform estimate on the scale of the cubic term}
+We need a finer result for $b\ge.35$. We give details of the small-radius-of-flux estimates because the absolute errors in \eqref{realbound} would eventually exceed the term whose sign is needed.
+
+First, for $0<p\le p_c$,
+\begin{equation}
+             |q-q_o|\le .002p
+       \qquad(x_o\le10^{-6},\ \z\in S_{.047}).                \label{smallouterq}
+\end{equation}
+To see this, replace just $q$ by $q_o$ on the left of \eqref{presscap}. In units of $p\gamma^2$ the static contribution to the replacement is $\al^2/\gamma^2$ times
+\begin{equation}
+       \frac{N'(q_o)}{pS}+(B_1)_q(q_o)
+                  +\frac{b z(-O+z/4)}{2q_o^2\al^2}.          \label{cancelslope}
+\end{equation}
+The terms differ from $4d_o/F$, $-1+ad$, $-ad$ by less than $10^{-8},10^{-8},4\cdot10^{-6}$ respectively, using $|2r/R|\le4.1\cdot10^{-6}$ in the last term. Thus the sum has modulus less than $7\cdot10^{-6}$ by \eqref{doclear} and \eqref{farcl}. Throughout this outer region one has $|C|<8\cdot10^{-11}$, $|C'|<2\cdot10^{-8}$ by \eqref{referenceend} with Cauchy on the trial at radius $.04$ and on the potential difference at $.005$. These estimates also hold in the one-sided limits on the contour. The radial quadratic term on the left and the pressure average on the right together cost less than $10^{-6}$ in the indicated units. Indeed use \eqref{roughcap} and the preceding radial estimates, now with $|\al|^2/\gamma^2$ and $bp/(16\gamma^2)$ as convex weights, $|R_j'|\le2000$ and $|C_D|\le 10p A^2$.
+
+On the two graph edges the slope coefficient \eqref{div} has modulus greater than $.013$ throughout this replacement, by \eqref{ks} and the small perturbations. More precisely the secant coefficient differs from the reference derivative by less than $10^{-6}$ by the same bounds as in \eqref{roughcap}. On the vertical closure $x_o=10^{-6}$ use $A^2>4p$, which gives modulus greater than one. The maximum principle for $q-q_o$ proves \eqref{smallouterq}.
+
+We now estimate the radial derivatives at an outer root with $x_o=X_c\le2\cdot10^{-9}$. On the disk of radius $.02$ around the real root, for any label $s$ in the range
+\[
+               512 X_c^2\le s\le 500 X_c\le10^{-6},
+\]
+one has
+\begin{equation}
+            |q-q_o|\le 20 X_c^2+10^{-9}s.                    \label{third}
+\end{equation}
+Here $s$ temporarily denotes flux. We provide the constants. For all labels below $10^{-6}$ in this disk,
+\[
+ |q-1/2|\le5.1s,\quad .209<d_o<.261,\quad
+ .899<\re F<1.021,\qquad |C|<6\cdot10^{-13},\quad |C'|<4\cdot10^{-11}.
+\]
+The first two assertions follow from \eqref{smallouterq}, \eqref{doclear}, \eqref{foedge} and \eqref{realbound}. For the last two take radius $.03$ on the correction and $.04$ on the trial with \eqref{referenceend}. We also have $|F-F_o|<2\cdot10^{-13}$ and $A<2.06 X_c$. In units of $bs$ the difference of the left sides before and after the replacement has modulus at least $.35|q-q_o|$. In fact the derivative of the potential contributes $-\mu^2/q^3$ within $.001$ of $-1/2$ whereas the other principal contribution is at most
+\[
+        \frac{2.06^2}{512\cdot.35}\,\frac{8.01}{1.79}<.107 .
+\]
+The common multiplier $\RR$ differs from one by less than $10^{-20}$. In \eqref{cancelslope} the total modulus is less than $.21$, using $|4d_o/F-1|<.19$ and errors at most $.001$ on the three terms individually. For the load variation use $|q_i-1/2|\le5.1s$ by \eqref{qincap} and the trial error. In the pressure identity, the remaining contributions in units of $bs$ are bounded by
+\[
+            .003 A^2/b+2\cdot10^{-10}s .
+\]
+Indeed before the average the neutral and $B_1$ terms cost at most $(14\cdot5.1^2+100)s A^2/b$. In $y\Gamma_2^*$, the derivative of either product $R_j C$ costs less than $6\cdot10^{-10}$ by $|R_j'|<350$. Use the coefficients $A^2/b$ and $s/16$, and $|C_D|\le10s A^2$ in the quadratic terms. This proves \eqref{third}.
+
+At $s=500X_c$ the exterior disk estimate preceding \eqref{wouter} gives
+\[
+ \big|(D-D_o)-(D_\star-D_{o\star})\big|
+           \le \frac{12 X_c^2 I_0}{\sqrt2\,500X_c}.
+\]
+Integrate $\Delta_X$ from the wall by Cauchy--Schwarz. All required labels exceed $(450 X_c)^2$. For smaller labels integrate \eqref{third} down to $512 X_c^2$ and \eqref{smallouterq} below that. Thus for every label through the label of the root and on the same disk
+\[
+ |D-D_o|\le 36 X_c^2+1.7\cdot10^{-7}X_c+
+       20 X_c^2|\log X_c|+5\cdot10^{-7}X_c+1.024 X_c^2
+                          <1.7\cdot10^{-6}X_c .
+\]
+Cauchy on radius $.02$ now gives at the center
+\begin{equation}
+        |C|<.00015 X_c,\qquad |C'|<.011 X_c .                \label{sharpc}
+\end{equation}
+For the metric derivative use $|\be''|\le 10 A^2$ and $t'=s_{\rm ang} C/h$ where $s_{\rm ang}=t(2-t)$. For $2\cdot10^{-9}<X_c\le.12\sqrt{p_c}$ use the original estimate $|u_V|\le1.6\cdot10^{-14}$ with radius $.045$ on the correction, so $|u_V'|\le3.56\cdot10^{-13}$ and $|u_V''|\le1.59\cdot10^{-11}$. With the trial estimates this gives \eqref{sharpc} with $.00020$ in the first entry. In this case \eqref{farcl} gives $|D-D_o|<2.1\cdot10^{-5} X_c$ by the triangle inequality.
+
+
+Return now to $p$ for the root label and set $X_c=\exp(-\z_o)/e$. At this radius, throughout the integral from the axis, \eqref{smallouterq} gives $|q-1/2|<.28p_s$. In particular the neutral and order-zero contributions to $H_{\rm a}$ are below $110p$ using \eqref{presscap}. In the radial term
+\[
+ |R_0|<2.01,\quad |R_1|<4.3,\quad |R_0'|,|R_1'|<.1.
+\]
+For the derivatives use $|q'|<10^{-8}$ by Cauchy applied to $q-1/2$ and $t'=t(2-t)C/h$. Now $bp/(16 A^2)<.57$ by $\K=0$ and $F>.899$. Using \eqref{sharpc} with $.00020$ and the factors $1/2$ and $1/3$ after averaging $p_s,p_s^2$ gives
+\[
+ |H_{\rm a}|\le 110p+
+       \left(\frac{2.01}2+\frac{4.3\cdot.57}3\right).0114 X_c
+                    <.003 y .
+\]
+From $|D-D_o|<2.1\cdot10^{-5}X_c$ and $|d_o|<.27$ we have $|F-f_o|\le .0001 X_c+10p$. The root formula gives $|A-\sqrt{bf_o/8}\,y|\le 10p$ using $|q_i-1/2|\le 4p$ and $\mu=-1/4+O(p)$. In \eqref{outeracc} replace $m(p)$ on the right by $4p$, since only the two end slopes enter that elementary expansion. It follows that
+\begin{equation}
+              |d_o-f_o/4-2K y|<.0015 y\qquad (b\ge .35).    \label{doref}
+\end{equation}
+Indeed $(ad f_o/2)\sqrt{bf_o/8}=2K$.
+
+Combining \eqref{dicost} and \eqref{doref} gives
+\[
+ |g_a(p)-\kappa-K y|<.007 y\quad(b\ge.35,\ p\le p_c).
+\]
+Here the denominator $2(q_o+q_i)$ differs from $2$ by at most $8.54p$. For lower spins \eqref{dicost} and \eqref{doclear} give $|g_a(p)-\kappa|<10^{-6}$. In that case $\varpi<.6$, and $\kappa>.00056$ by Section~\ref{events}. For $b\ge.35$ we have $K>.02$ from \eqref{foedge}. This proves strict positivity for $a\le a_c$ on the indicated interval of small flux. It also proves negativity there at $b=.4$, using $\kappa<-.00121$.
+
+
+\subsection{All other labels}
+The end polynomial gives two finite checks. In addition to \eqref{foedge} we have
+\begin{equation}
+                   g_{a\star}>.009 y
+      \quad(p_c\le p\le1,\ -1\le\varpi\le.77046894078),       \label{hemicheck}
+\end{equation}
+where the spin endpoint is above the upper bracket for $a_c$ expressed in the coordinate $\varpi$. To reproduce both checks use \fn{proof/hemisphere.py}. For each trace write $F=1+bU_j$ and use
+\[
+ (d_j)_\star=\frac{F^2+2b\,\pd_p U_j}{2S}
+     -{\bf1}_{j=i}\frac{b}{1+b}(F+pb\,\pd_p U_j),
+ \quad
+ g_{a\star}=\frac{d_{o\star}-d_{i\star}}
+               {2(1+p(d_{o\star}+d_{i\star}))}.
+\]
+Work on panels $11$ through $30$, indexed from zero. Convert each endpoint polynomial to ordinary powers of $Y$ and $\varpi$ by the Chebyshev recurrence. Here $y=s_c(3+Y)$ with $s_c$ the half-width in $y$. For the derivative with respect to $p$, use $(\pd_Y U_j)/(2s_c^2(3+Y))$. Before interval division, subtract from its numerator a polynomial multiple $d(\varpi)(3+Y)$ making the constant coefficient in $Y$ zero, and restore $d(\varpi)$ after division. Bisect the spin interval and the individual angular panels until direct interval substitution verifies \eqref{hemicheck}. On panels $11$ through $21$ use $128$ equal spin intervals across \emph{all} spins to check \eqref{foedge}, using bounds $.9001$ and $1.0199$ on the flux factor. Below $p_c$ use the first derivative bound on the flux factor in Section~\ref{masschecks}. All rounding and power conversions here use balls at $408$ bits.
+
+For $p\ge2^{-28}$ the error in $g_{a\star}$ is at most
+$2\cdot10^{-15}p^{-7/8}/.98<.009 y$, since the sum of the absolute first partials of $q_o/(q_o+q_i)$ is $1/(q_o+q_i)$. We detail the transfer to $p_c\le p\le2^{-28}$. On the real line the calculation of Section~\ref{meshproof} at height $.005$ gives
+\[
+    |r_D|\le 2\cdot10^{-20} y^{1/4}
+\]
+by \fn{proof/capbounds.py}. At the two real trial roots evaluate the difference of the pressure identities for the trial and the solution. Use the integrated first variation along their joining segment with source the trial residual. For these labels the real roots have $\z_i<.001$, $\z_o>8$. This follows by the sign test at $.001$ and $8$ using the metric bounds and \eqref{regular}. Throughout the real segments at the inner end up to the inner root and at the outer root, disks of radius $.048$ are in $S_{.053125}$. Then $|u_V'|\le4\cdot10^{-13}$ at the real points.
+
+Use \eqref{pressure0}--\eqref{pressure1} with the actual difference as the increment. Apart from $\mK v+\mB E$ the two static bounds, combined after averaging and in units of $\gamma^2$, cost at most $2.1\cdot10^{-11}p$. This uses $p^{-7/8}\le 2^{35}$. On circles of radius $.024$ about these real points the change in $R_j C$ is below $6\cdot10^{-12}$ by Cauchy on the potential on further circles of radius $.024$ and the first derivative bounds of Section~\ref{variation}. The change in its derivative on the real line is therefore at most $2.5\cdot10^{-10}$. Use $|\chi|<1.1$ at the outer root and oddness with $\z|\chi|\le1.02$ at the inner one. The averaged radial term thus costs at most $2.6\cdot10^{-10}p$ in the same units. The residual costs at most $2\cdot10^{-20}y^{1/4}<6.88\cdot10^{-10}p$. At the trial roots $\mK=0$. By \eqref{bs} this gives
+\[
+ \max_j |q_j-q_{j\star}|<3.1\cdot10^{-9}p,\qquad
+                 |g_a-g_{a\star}|<3.2\cdot10^{-9}.
+\]
+Since $.009\sqrt{p_c}>8.5\cdot10^{-9}$, the claim follows on this last range too.
+
+Thus for all spins through $a_c$ in our interval, \emph{every} positive flux rotates faster than half speed. Above $a_c$ the result of Section~\ref{poleturn} gives the opposite sign sufficiently near the pole. This identifies the threshold for the entire hemisphere without assuming monotonicity of the angular velocity in label.
+
+
+\subsection{How wide and deep is the minimum?}
+At $b=2/5$ the spin is approximately $.90350790290525$. On $0\le p\le1$ the global minimum satisfies
+\begin{align*}
+ .00332367325&< p_{\min}<.00332387326,\\
+ -3.576569939\cdot10^{-6}
+            &<\min L_a<-3.576569936\cdot10^{-6}.
+\end{align*}
+The location bounds apply to every minimizer. Moreover
+\[
+\begin{array}{ll}
+ L_a<0 & 0<p\le.0073343279672,\\
+ L_a>0 & .0073343279703\le p\le1 .
+\end{array}
+\]
+Thus the cap containing the slower lines has a return to half speed at about $.7334\%$ of the flux. At a return the horizon angle is between $5.43251$ and $5.43252$ degrees, and the asymptotic angle between $6.76394$ and $6.76395$ degrees. The interval estimates do not count zeros inside the thin remaining interval.
+
+Here is an arithmetic verification in \fn{proof/locus.py}. Work at $352$ bits. In each panel put
+\[
+  U=S_i w_{to},\qquad V=S_o w_{ti}(1-bpS_i/(1+b)),\qquad
+                  P=U-V,\qquad Q=2(U+V)
+\]
+at the reference. Then $L_{a\star}=P/Q$. Differentiate this quotient in $Y$ using polynomial numerators. On panel $26$ its second derivative is positive. On panel $27$ its first derivative is positive. Use $95$ bisections on each panel to obtain trial locations $p_m^*,p_z^*$ for the stationary point and the zero, respectively. These are just points for testing, and the proof uses the interval inequalities below. The bound on $|L_a-L_{a\star}|$ on any panel with upper endpoint $r_d$ is
+\[
+                     e_r=(2\cdot10^{-15}/.98)r_d^{1/4}.
+\]
+On panel $26$ write $u_*=L_{a\star}(p_m^*)$. The first derivative in $Y$ has magnitude below $5\cdot10^{-22}$ at this point. By convexity, $u_*-10^{-21}$ is a lower bound on this panel. The two values at $p_m^*\pm10^{-7}$ exceed $u_*+2e_r$. Outside panel $26$ the reference values exceed $u_*+4\cdot10^{-15}/.98$. This proves the minimum enclosures from the numbers
+\[
+ p_m^*=.00332377325725874\ldots,\qquad
+                  u_*=-3.57656993746607\ldots\cdot10^{-6}.
+\]
+For the sign test use $p_z^*=.00733432796872879\ldots$. At distance $1.5\cdot10^{-12}$ on either side the reference has the respective signs, with magnitudes above $2.5\cdot10^{-15}$. Check the signs with the panel errors on panels $11$ through $30$ outside panel $27$. Use the small-flux estimate above below $p_c$. The range and derivative checks use midpoint subdivision in $Y$, with $54$ accepted intervals in total. Finally substitute the enclosed labels in $\arccos(1-p F_j)$, allowing $10^{-14}$ in $pF_j$ by the $D$ bound and $|t_D|\le3.04p$ at these labels.
+

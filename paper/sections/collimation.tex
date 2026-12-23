@@ -1,0 +1,139 @@
+\clearpage
+\section{Flux through fixed caps and power on fixed lines}\label{collimation}
+
+\begin{thm}[Angular concentration and increasing line power]\label{focus}
+On the entire interval \eqref{allrange}, at every fixed angle $0<\theta<\pi/2$ the enclosed magnetic flux increases strictly with spin, both on the future horizon and at infinity. The derivative is positive. At each fixed $0<p\le1$ the three functions
+\[
+          \Om,\qquad -H_{\rm pol},\qquad
+                  \frac{\dd\power}{\dd p}=-2\pi\Om H_{\rm pol}
+\]
+have strictly positive spin derivatives. These assertions include the appropriate one-sided derivatives at the spin endpoints.
+\end{thm}
+
+In particular the power through every such fixed cap increases. This follows by integrating the positive, increasing power density up to an increasing label. The power carried by the sub-half-speed band increases strictly from zero to the full power at $a_{\rm w}$ by Theorem~\ref{ordered}. The latter transition concerns a ratio of speeds. The dimensional angular velocity continues to increase at fixed mass, even for a line entering the slower band.
+
+\pg{Interpretation}
+The total magnetic flux is held fixed, so its nonvanishing alone would give no information about redistribution over the hemisphere. The assertion for fixed caps is a separate one. The normal magnetic flux per unit area at the axis is $1/(2r_+ f_i)$, which also increases strictly by the proof below. Indeed the area element of a horizon section is $2r_+\dd t\dd\phi$. This comparison concerns solutions at different spins with the same boundary prescription, and does not model time evolution or take the limit $a=1$.
+
+\subsection{Trial tests}
+Use the local spin derivatives on \emph{each entire chart}. The program \fn{stage7/rotation/flux.py} proves
+\begin{align}
+  \partial_\varpi F_{i\star}&<-.018(1-p),&
+  \partial_\varpi F_{o\star}&<-.0019(1-p), \qquad 0\le p<1,\notag\\
+ \partial_\varpi\log L_\star&>.020,&
+ \partial_\varpi\log\Om_\star&>.020,\qquad
+                  |\partial_\varpi q_{j\star}|<1 .             \label{focustest}
+\end{align}
+Here $j=i,o$, and the second line includes both endpoints. Use $420$ bits. The two traces and their $w_t$ polynomials use the same power transformation as in Section~\ref{motion}. For efficiency split the last angular panel of the second chart into four equal subintervals and re-center the angular basis on each. If $y=m+h_cY$ on an interval ending at $1$ and $U=\pd_\varpi F_{j\star}$, use the exact relation $U(1)=0$ and evaluate
+\[
+ \frac{U(Y)}{1-p}
+    =-\frac{\sum_{k\ge1} U_k\sum_{s=0}^{k-1}Y^s}{h_c(1+y)}
+                       \qquad\big(U(Y)=\sum_k U_kY^k\big).
+\]
+The test for the logarithmic derivatives uses the formulas from Section~\ref{geom} directly. The same program checks that the maximum mass of row $21$ before multiplication by $b$, with an extra spin weight $1.035$ in the sum over spin modes, is below $10$. The row already includes the radial weight as in Section~\ref{masschecks}.
+
+\subsection{Uniform estimates of the endpoint response}
+We give details of the transfer because an integral error for the power does not control the sign on each line, and a uniform absolute bound on angles would be insufficient next to the wall. In \eqref{transport} use parameter radius $3\cdot10^{-5}$ for $\Phi_\delta$ and $10^{-6}$ for $g_\delta$. With $V_1=\partial_\varpi V$ we can take
+\[
+  \HH_{V_1}\le h_1=2.6\cdot10^{-13},\qquad
+  \HH_V<8.2\cdot10^{-27},\qquad \M_V\le M=5.1\cdot10^{-15}.
+\]
+Use $\tau=.048$ except that on the first interval the estimates already proved at $.0529$ suffice. We use the bounds and derivative table of Section~\ref{upder} on the displaced state for the mixed terms. The first interval fits this table by the formulas of Section~\ref{transfer} with the smaller displacement, and the other two upper intervals have already been treated in Sections~\ref{upder} and \ref{motion}.
+
+Here is the improvement on \eqref{lowmove} for the lower chart. With $|\delta b|\le4.5\cdot10^{-6}$ the changes in the metric in Section~\ref{lowcheck} cost below $.00006$ each. The angle change costs below $3\cdot10^{-6}$. The changes in $F,w_t$ are below $.0003$ by that same calculation, and that in $X_r B_r$ is below $.0003+10\cdot3\cdot10^{-6}/.012$. Use $.01$ for relative change in the prefactor and $.62 A$ for its modulus. These changes fit the bounds preceding the derivative table of Section~\ref{upder}. In the four product estimates keep $610,263,6.71,10^{-6}$. For $Z<.006$ on the exterior one may use $|X_{r,\delta}|\le2.2A$, $|z_\delta|\le7A^2$. By the two unmultiplied mass bounds the end differences in $F,w_t$ cost at most $280 A^2$ each on the displaced reference. Hence $|q_\delta-q_{o,\delta}|\le 10^4 A^2$. With $A^2\le.060 Z^2$ the load estimate in Section~\ref{upder} now works with $2500$ in place of $2000$, since $14/.006<2500$. In units of $\HH_X$, before the factor $1.01$, the static, kinetic and load costs are at most
+\[
+ \begin{split}
+ &440\cdot610,\quad
+ (1100\cdot.19+104\cdot1.43+5)610+
+ (1100\cdot.88+104\cdot.62+5)263+104\cdot7+1,\\
+ &24\cdot7+2500\cdot263+1 ,
+ \end{split}
+\]
+respectively. Thus $3\cdot10^6$ is sufficient for the mixed constant. Using $265$ and $5.6\cdot10^{-27}$ in the energy estimate of Section~\ref{motion} proves the asserted bound for the lower interval too.
+
+\pg{At both actual light surfaces}
+Put $y_c=10^{-6}$. We claim
+\begin{align}
+ .21 |E_{V_1}|_\infty\le{}&
+ h_1\big(1.25\cdot10^8 y^{1/2}+1.3\cdot10^{10} J(y)\big)
+                           +6.9\cdot10^{-6}y^{1/4},           \label{allends}\\
+ J(y)={}&\min(y^{1/2},y_c^{1/2}(y_c/y)^2).\notag
+\end{align}
+Use the starred pressure equation at the two true roots as in \eqref{motion1}. The smaller margin $.21$ works for all four charts by \eqref{bs} and its replacements. The estimates \eqref{T} on the real line hold with
+$(T_0,T_1,T_2)=(740,20000,4.46\cdot10^6)\HH_X$. For the lower chart use $.28\cdot.048$ as distance in the proof of \eqref{lowrecover} and $\sqrt{.048}$ in the differentiated integral, and for the other charts use Section~\ref{wallest} as in Section~\ref{motion}.
+
+For a running label $p_s$ we have at real radii
+\[
+ |q-1/2|\le p_s(21+72000\,1_{p_s<y_c^2}).
+\]
+Use \eqref{roughcap}, \eqref{hrough}, \eqref{thirdrough} and Section~\ref{lowfield} below the cutoff and $20p_s+M p_s^{1/8}$ above. Hence at the solution itself \eqref{pressure0} costs
+\[
+ p_s\big(3500|u|+1400|v|+50\Sigma_E+40|u'|\big)
+       +72000p_s 1_{p_s<y_c^2}(140|u|+60|v|)
+\]
+in the indicated units. The upper row \eqref{pressure1}, retaining the exact slope and end partials on the left, costs
+\[
+         p(1400|u|+5|u'|)+72000p 1_{p<y_c^2}60|u|.
+\]
+Indeed in the derivation of \eqref{thirdpressure} change the factor $20$ in the neutral terms to $21+72000\,1_{p_s<y_c^2}$, using $55\cdot2.5<140$ and $6.4\cdot9<60$. The extra terms after averaging use $\mathcal I(p_s1_{p_s<y_c^2}|f|)\le.633 J(y)[f]$. Thus the $J$ coefficient before $\HH_{V_1}$ is at most
+\[
+ 72000\cdot740\left\{.633(140\cdot4/3+60)+60\right\}.
+\]
+The other terms combine with the differentiated radial average. Using the radial bounds of \eqref{thirdpressure} the coefficient of $y^{1/2}$ costs at most
+\[
+ \begin{split}
+ &.633\left[(3500\cdot4/3+1400+50)T_0+40 T_1
+                 +2.02(14.67 T_2+1012 T_1+3770 T_0)\right]\\
+ &\hspace{18mm}+1400T_0+5T_1<1.25\cdot10^8\HH_{V_1}.
+ \end{split}
+\]
+
+\pg{Source terms}
+For the radial integral of $\Phi_\delta^*(V)$ the same radial argument as in Section~\ref{wallest} gives $1.8\cdot10^8\HH_V y^{1/2}$ after division by the center $\gamma^2$, even with the increased $T_0$. For components zero and one we use
+\begin{equation}
+           |(\Phi^*_\delta(V))_j|/\gamma^2
+                        \le20000 M y^{1/4}\qquad(j=0,1).       \label{allsup}
+\end{equation}
+Here is a direct check. On the displaced segment the mass test at \eqref{focustest} bounds $|(F_{\star,\delta})_p|\le8$ since the spin disk lies inside the ellipse of parameter $1.035$. Thus
+$|q-1/2|\le\min(20p,.66)+M y^{1/4}<1.1 y^{1/4}$ by the moved bounds and the formula in Section~\ref{transfer}. Use $|N|\le3|q-1/2|$, $|N'|\le10|q-1/2|$, $|N''|\le10$. The first two $D$ derivatives of $1/S$ cost below $8,80$, from $(1/S)_D=-2(1-t)/(h S)$. In units of $M y^{1/4}$ either component of the first variation from $N/S$ thus costs below $2300$.
+
+For $B_1$ use $600$ for each second partial. To see this, in $B_1=q(2\be-2/(2-t))/h-ad\,O/q+s(ad)^2 O^2/(2q)$ use $|2-t|\ge.96$, $|t_D|\le1.9$, $|t_{DD}|\le6.1$, $|s_D|\le3.88$, $|s_{DD}|\le20$, $|\be|\le.45$ and $|1/h|\le1.85$. The first two derivatives of $1/h$ cost below $6,70$, and those of $2/(2-t)$ below $4.13,30$. For $O$ use $2,6$ as first and second derivative bounds by its quotient formula. This proves the stated partial bounds. Thus $p B_1$ costs below $7200$ in the same units. For the kinetic terms use the first variation calculation in Section~\ref{upder}, keeping $y$ in $|\omega_c|\le.19y$ and $|\omega_D|,|\omega_{DD}|\le1.38 y$. In the term $104|w+\omega_D u|$ use $|w|\le M y^{1/4}$ and $|\omega_D|\le.43 y$. The cost is below $4000$ including the term $12|\omega_{DD}\omega_c u|$. For the load use $14\cdot3$. These bounds, including the factors $1.01$, give \eqref{allsup} by integrating the first variation with $X=V$.
+
+Apply Cauchy's formula on the two parameter disks for the mixed and direct residuals, respectively. The entire source coefficient of $y^{1/4}$ is bounded by
+\[
+    (40000 M+1.8\cdot10^8\HH_V)/(3\cdot10^{-5})+10^{-10}
+                    <6.9\cdot10^{-6}.
+\]
+This completes \eqref{allends}.
+
+
+\subsection{End angles and loads}
+It follows at once that
+\[
+              |E_{V_1}|_\infty<.00021.
+\]
+The direct effect of these errors on either logarithmic derivative in \eqref{focustest} is less than $.001$ by $q_j>.49$. The effect of the errors in the denominators is below $10^{-12}$ since $|\partial_\varpi q_{j\star}|<1$. Both logarithmic derivatives are therefore positive, proving the load and density assertions.
+
+At each end write $U_1$ for the trace of $u_{V_1}$. For $p\ge1/2$ integrate the slope derivative error from the wall. For all positive $p$ one may instead integrate in the weighted norm. Thus
+\[
+  |U_1|\le .00021|\log p|,\qquad
+  |U_1|\le\sqrt{2/3}\cdot90h_1 y^{-3/2}.
+\]
+For $y<y_0=10^{-4}$ start from the second bound at $y_0$ and integrate \eqref{allends} towards the axis with measure $2\dd y/y$. This gives
+\[
+ |U_1|\le\sqrt{2/3}\cdot90h_1 y_0^{-3/2}
+ +\frac{ h_1(4\cdot1.25\cdot10^8\sqrt{y_0}
+          +5\cdot1.3\cdot10^{10}\sqrt{y_c})+
+       8\cdot6.9\cdot10^{-6} y_0^{1/4}}{.21}
+ <.00014 .
+\]
+In particular $|U_1|<.00030(1-p)$ on the whole interval, using $|\log p|/(1-p)\le2\log2$ on the upper half.
+
+In differentiating the inverse relation for $F_j$ the coefficient on $U_1$ is $S/h$, bounded by $4$. The additional term comes from differentiating $F_D$ on the segment with a frozen addition and integrating against $u_V$. Its modulus is at most
+$4\min(8M,M|\log p|)/(3\cdot10^{-5})$
+by the displaced bounds. Thus
+\[
+ |\partial_\varpi(F_j-F_{j\star})|<.0013(1-p).
+\]
+This holds also at zero by limits in the analytic solution spaces. The signs in \eqref{focustest} persist for both ends. Since $\partial_p t=w_t>0$, inversion gives the strict increase of $p$ at fixed interior $t$ claimed in Theorem~\ref{focus}. In particular the theorem uses no comparison of the solutions with a vacuum test field.\hfill$\square$
+

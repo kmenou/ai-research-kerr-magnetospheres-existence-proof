@@ -1,0 +1,213 @@
+
+\section{The sign of the normalized power derivative at small spin}\label{slopesign}
+We strengthen Section~\ref{slowpower}. We include a direct proof up to the open endpoint. Absolute derivative accuracy independent of spin would not suffice here.
+
+\begin{thm}\label{slowrise}
+On the connected continuation in \eqref{srange} up through $d=33/160$, the dimensionless ratio $\PP=12\power/(\pi b)$ is strictly increasing with strictly positive derivative. Writing $\sigma_s=\log d$, one has
+\begin{equation}
+ \partial_{\sigma_s}\PP
+   =\frac85(1-\varphi(1))b+O(d^{7/2})\qquad(d\downarrow0).       \label{rising}
+\end{equation}
+\end{thm}
+
+\subsection{A gain on the inner trace}
+For any increment $X$ with the analytic and finite energy assumptions used in \eqref{slowrecover}, at height $.05225$,
+\begin{equation}
+                   [E_i]\le40\sqrt d\,\widehat\HH_X
+                  \qquad(0<d\le10^{-4}).                      \label{smallin}
+\end{equation}
+Indeed, use the same Cauchy formula. On the two contours $\ddc W/d\ge y^3 A W/d$, with $AW>.19$ up to $\xi=1/2$ and $AW>.009 e^{-\xi}$ thereafter. The contribution of $v-R_E E$ is thus at most
+\[
+   \frac{2.2}{\pi}\sqrt{\frac{39/.19+1}{.08}}\sqrt d\,\widehat\HH_X
+                  <36\sqrt d\,\widehat\HH_X .
+\]
+For the tail use $4\int_{.5}^\infty e^{-20\xi^2+\xi}\dd\xi<.009$ by a tangent bound. For the other term use $|R_E|\le1.07(d/(4A))^2$ and $A>.0102 e^{-\xi}$. By Section~\ref{traces},
+$\int_0^\infty e^{-10\xi^2+2\xi}\dd\xi/|\z|<9$, splitting at $.5$. With $[E]\le19\widehat\HH_X$, this costs less than $80000 d^2\widehat\HH_X$. This proves \eqref{smallin}.
+
+\subsection{Ordinary spin intervals A through G}
+For each row of the residual table in Section~\ref{slowproof} write $N_c$ for the upper bound on $\widehat\N$. One can use
+\begin{align*}
+ \widehat\HH_V&\le265 N_c=:h_c,\\
+ \widehat\HH_{V_1}&\le265(10^6 N_c+K_c h_c)=:j_c,\qquad
+ K_c=4\cdot10^8\quad\text{on A--F},\quad K_c=10^8\quad\text{on G}.
+\end{align*}
+Use \eqref{slowN} on the segment from the trial to the solution, which is admissible by \eqref{slowlim} and \eqref{Bm}. Then apply the two Cauchy bounds in Section~\ref{slowpower} with the same factor ten for the source.
+
+For the improvement in $K_c$ on G alone take $|\delta|\le .002$ in \eqref{slowmixed}. This disk lies in the ellipse of parameter $1.068$. Every mass with spin weight $1.04$ increases by at most $(1.068/1.04)^{73}<7$. In \fn{spinbounds.py} the two trace deviations at either end on G are below $10^{-13}$, and the two entries in each of the rows for $V_r,W_r$, $X^2V_r,X^2W_r$ and $XB_r,XB_w$ have mass below $10^{-6},2\cdot10^{-13},10^{-10}$ respectively at weight $1.04$. Here $|b_\delta/b-1|<.013$, $|b_\delta-b|<2\cdot10^{-16}$. Hence \eqref{move} and the bounds on the exterior remain valid with the same factor $1.04$ for both transported terms. For the $4b$ gain use $2.03b/.60<4b$.
+
+
+For A--D use $2.4$ for both absolute first partials of $G_1$. For E--G one has, including the exact correction,
+\[
+   |(G_1)_i|<1.06,\qquad |(G_1)_o|
+       =|q_i-q_o|/(q_i+q_o)^3<2\cdot10^{-8}.
+\]
+Indeed the four trial trace deviations from one have masses below $10^{-9}$ at spin weight $1.04$, and $b<10^{-10}$. The other partial uses $q_o,q_i>.495$, maximizing $2q_o/(q_o+q_i)^3$ first at the smallest $q_i$ and then the smallest $q_o$. Consequently the absolute derivative error in \eqref{slowPsign} is at most
+\[
+  3.8\left(1.8\cdot10^5 h_c+
+ \begin{cases}
+   65 j_c,&\text{A--D},\\
+   (42.4\sqrt d+1.2\cdot10^{-7})j_c,&\text{E--G}.
+ \end{cases}\right)
+\]
+Use $6\sqrt{2/5}<3.8$ from the angular integral, $6400\sqrt2\cdot19<1.8\cdot10^5$ for the mixed term and \eqref{smallin} for the inner derivative. Dividing by $b$, the seven error bounds are below
+\[
+   .000001,\quad .00025,\quad .00018,\quad .00018,\quad
+            .0054,\quad .0012,\quad .197 ,
+\]
+respectively. For example one may use the lower endpoints $.015,.00135,.000098,.0000081,8.05\cdot10^{-7},8.05\cdot10^{-8},8.05\cdot10^{-9}$ in this division, always after grouping the powers of $d$.
+
+For completeness the check of the trial derivative uses \fn{proof/slope.py 64 64} in the A directory, selecting \fn{CHART} and \fn{DATA} also for the later charts. Only end rows are involved, so the fractional linear radial coordinate in Section~\ref{smob} makes no change to this check. Form the four trace arrays as for the check of Section~\ref{slowpeak}, adding their four $\varpi$ derivatives. In spin use $64$ equal cells, and on angular panel $k$, zero based out of $K$ panels, use $\max(4,\lfloor64/2^{K-1-k}\rfloor)$ equal cells in the panel variable. Enclose each array first in spin, then in angle, by Taylor expansion about the respective cell centers, using the absolute coefficient sum on the top derivative over the full interval. The orders of the remainders are $5,4$. Form $q_j$ and $\dot q_j=(\partial_\varpi q_j)/b$ by the product rule on $w_{t,j}(1/S_j-p\be_j)$, using $\partial_\varpi b/b=4s_s/(1-s_s^2\varpi^2)$. Sum the interval values
+\[
+  3(y_R^4-y_L^4)\frac{(q_i-q_o)\dot q_o-2q_o\dot q_i}{(q_i+q_o)^3}
+\]
+over angular cells $[y_L,y_R]$. This encloses $(\partial_\varpi\PP_\star)/b$ by positivity of the integration weight. For A--G the lower bounds exceed
+\[
+  .492,\qquad .586,\qquad .615,\qquad .598,\qquad .581,\qquad .581,\qquad .581 .
+\]
+This proves the sign for $d\ge8.1\cdot10^{-9}$ on the slow branch.
+
+
+\subsection{Residual on the last part down to zero}
+For the rest of this proof let $0<d\le 8.1\cdot10^{-9}$. Replace the polynomial trial by \eqref{dilprofile} in \eqref{transport}, differentiating in $\sigma_s$. Keep the contours and energy weights fixed at the real center. We claim
+\begin{equation}
+ \widehat\N((g_0,0,0))<6d^3,\qquad
+ \widehat\N((\partial_{\sigma_s} g_0,0,0))<100d^3.             \label{nzdil}
+\end{equation}
+Here is a complex version of the arithmetic in Section~\ref{dilog}. Use a parameter $B$ replacing $b$, $|B|\le 10^{-14}$, and write $X_B$ for the resulting $X$. When needed, define $X_0$ by the same formula at $B=0$. In particular $X_0=2/(1+\cosh\z)$. At the contour points
+\begin{gather*}
+  .998 x<|X_B|\le4.02x,\quad
+  |X_B|\le1.003,\quad|\arg X_B|<.054,\\
+  |X_B/X-1|<10^{-13},\qquad |\al_B/\al-1|<10^{-12}.
+\end{gather*}
+These follow directly from the formulas in Section~\ref{geom}, or by using $\partial_B\log X_B=(1-X_B)/(1-B)$ on the disk. The same sector and upper magnitude apply on the straight segments in $X$ to either endpoint.
+
+On this sector one may use
+\[
+ |\varphi|\le 1.01,\quad |\varphi_X|\le2,\quad |X\varphi_{XX}|\le5 .
+\]
+For $|X|\le .001$ one can use $.001,.005,.005$ on $\varphi,\varphi_X-1/2,X\varphi_{XX}$ respectively. Indeed for $|X|\le.51$ use
+\[
+ \varphi=X/2+\sum_{k\ge2}X^k
+ \left(\frac8{(k+3)^2}-\frac6{(k+2)^2}
+  -\left(\frac8{k+3}-\frac6{k+2}\right)\log X\right).
+\]
+The two coefficients have modulus at most $.15,.16$. Use $|X\log X|<.4$, or $.007$ in the smaller case, and sum geometric series and their derivatives. On the rest use $|1-X|\le.51$. For the power series $\sum c_k(1-X)^k$ use
+\[
+ (k+1)^2c_{k+1}=(2k(k+1)+6)c_k-(k^2-1)c_{k-1}+f_k,
+ \quad c_{-1}=0,\quad c_0=\varphi(1),
+\]
+where $f_0,f_1,f_2=-4,6,-2$ and the others are zero. The closed form gives $|\varphi|<10^5$ on $|1-X|=.8$, using the series there for $\operatorname{Li}_2(1-X)$ and $\log X$. The first $80$ absolute Taylor sums at radius $.51$ for the function and its first two derivatives are below $.876,.616,.060$. The Cauchy tail for any of these is below
+$10^5(.8)^{-80}(.51)^{78}80^2/(1-.66)$.
+
+Use \fn{proof/nearzero.py 32}. Cover $0\le\re X\le1.003$, $0\le p\le1$ by $32$ intervals in each, with $|\im X|\le.06$. For the smaller sector use one box in $X$ and $64$ in $p$. A modulus bound on a jet entry may be used for each component separately. Use the same derivatives as in \eqref{dilres}, with the additional information $\partial_X\varphi=\varphi_X$. In particular use $\partial_X(X\varphi_X)=\varphi_X+X\varphi_{XX}$ before taking absolute values. The bounds for the two derivatives after division by $D_\flat^3$ are $112.06,32.70$ and $.184,.00030$ respectively. Here $|D_c|>D_\flat$ still holds by direct substitution. Integrating from the nearer endpoint loses at most two as before, and for $|X|\le.001$ integrating from zero loses at most $1.002$. Including the factor $4.1$, this proves
+\[
+        |\widetilde r_{D,B}|\le C_X p\,|B|^2/|X_B|,
+    \qquad C_X=1\ \text{for }|X_B|\le.001,\quad 1100\ \text{otherwise}.
+\]
+
+Now take $B=b\exp(2\delta)$ with $|\delta|\le .1$. By \eqref{H} and \eqref{transport}, the squared rescaled source norm is
+\[
+       \sum_\Gamma\int\frac{A}{d}\, Z^2
+        \left|\frac{\al_B}{\al}\widetilde r_{D,B}\right|^2
+                                                        \dd p\,\dd\xi .
+\]
+Use $A\le.53|X_B|$ and $Z\le\min(1,8.6x/(dy))$. For $x\le .00024$ the integral of $Z^2\dd x/x^2$ is bounded by $17.2/(dy)$, and for larger $x$ by $4167$. Thus an upper bound on the display is
+\[
+      1.07 d^6 e^{8\re\delta}
+           \left(17.2\cdot\frac25+1100^2\cdot4167\cdot d/3\right)
+                             < 36d^6 e^{8\re\delta}.
+\]
+Cauchy's formula proves \eqref{nzdil}.
+
+
+\subsection{Differentiation relative to the analytic comparison}
+Let $W_0$ be the increment from the analytic comparison to the solution, and $W_1=\partial_{\sigma_s}W_0$. To use the inverse, first estimate the difference $J$ of the analytic comparison from the actual polynomial trial, in the direction from the latter to the former. On H, I and T the masses for $u_r,w_r$ and the two $X^2$ rows of $V,W$ and $B_r,B_w$ are below $1.2\cdot10^{-15}$ at the weights of \fn{spinbounds.py} (use the bounds for the sum of each outer and bulk pair as well). Thus
+\[
+  |q_J|\le\min(6\cdot10^{-15},10p),\qquad |u_J'|<10^{-14},
+                 \qquad \M_J<10^{-12},
+\]
+where $q_J$ denotes $v_J$. Indeed $|\delta q|\le1.01|\delta w_t|+2.02|\delta F|$ with both input differences below $1.4\cdot10^{-15}$, and the second bound for the slope difference uses the two estimates about $1/2$. Use $|e\sinh\z/r|\le1.006$ on the $B$ rows. Interpolate the minimum with exponent $1/8$ on $10p$. On the exterior $k_J^o\le 30(A^2+b A)$ by Section~\ref{slowproof}, $|X|\le2.3 A$ and the first radial derivative of \eqref{dilprofile}. Thus $\BB_J<10^{-10}$ by \eqref{nus}, \eqref{Bm}. By \eqref{slowlim} the entire segment from the analytic comparison to the solution is in \eqref{slowsmall} about the polynomial trial. In particular $\M_{W_0}\le2\cdot10^{-12}$ and $\BB_{W_0}<3\cdot10^{-9}$.
+
+The energy of $J$ and of its derivative is finite for each positive $d$. The only change to the polynomial argument is a tail $O_d(A)$ in the difference from the outer traces and the radial derivative, also after spin differentiation. This follows from $\varphi=O(X)$, $\varphi_X=O(1)$ and $X\varphi_{XX}=O(1)$ there, and $X=O(A)$. Powers of $p$ from angular differentiation are bounded on the analytic profile, and the increments vanish at the wall. For the polynomial correction use Section~\ref{slowpower}. Hence one can apply the energy estimate to $W_0,W_1$ directly, with the same boundary limiting procedure as for \eqref{mixedH}. In particular
+\[
+                       \widehat\HH_{W_0}\le1590 d^3 .
+\]
+
+We give details for the mixed constant, since uniform absolute derivative estimates would lose the sign. Use the map $\Phi_\delta$ of \eqref{transport} with background \eqref{dilprofile}, and fix the addition $s_1 W_0$, $0\le s_1\le1$. We show for the derivative $\Pi_{\delta,X}$ in any increment $X$ that
+\begin{equation}
+ \widehat\N(\partial_{\sigma_s}\Pi_{0,X})\le
+                                   2500\widehat\HH_X .        \label{nzmix}
+\end{equation}
+Write
+\[
+               \Pi_{\delta,X}/\gamma^2 = S_B+(B/b)T_B .
+\]
+Here $S_B$ is the state derivative of the $Z^2$ term in \eqref{signed}, taking \emph{only} the components $u,v,w$ in the input, with the additional factor $\al_B/\al$. Include in $T_B$ the derivative of the $Y^2$ term with factor $\al/\al_B$ and all inputs. Also include in $T_B$ the end input of the first term multiplied by $b/B$, with removable value at zero, since it differentiates $a\Om=2B O/(1+B)$. In particular no unscaled end input in the static term has to be bounded at a spin much larger than the center. These expressions are holomorphic in $B$ for $|B|\le10^{-14}$, at fixed state addition. Below all norm costs refer to $\nz{\cdot}{d}/\sqrt d$ in units of $\widehat\HH_X$.
+
+The displaced comparison satisfies \eqref{move} by the profile bounds. For example $|\widetilde F_B-1|,|\widetilde w_{t,B}-1|\le2.1|B|$ and $|\partial_\z\widetilde F_B|\le4.1 |B||X_B|$. The added $u_{W_0}$ is small also in first derivative by the estimate after \eqref{slowmixed} or Cauchy across the height gap $.00010$. The partial derivative table after \eqref{mixedM} and the six norms in \eqref{slowmixed} therefore apply. The static part costs $96\cdot81$ for $S_B$, and the $R_0$ expression costs at most
+\[
+        446\cdot .20\cdot81+70(5.2+.43\cdot44)+3\cdot44
+\]
+by the kinetic estimate of Section~\ref{transfer}. These give less than $30000$ together including the displacement factor. For the corresponding terms with only end inputs moved to $T_B$, one may use $4bp\Sigma_E$ in place of $b_X$ as in \eqref{slowprod}. The cost is below $.01$, since $4bp/Y\le4d$ here and $\Vert ZY\Sigma_E\Vert\le37$.
+
+For the $Y^2$ part observe at the changed state that
+\begin{align*}
+ |q-(2-p)^{-1}|,\ |q_j-(2-p)^{-1}|&<10^{-9},&
+ |J_s|&\le8.1,\\
+ |q-r_{z_B}\qb|&\le10^{-6}Z+k_{W_0},&
+ |z_B(1-z_B)|&\le9A^2,\\
+ |\omega_c|&\le10^{-6}Z+k_{W_0},&
+ |\omega_D|,\ |\omega_{DD}|&\le10^{-6} Z .
+\end{align*}
+Indeed the bound on $J_s$ follows by inserting the common leading slope in its formula. Use $z_B(1-z_B)/\al_B^2=2r_{+,B}(r_B+r_{+,B})/(r_B-r_{-,B})$. Differentiating $z_B=(1+B)X_B^2/(1+B X_B^2)$ gives $|\partial_B z_B|\le 6 |z_B(1-z_B)|$, since $|1+X_B|\ge1$. Hence
+\[
+ |(r_{z_B}-R_E) E|\le (1.06 Z^2+10 A^2)\Sigma_E
+\]
+by $|\im z|\le|z(1-z)|$. For the trial part of the slope cancellation use $|\widetilde q_B-\widetilde q_{o,B}|\le20|B||X_B|$, $|z_B|\le2|X_B|$, $|X_B|\le400 A$ and $A\le .226Z$. The increment uses the last display. The $\omega$ estimates use $|\be'_B|\le 3 |B||X_B|$ and $|t_D|+|t_{DD}|<6$.
+
+In \eqref{loadcancel} the first term of the derivative, from varying $q-r_{z_B}\qb$, thus costs at most
+\[
+ 8.1\big(5.2+(.53+.60d)\cdot37\big),
+\]
+using $Y^2Z^2\le ZY/2$ and $Y^2 A^2\le.06d ZY$. The other terms cost at most
+\[
+ 155(10^{-6}\cdot93+10^{-5})+290\cdot9\cdot.06d\cdot37 ,
+\]
+by \eqref{slowprod}. For the kinetic derivative use the same formula as for $R_0$, with $\omega_D,\omega_{DD}$ as just estimated. An upper bound is
+\[
+ 446(10^{-6}\cdot93+10^{-5})+70(5.2+10^{-6}\cdot44)+3\cdot44 .
+\]
+Thus including all factors $T_B$ costs less than $800$. Cauchy's formula on the $B$ disk gives \eqref{nzmix}, since
+\[
+       2\cdot800+
+       \frac{2b}{10^{-14}-b}(30000+800)<2500.
+\]
+
+
+\subsection{Completion of the derivative bound}
+Differentiate the transported equation at zero displacement. At fixed addition $W_0$, estimate the derivative of $\Phi_\delta(W_0)$ by integrating \eqref{nzmix} with $X=W_0$ along the segment. The operator on $W_1$ is the exact linearization at the solution. Thus \eqref{nzdil}, \eqref{nzmix} and \eqref{slowN} give
+\[
+             \widehat\HH_{W_1}\le265(100+2500\cdot1590)d^3
+                                                 <1.06\cdot10^9 d^3 .
+\]
+Write $E,E'$ for the slope pairs of $W_0,W_1$. The explicit analytic end slopes are $\widetilde q_o=1/(2-p)$ and
+\[
+ \widetilde q_i=(1-b Q\varphi(1))
+      \left[\frac1{(1-b P\varphi(1))(2-p+b p P\varphi(1))}
+                   -\frac{b p}{1+b}\right]
+\]
+with $P,Q$ as in Section~\ref{dilog}. Uniformly $|\partial_{\sigma_s}\widetilde q_i|<4b$, $|(G_1)_o(\widetilde{\qb})|<2b$, and
+\[
+  \left|\partial_{\sigma_s}\widetilde{\PP}
+                -\frac85(1-\varphi(1))b\right|<10^8 b^2 .
+\]
+Indeed the linear term in $\widetilde q_i$ is $-(1-\varphi(1))bp$. The angular integral uses $\int_0^1p^2(2-p)^2\dd p=8/15$. For the tails one can use the disk $|b|\le.01$ where $|\widetilde q_i-1/(2-p)|<.06$ and $|\widetilde\PP|<4$, by the displayed formula and $|P|,|Q|\le2$.
+
+Use the partial bounds from Section~\ref{powerpeak} and $|(G_1)_i|\le1.06$. Then
+\begin{align*}
+ |\partial_{\sigma_s}(\PP-\widetilde\PP)|
+ \le{}&3.8(1.06[E_i']+2b[E_o']+120 b[E])\\
+      &+180[E][E'] .
+\end{align*}
+Here the last term controls the change in the outer partial times $E_o'$ by Cauchy--Schwarz with $p\le\sqrt p$. Equations \eqref{slowrecover} and \eqref{smallin} show that this bound is below $1.8\cdot10^{11}d^{7/2}<.132 b$. The leading coefficient in \eqref{rising} exceeds $.69$. This proves the assertion including the open endpoint. \hfill$\square$
+

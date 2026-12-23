@@ -1,0 +1,4 @@
+rotation term  w_L = -(mu - 1)*(mu + 1)*(9*mu**2 - 7)/1200 * x^4 log x
+resonance D2 = -48/175
+without the resonant term: 3/350 - pi**2/875 = -0.00270811931553
+with it:                   9/875 - pi**2/875 = -0.000993833601245

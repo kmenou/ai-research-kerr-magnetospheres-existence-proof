@@ -1,0 +1,21 @@
+panel 30 spins calls nonzero derivative 19 500 229 0
+panel 29 spins calls nonzero derivative 23 397 141 32
+panel 28 spins calls nonzero derivative 25 286 35 87
+panel 27 spins calls nonzero derivative 15 89 0 31
+panel 26 spins calls nonzero derivative 11 38 0 9
+panel 25 spins calls nonzero derivative 11 32 0 6
+panel 24 spins calls nonzero derivative 11 32 0 6
+panel 23 spins calls nonzero derivative 11 32 0 6
+panel 22 spins calls nonzero derivative 11 32 0 6
+panel 21 spins calls nonzero derivative 11 32 0 6
+panel 20 spins calls nonzero derivative 11 32 0 6
+panel 19 spins calls nonzero derivative 11 32 0 6
+panel 18 spins calls nonzero derivative 11 32 0 6
+panel 17 spins calls nonzero derivative 11 32 0 6
+panel 16 spins calls nonzero derivative 11 32 0 6
+panel 15 spins calls nonzero derivative 11 32 0 6
+panel 14 spins calls nonzero derivative 11 32 0 6
+panel 13 spins calls nonzero derivative 11 32 0 6
+panel 12 spins calls nonzero derivative 11 32 0 6
+panel 11 spins calls nonzero derivative 11 32 0 6
+Passed spin derivative tests 3

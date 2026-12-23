@@ -1,0 +1,15 @@
+ok null Lagrangian
+ok pressure and invariant
+ok slope derivative
+ok radial flux
+ok direct action and Jacobian
+ok ingoing component
+ok first two homogeneous pressure orders
+ok first light-surface removal
+ok second factorization
+ok second horizon trace
+ok second extremal trace
+ok second extremal radial derivative
+ok integral data absent at first radial order
+ok singular spin derivative subtraction
+All algebra tests passed.

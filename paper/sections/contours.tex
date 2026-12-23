@@ -1,0 +1,94 @@
+\section{Two contour pairs}
+\label{cont}
+The reference $D_\star$ in the next sections is an explicit approximation given in Section~\ref{atlas}. It already satisfies the two signed relations and the wall and axial conditions. Write $\xi=\re\z\ge0$. Take $j=15/16,27/16$ and
+\begin{equation}
+ t_r=e\sinh\xi,\qquad H_j=\frac{t_r^2-j^2}{t_r^2+j^2},\qquad
+ \z=\xi+\iu\tau H_j(\xi),\qquad
+ \frac3{64}\le\tau\le\frac{11}{128}.                               \label{curves}
+\end{equation}
+The dependence on $j$ is often suppressed. Put
+\[
+ J=\frac{\dd\z}{\dd\xi}=1+\iu\tau H',\quad
+ g=\tfrac54(1-H^2),\quad g'=\pd_\xi g,\quad
+ \phi=\exp(-2\iu\tau g),\quad h_b(\xi)=\max_j|H_j(\xi)|.
+\]
+A prime on a function of $\xi$ means the real derivative. Complete the picture by complex conjugation and reflection about zero. Denote by $S_\tau$ the closed strip of variable height $|\im\z|\le \tau h_b(\re\z)$, with $h_b$ even. Its boundary consists of pieces of the stated curves and their images. Two contour pairs are used because each individual pair meets the real axis. Here
+\[
+ \min h_b=2/7,\qquad |H_j'|\le1.5,\qquad |J|\le1.009 .
+\]
+Indeed the minimum occurs at $t_r=9\sqrt{5}/16$ and $H'_j=4\sqrt{v(v+e^2/j^2)}/(1+v)^2$ with $v=t_r^2/j^2$. Squaring gives the derivative bound. The distance from $S_{\tau-\lambda_0}$ to the boundary of $S_\tau$ is at least $.28\lambda_0$, by the slope bound. Both facts are uniform along the range of spins below.
+
+On a contour set
+\begin{align*}
+ A&=|\al|,\qquad W=|\coth\z|,\qquad
+ \gamma^2=A^2+bp/16,\qquad Z=A/\gamma,\qquad U=d y/\gamma,\\
+ \zz&=(1-\re z,\re z),\qquad R_E=(1-Z^2)\zz,\qquad
+ \ddc=p\gamma^2/A,\qquad
+ \widehat P=(u,(v-R_E E)/Z,w/Z)\tr .
+\end{align*}
+In particular $\ddc Z^2=p A$ and $U^2=16(1-Z^2)$. Write $\ar,\zzr$ for $\al,z$ at real $\xi$ and
+\begin{equation}
+ T_E=.005\diag(1-\zzr,\zzr)+.065\gamma^2 I.                  \label{te}
+\end{equation}
+The weights containing absolute values are used in estimates only.
+
+\subsection{Geometric bounds}
+We collect the inequalities used below. Section~\ref{certificate} gives the checks for the reference, including the contour-specific ones. On the straight strip $|\im\z|\le.09375$ the reference satisfies
+\begin{gather}
+ .55<\re F<1.03,\quad |\im F|<.025,\quad
+ .55<\re w_t<1.42,\quad|\im w_t|<.029,\notag\\
+ .492<\re q<1.08,\quad|\im q|<.014,\quad
+ .68<\re h<1.015,\quad |\im h|<.024,\notag\\
+ .97<\re S<2.04,\quad|\im S|<.050,\quad
+ .97<\re G<2.37,\quad|\im G|<.095,\notag\\
+ |\al|<.219,\quad |\be|<.315,\quad |r\be|<.45,\quad
+ |z|<1.06,\quad |C|<.10,\quad |C/\al|<.71,\notag\\
+ .266<\re (Gq^2/\RR)<1.98,\quad |\im (Gq^2/\RR)|<.065,\quad
+ |yG q C/\RR|<.07 .                                         \label{regular}
+\end{gather}
+For the traces we use
+\begin{gather}
+ .495< q_o<1.062,\quad .495< q_i<.968,\quad
+ .246<O<.268,\quad .245<\la<.505,\quad .06<\la^2/q_o<.51 .
+                                                                 \label{angular}
+\end{gather}
+The small-label bound on $|\im\z|\le.09375$, $|q-1/2|\le 5p$ is also used. The outer estimates on $x=\exp(-\xi)\le.036$ are
+\begin{equation}
+             |C|\le 13 A^2,\qquad |q-q_o|\le 5.5 A^2.        \label{referenceend}
+\end{equation}
+On both contours one has
+\begin{align}
+ .93<W<26,\qquad |g'| y/Z<3.65,\qquad
+ \frac{gU}{16Z}|\zz T_E^{-1/2}|\le3.5 .                       \label{am}
+\end{align}
+Here and for vectors without a subscript we use Euclidean length.
+
+For later use define the slope and load entries of $\Pi_1$ divided by $\gamma^2$,
+\begin{equation}
+ \mK=\frac{\K\RR}{q^3\gamma^2},\qquad
+ \mB=U^2\left[
+   \frac{\la^2}{q_o+q_i}(1,1)-
+     \frac{(\mu-\al^2 a c/d)\RR}{q^2}\,\nabla_{\qb}O\right].
+                                                               \label{div}
+\end{equation}
+The same entries result from $\Tc^*$, since the null term is affine in $q$ and independent of the loads. The bounds on \eqref{curves} are
+\begin{equation}
+          |\mK|^2>.085 \tau^2,\qquad
+     \tau^2(|\mB_o|+|\mB_i|)^2<2.55|\mK|^2 .                  \label{ks}
+\end{equation}
+On the positive real line wherever $|\K|\le .0001\gamma^2$,
+\begin{equation}
+     |\mu|>.12,\qquad
+     \mB_j-|\mB_k|>.33,\quad j\ne k,                         \label{bs}
+\end{equation}
+with $j=i$ on $\mu>0$ and $j=o$ on $\mu<0$.
+
+\begin{lem}[The two roots]\label{roots}
+There are exactly two simple positive real zeros of $\K$ at each positive label. Together with their reflections these exhaust the zeros in $S_{11/128}$. The assertion persists for sufficiently small real, even holomorphic perturbations in $D,q$ and the real slopes, subject to $D-\log y$ bounded and $q_j$ close to $1/2$ at the pole. On smaller strips it suffices to control the perturbation on the strip in question.
+\end{lem}
+\begin{proof}
+At zero $\K=-bp\la^2 q_i^2<0$, at infinity its limit is $-bp O^2<0$, and it is positive where $z/2=O$. Hence there are at least two real crossings, of opposite signs of $\mu$. In the strip there is no boundary zero by \eqref{ks}. For labels bounded below, all zeros are confined to a bounded radial interval by the tail coefficients. Thus the count with multiplicity is constant by the argument principle.
+
+At small $p$, every zero must have $|\al|\asymp y$. This follows first in one direction by bounded coefficients and then in the other since $\mu$ stays away from zero near the two ends. Near $\z=0$, in $\z^2$ the leading part is $\al'(0)^2 c(0)^2\z^2/S(0)-bp\mu(0)^2$ with error $O(|\z|^4+p|\z|^2)$, uniformly by parity and interior Cauchy estimates. This accounts for one pair. At the other end $\al=(2/e)\exp(-\z)(1+O(\exp(-\xi)))$ and $F$ tends uniformly to its real outer profile. In the translate $\z+\log y$ the divided equation $\K/p=0$ therefore tends to a positive constant times $\exp(-2(\z+\log y))$ minus a positive constant. It has exactly one simple zero in this strip, by separation on compact sets and the argument principle on a small circle. The real exterior reflection accounts for the last zero. For perturbations one can homotope on the given strip at each fixed positive label, using just the boundary separation and the uniform exclusion of zeros at large $\xi$ for that label. The sign test then proves simplicity. All perturbations used below are much smaller than the margins in \eqref{ks}--\eqref{bs}.
+\end{proof}
+

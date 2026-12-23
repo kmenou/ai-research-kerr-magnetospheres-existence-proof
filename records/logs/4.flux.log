@@ -1,0 +1,67 @@
+stage 4 spin-weighted Fp mass before b [2.8222921 +/- 4.91e-9]
+power order 0 28
+power order 1 24
+power order 2 24
+power order 3 24
+power order 4 24
+power order 5 24
+power order 6 24
+power order 7 24
+power order 8 24
+power order 9 24
+power order 10 24
+power order 11 24
+power order 12 24
+power order 13 24
+power order 14 24
+power order 15 24
+power order 16 24
+power order 17 24
+power order 18 24
+power order 19 24
+power order 20 24
+power order 21 24
+power order 22 24
+power order 23 24
+power order 24 24
+power order 25 24
+power order 26 28
+power order 27 48
+power order 28 80
+power order 29 200
+power order 30 912
+panel 30 spins calls passed 13 139 60
+panel 30 spins calls passed 11 135 60
+panel 30 spins calls passed 9 103 46
+panel 30 spins calls passed 9 91 40
+panel 29 spins calls passed 17 254 115
+panel 28 spins calls passed 15 77 27
+panel 27 spins calls passed 15 41 9
+panel 26 spins calls passed 15 39 8
+panel 25 spins calls passed 15 39 8
+panel 24 spins calls passed 15 39 8
+panel 23 spins calls passed 15 39 8
+panel 22 spins calls passed 15 39 8
+panel 21 spins calls passed 15 39 8
+panel 20 spins calls passed 15 39 8
+panel 19 spins calls passed 15 39 8
+panel 18 spins calls passed 15 39 8
+panel 17 spins calls passed 15 39 8
+panel 16 spins calls passed 15 39 8
+panel 15 spins calls passed 15 39 8
+panel 14 spins calls passed 15 39 8
+panel 13 spins calls passed 15 39 8
+panel 12 spins calls passed 15 39 8
+panel 11 spins calls passed 15 39 8
+panel 10 spins calls passed 15 39 8
+panel 9 spins calls passed 15 39 8
+panel 8 spins calls passed 15 39 8
+panel 7 spins calls passed 15 39 8
+panel 6 spins calls passed 15 39 8
+panel 5 spins calls passed 15 39 8
+panel 4 spins calls passed 15 39 8
+panel 3 spins calls passed 15 39 8
+panel 2 spins calls passed 15 39 8
+panel 1 spins calls passed 15 39 8
+panel 0 spins calls passed 15 39 8
+Passed tests of collimation and load derivatives 4

@@ -1,0 +1,67 @@
+\section{Finite verification on the last band}\label{highcheck}
+For \eqref{highb} use the independent input under \fn{stage14/data} with $200$ bits after the binary point and $75$ spin coefficients, starting with degree zero. All tests use the radial variable $v=X^{1/8}$ and the same angular cuts and continuity conditions as in Section~\ref{topcheck}. In order the angular degrees are
+\[
+\begin{split}
+&36,15,15,15,15,15,15,15,15,16,17,18,20,21,22,24,25,\\
+&26,27,29,30,31,33,34,35,36,38,39,40,44,44,52,59 .
+\end{split}
+\]
+These give $883$ independent angular coordinates with $704$ radial entries each.
+
+\subsection{Residual of the trial}
+Keep the tensor kernel of Section~\ref{certificate}, now with fewer than $50000$ terms and at most $725$ weight factors in each of the large positive sums for \fn{proof/enclose.py}. Thus $1+10^{-9}$ still suffices there. The $512$ limit on the shorter positive sums is unchanged. In the common spatial alias estimate use $.943$ for the upper bound on real $b$. Choose at least $704$ radial nodes and take the angular order above the polynomial degree of the input on each panel. Both orders are increased as necessary in \fn{proof/pilot.py} to check the assigned-degree cost below $10^{-37}$, before the possible factor two for extra weights. The radial degree in the quotient estimate is bounded by $6510$ by \fn{proof/continuum.py}, with $702$ assigned to the six bulk columns.
+
+Use the fourteen mass coordinates, weights and integral rule including the exact angular interval as in Section~\ref{topcheck}, with $b_-=.88,b_+=.943$. Now the largest $D_x$ in Section~\ref{meshproof} is below $.257$ by the same finite mesh computation. Use
+\[
+         g_s=11,\qquad X_s=(R_s+1/R_s)/10
+\]
+in the majorant $B_s$. The two inequalities on $X_s$ there hold up to $R_s=10$. The final spin ellipse has $R_s=8.5$. At $70$ spin nodes the Lebesgue factor is less than $3.758$, with spin tail including $1+L$ below $1.271\cdot10^{-41}$. The last two tests in \fn{proof/continuum.py} give \eqref{highres} at $\tau=.077$.
+
+\subsection{Geometry and transport}
+Use the same merging and spins as in Section~\ref{topcheck} with $20$ angular panels and $12$ modes. On radial weight $1.035$ check reserves at degrees $12$ and up of $2\cdot10^{-9}$ for the first four affine rows and $3\cdot10^{-7}$ for the other five. Use the same weight for the additional rows of Section~\ref{highspin}. Check $240$ on $F_p$ at real spin. At spin weight $1.04$ check $600$ for the unmultiplied bulk rows $V_r,W_r$ and $24$ for the values and spin derivatives of the specified columns there.
+
+Use Section~\ref{high} in the straight strip and contour tests. In addition take $D_c>.29$, $|1-w_t|<1.45$, $|\sigma|>.965$, $.70<(4O/w_o)^2<1.35$. On the real slice include $16d_2/(2-p)^2<1.30$ and $\mathfrak m_\star>.30$. For the residual prefactor of \eqref{dctlift} take the following values of $C_r$ in the same eight parts in $x$ as in Section~\ref{lastcert},
+\begin{center}\small
+\begin{tabular}{crrrrrrrr}
+\toprule
+Panel, zero based &1&2&3&4&5&6&7&8\\\midrule
+$0$--$28$&230&500&1500&4700&14500&38000&74000&92000\\
+$29$&110&205&600&1600&4300&10200&19200&24800\\
+$30$&28&46&95&209&438&865&1380&1650\\
+$31$&8&11&18&32&55&98&136&165\\
+$32$&4&5&6&7&9&11&14&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \eqref{hightransport} proceed as in Section~\ref{topcheck} on $|\im\z|\le.051$, keeping the mesh at $.077$, with displacement spin ellipse $1.002$. Use
+\[
+ |\pd_b\log v_r|<2.26,\quad |\pd_b\log(1-v_r)|<18,\quad
+ |\pd_b\Theta|\le18\sqrt{v_+},\quad D_x>.029\sqrt{v_+}.
+\]
+These follow from the formulas of Section~\ref{transfer}, $|1-X_r|\le1.01$, $|v_r|\le1.001$ and $1-b\ge2/35$ before displacement. Hence the extra angle is below $.001D_x$, and $.9999$ suffices for the reductions of the lower bounds of Section~\ref{spinres}. With $|\delta X_r|<9\cdot10^{-7}$, $|1-bX_r|>.055$, $|\rho|\ge1$, $|w_t|>.168$, the two lower bounds above the table and the trace changes in Section~\ref{highspin}, the changes in $D_c,\sigma,\rho$ are below $.001,.0002,.00002$. The prefactor in \eqref{dctlift} therefore costs less than $1.02$ in ratio. Five times \eqref{highres} suffices as before.
+
+\subsection{Observables}
+Follow Section~\ref{hbench} with $D_c>.29$ and replace $3.25,1.68,.625$ in the bound for $|\delta D_c|$ by $3.886,2.43,.943$. Use $(d_1,d_2,d_3)=(.013,.013,0)$ for the angular ellipse and $(.027,0,.002)$ on the spin ellipse of parameter $1.04$. Indeed $|b_{s_c}|<.045$ and the displacement is below $.040$ in the latter, with the four trace tests in \fn{proof/enclose.py} using $.002,.943$. Thus the changes in $D_c$ are below $.255,.256$ respectively, and the integrand bound $10^6$ follows from
+\[
+  \tfrac34(1.013)^3\cdot2.46\cdot 2.11^3\cdot1.945^2/.034^2 <10^6.
+\]
+The three axial mass tests and $|b|<.945$ give the same bound on the axial expression. Use $2520$ spin nodes with $76$ retained modes for the differentiated interpolation, $10^{-33}$ angular quadrature error and $2048$ equal spin cells. Include \eqref{highmove} in \fn{proof/critical.py}. We get
+\begin{align*}
+ .818&<\mathcal P<.861,\qquad -.0284<\pd_{s_c}\mathcal P<-.016,\\
+ .0031&<\pd_{s_c}(12\power/\pi),\qquad -.62<\kappa<-.30.
+\end{align*}
+The sample values of the trial wall derivative in that file do not enter these conclusions. Use \eqref{highhem} separately for the angle-dependent conclusion.
+
+\subsection{Overlap and interval checks}
+Take $b=441/500$ and use $(400b-336)/(63-51b)$ and $(60b-55)/(11-10b)$ in the two trials. The seven bounds of Section~\ref{topcheck} at radial weight $1.025$ are below $2.394\cdot10^{-19}$ by \fn{proof/contact.py}. The common partition already agrees. By the same argument, after adding the corrections in \eqref{toplim} and \eqref{highlim} the distances in $D,q$ are below $10^{-10}$. Thus the comparison in Section~\ref{topreal} identifies the solutions locally and by analyticity on their full overlap.
+
+Each geometry mode covers the full range of angular panels on $32$ equal closed spin subintervals. The numbers of accepted boxes are
+\[
+   \begin{array}{c|rrrr}
+   \text{mode}&0&2&1&-1\\\hline
+   \text{accepted}&784000&69247&2045974&2224635 .
+   \end{array}
+\]
+The smallest reported pivot lower bound in the Hermitian test exceeds $1.69\cdot10^{-8}$. In the separate real comparison the number accepted is $197000$, with the corresponding minimum above $5.60\cdot10^{-7}$. The criterion is a positive lower bound on every box.
+

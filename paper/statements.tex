@@ -1,0 +1,12 @@
+\section*{Statements}\addcontentsline{toc}{section}{Statements}
+
+\pg{Use of AI}\phantomsection\label{aiuse}%
+The mathematical solutions have been derived with minimal human interventions by GPT 6.3 Astra. The results and research artifacts have been systematically verified by Opus 5.6. The article was written by Astra and revised by Opus. Astra formalized the Lean proof and Opus verified it.
+
+The verification consisted of a second run of all finite checks on another computer, separate derivations of the central formulas (Section~\ref{separate}), a reading of the written proof, and a compilation of the Lean project in which every declaration was replayed through Lean's kernel. Not every intermediate constant in the text was recomputed.
+
+\pg{Code and data}
+The programs, the results of all finite checks and the Lean project are in the repository {\urlstyle{same}\url{https://github.com/kmenou/ai-research-kerr-magnetospheres-existence-proof}}. The approximate solutions, about $1.1$ gigabytes, are attached to its release v0.1. They are the input of the residual and box checks and are needed to repeat them.
+
+\pg{License}
+The article and the data may be shared and reused under the license CC BY 4.0, the programs and the Lean project under the Apache License 2.0.

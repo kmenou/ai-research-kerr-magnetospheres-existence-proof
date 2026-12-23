@@ -1,0 +1,141 @@
+\clearpage
+\section{One series from the equator to the pole}\label{seriesall}
+We give two alternative exact representations of the branch. The first uses a single angular expansion. The second also treats the two radial ends and has a uniform error estimate on the closed rectangle. The issue here is convergence on the whole domain, as opposed to a formal expansion at an ordinary point or convergence over a small band of open field lines.
+
+Put
+\[
+ H=\log\frac{p}{2-p},\qquad
+      G_a(\z,H)=D(\z,\log p)-H/2,\qquad J_{\rm p}=-H_{\rm pol}.
+\]
+In this section $H$ alone denotes the angular coordinate. The physical half is $-\infty<H\le0$. We continue the field mathematically by equatorial reflection. In particular this continuation does not specify a current sheet.
+
+\begin{thm}[Angular evolution and uniform strip]\label{globalseries}
+On the spin ranges constructed here there exist $d_r,d_h>0$, independent of spin, such that $G_a$ extends as a bounded holomorphic function on
+\[
+               |\im\z|<d_r,\qquad |\im H|<d_h .
+\]
+It is even in $\z$ and odd in $H$. Both $\Om,J_{\rm p}$ extend as bounded even holomorphic functions of $H$ on a strip of positive common width. For any sufficiently small $d_h$ as above, put
+\[
+                   w=\tanh(\pi H/(4d_h)).
+\]
+Then
+\begin{align}
+ G_a(\z,H)&=\sum_{n\ge0}g_{2n+1}(\z)w^{2n+1},\notag\\
+ (\Om,J_{\rm p})(H)&=\sum_{n\ge0}(\omega_{2n},j_{2n})w^{2n}.
+                                                               \label{onepower}
+\end{align}
+The series converge for every positive physical label, with error at most $C|w|^{m+1}/(1-|w|)$ after degree $m$. The only initial function needed in the angular recursion is $q(\z,1)$, with its two radial limits. In this notation the argument $1$ is the flux label. The initial function itself is given by the radial restriction of \eqref{series}.
+\end{thm}
+
+\pg{An inverse for an angular derivative}
+Let $U=D'$, and regard $\Gamma$ in \eqref{euler} as evaluated at $(D,q,yU,\qb)$, so a subscript $U$ on this evaluation differentiates in the unscaled radial derivative. At a fixed label $p_0$ define
+\[
+  \mathfrak M(v,E)=\Gamma_{1,q}v+\Gamma_{1,\qb}E .
+\]
+Here and in this paragraph evaluate every explicit $p,y$ in the formulas at $p_0,\sqrt{p_0}$. The equation in $\ell$ is the autonomous first-order evolution
+\begin{align}
+       \dot D&=q,\qquad \dot U=q',\notag\\
+ \mathfrak M(\dot q,\dot{\qb})
+    &=\Gamma_0-2\Gamma_1-\Gamma_{1,D}q-\Gamma_{1,U}q'
+                                -(\pd_\z-\chi)y\Gamma_2.        \label{evall}
+\end{align}
+Indeed $\Gamma_0,\Gamma_1,y\Gamma_2$ have a common explicit factor $p$ at fixed $D,q,U,\qb$. This follows from $\K=p(\al^2 c^2/s-b\mu^2)$ and $\RR=1+s C^2/h^2$. The derivative of the common factor accounts for the second copy of $\Gamma_1$. Thus one may freeze $p_0$ in the entire row even as the solution evolves.
+
+Fix the spin and center label. Use a scale of radial domains $S_\tau$ with, for example, $.047\le\tau\le .048$, increasing affinely with the scale index $0\le\lambda_0\le1$. Use the supremum norm on bounded holomorphic radial functions continuous on the closure, even for $D,q$ and odd for $U$, and the maximum norm for the two scalars. In the first component use the difference from the center value, so the possible size of $\log p_0$ does not enter the ball radius. Measure an even output $f$ of $\mathfrak M$ by $\sup |f|/\gamma_0^2$ where $\gamma_0^2=|\al|^2+bp_0/16$.
+
+At the given solution $\mathfrak M$ has uniformly bounded inverse on this scale. In fact, evaluate $f/\gamma_0^2$ at the two real roots. Solve the two rows $\mB E=f/\gamma_0^2$ there. The distinct dominant entries give a bounded inverse by \eqref{bs} and its replacements, including the small changes from the reference. Then divide
+\[
+                      v=\frac{f-\Gamma_{1,\qb}E}{\Gamma_{1,q}} .
+\]
+The poles at the roots and their reflections are removable by simplicity and evenness. These are the only poles by Lemma~\ref{roots}, since $q,\RR$ stay separated from zero. The uniform estimate on the edges is \eqref{ks} with the appropriate constants, by \eqref{div}. The maximum principle gives the estimate on the whole domain. For each fixed positive $p_0$ the quotient is bounded at large real parts by the separated outer limit. Equivalently apply a Gaussian cutoff and let its strength tend to zero. All statements apply on the exact field since the normalized rows of \eqref{div} vary by a bounded constant times the uniform state change. The same derivative tables used for \eqref{pressure1} give this last assertion.
+
+On a sufficiently small uniform ball about the given data, $\mathfrak M$ is analytic in operator norm with uniformly bounded derivatives on a smaller ball. Indeed the inversion $D\mapsto t$ is analytic there with $t_D=s/h$ and $S=s/p_0$ bounded above and away from zero, by the initial bounds and the equation for $t_D$. The explicit formulas of \eqref{signed}, with the division by $\gamma_0^2$ used only for estimates, now give the assertion. Consequently a Neumann series about the center defines an analytic, uniformly bounded inverse. On nested strips these inverses commute with restriction by uniqueness. In particular there is no need for a uniform separation in $\z$ of the two reflected zeros that approach the origin at the pole.
+
+\pg{Convergence and identification}
+Write $Y=(D,U,q,\qb)$ and $\dot Y=\mathcal A(Y)$ for \eqref{evall} with this inverse. On nested scales $\lambda_1<\lambda_0$ the map is analytic and satisfies
+\[
+       \|\mathcal A(Y)\|_{\lambda_1}\le C/(\lambda_0-\lambda_1)
+\]
+on a common ball. Only a single radial derivative occurs. For the radial flux apply Cauchy to the two factors after taking $\al^2,bp_0/16$ outside the derivative as in Section~\ref{pressure}. The $\chi$ term acts on an odd function and costs the same single derivative near zero. These arguments also bound the Lipschitz constant on a smaller ball by $C'/(\lambda_0-\lambda_1)$.
+
+For detail, the multilinear Taylor coefficients of $\mathcal A$ about the center satisfy bounds $C R^{-k}/(\lambda_0-\lambda_1)$ at order $k$, by Cauchy and polarization with a possible reduction of $R$. Solve in powers of $l=\ell-\log p_0$. If the $n$th coefficient of $Y-Y(0)$ is bounded by $a_n/(1-\lambda_1)^n$, the coefficient of order $n$ on the right can be estimated using $\lambda_0=\lambda_1+(1-\lambda_1)/(n+1)$ for $n\ge1$. The cost from the powers of the larger index is at most $\exp(1)$, and the factor $n+1$ from the strip loss cancels in integrating. For $n=0$ use the full larger index. Hence a scalar majorant is given by the small solution of
+\[
+                  A(l)=3 C l/(1-A(l)/R).
+\]
+This yields a common positive radius on smaller strips. The resulting analytic germ agrees with the given field. Indeed the latter solves the same equation and stays in the ball on a uniform real interval by the already established angular bounds, or by integrating \eqref{evall} on a smaller scale. For two solutions in the ball iterate the integral equation $n$ times across $n$ equally spaced scale losses of total width $L$. The difference is bounded by its larger-scale supremum times $(n C' |l|/L)^n/n!$, which tends to zero for small $|l|$. This argument needs no a priori angular analyticity of the given solution. It also proves local uniqueness among radial-holomorphic solutions that start at the same state and are continuous there on the scale.
+
+\pg{Reflection and the change of variable}
+The inverse-angle action in $\dd p\,\dd\z/\al$ has integrand
+\begin{equation}
+    \tfrac12(k\RR/Q-J_{\rm p}^2 Q),\qquad
+       Q=D_p=q/p,\quad k=\al^2 c^2/s-(a/R-\Om)^2 .              \label{anglek}
+\end{equation}
+It is invariant under $p\mapsto2-p,\ t\mapsto2-t$ with the loads $\Om,J_{\rm p}$ composed with the reflection. Here $D,C$ change sign and $Q$ does not. The signed relations for the loads are preserved since both end slopes $q_j$ transform by the same factor $(2-p)/p$. The reflected solution has the same data at the wall, where $D=U=0$. Uniqueness of the angular evolution there proves analytic continuation and the stated parity. In particular $\Om_p(1)=(J_{\rm p})_p(1)=Q_p(\z,1)=0$.
+
+At each center $H\le0$ the map $\ell(H)=\log2+H-\log(1+\exp H)$ has derivative uniformly bounded in a fixed disk. Thus the disks in $\ell$ give a uniform strip in $H$, first on one side and then on both sides by reflection. The center values of $D-H/2$ are bounded by the real and complex radial bounds on $F$. The local constructions agree on overlaps, and all radial strips used contain a common straight strip. This proves the joint analyticity and boundedness. Mapping the $H$ strip to the disk and using Cauchy's formula now proves \eqref{onepower}.
+
+\pg{Recursion and scope of uniqueness}
+Start with $D=U=0$ and the wall slope at $p_0=1$. At order $n$ insert the coefficients through $n$ on the right of \eqref{evall}, subtract the terms from orders $1,\ldots,n$ of $\mathfrak M$ on the left, solve once with the \emph{initial} inverse and divide by $n+1$. Compose with $\ell(H(w))$. This specifies all coefficients by radial differentiation, evaluation at two fixed roots, removable division and series arithmetic. The rule applies to the actual radial data with fractional or logarithmic endpoint behavior. The angular evolution is a local Cauchy problem, not a selection rule for $q(\z,1)$. Selection in this construction comes from the full boundary problem in \eqref{series}.
+
+It follows also that equality of the equatorial slope on any radial set with an interior accumulation point gives uniqueness in the radial-holomorphic class just described, with the same signed problem. The identity theorem first recovers the entire common wall profile and its traces. Local uniqueness then propagates down any compact positive-label interval. For this continuation it suffices that the competitor be continuous in the state on the indicated scale and solve the equations classically there. It need not lie in the comparison neighborhood away from the labels already identified.
+
+
+\subsection{A uniformly convergent representation through the two corners}\label{cardinal}
+The radius statement in \eqref{onepower} loses efficiency very near the pole. Here is a representation that converges uniformly even when both the radius and the logarithmic angular coordinate are unbounded. The estimate is qualitative in its exponent.
+
+Let
+\[
+ \begin{aligned}
+  g(H)&=G_a(+\infty,H),& l(\z)&=G_a(\z,+\infty),&
+                      l_\infty&=g(+\infty),\\
+  B(H)&=\tanh(H/2),&
+  f_1(H)&=g(H)-l_\infty B(H),&
+  f_2(\z)&=l(\z)-l_\infty,\\
+  f_3(\z,H)&=G_a(\z,H)-g(H)-B(H) f_2(\z).
+ \end{aligned}
+\]
+For $n\ge1$ set $h_n=n^{-1/2}$, $\operatorname{sinc}(s)=\sin(\pi s)/(\pi s)$ with value one at zero, and put
+\[
+    S_n f(x)=\sum_{j=-n}^n f(j h_n)
+                       \operatorname{sinc}(x/h_n-j).
+\]
+Use superscripts to designate the variable. Then for some $c>0$
+\begin{align}
+  G_a(\z,H)&=l_\infty B(H)+S_n^H f_1(H)+B(H) S_n^\z f_2(\z)
+       + S_n^\z S_n^H f_3(\z,H)+O(\exp(-c\sqrt n)).           \label{sinctensor}
+\end{align}
+The bound holds uniformly on the real rectangle including all limiting values, and for any fixed finite number of derivatives in $\z,H$ with a possible decrease in $c$. Equivalently take the first finite expression and add its successive differences for $n=2^k$. The resulting series is absolutely convergent in each of these uniform norms.
+
+\begin{proof}
+At $p\downarrow0$ the exact solution has
+$G_a(\z,H)=\frac12\log f(\z)+\be+O(p)$
+where $f(\z)=F(\z,0)$, by \eqref{polarq} and the angular integral from the pole. This holds on a common radial strip. Reflection gives the other angular limit. At the radial end the field estimates, in particular \eqref{endstrong} and \eqref{thirdstrong}, with the trial bounds, give
+\[
+     |D(\z,\log p)-D_o(\log p)|\le C e^{-2\z}/p
+                 \quad (0<p\le1,\ \z\ \text{large and real}).
+\]
+Indeed $D'=C+\be'(1-t)$ in the notation of Section~\ref{geom}, and $A=O(e^{-\z})$. Apply this for $p\ge e^{-\z}$. For $p<e^{-\z}$ compare at label $e^{-\z}$, using the uniform polar estimate just proved both at the given radius and at infinity. This gives a uniform $O(e^{-\z})$ bound, and proves that the two limits commute. By parity we get
+\[
+ |f_1(H)|\le C e^{-|H|},\qquad |f_2(\z)|\le C e^{-|\z|},
+ \quad |f_3(\z,H)|\le C\min(e^{-|\z|},e^{-|H|}).
+\]
+The limiting one-variable functions are bounded and holomorphic on smaller strips by normal families, since they have unique limits on the real line.
+
+We include the approximation argument. For a bounded holomorphic function $f$ on a horizontal strip with $|f(x)|\le C e^{-\delta|x|}$ on its real line, the same bound with $\delta/2$ and a larger constant holds on a smaller strip. Apply the three-lines inequality to $f(z)\exp(-(z-x)^2)$ between the real line and either of two interior parallels. On the real line its supremum is bounded by $C e^{\delta^2/4-\delta|x|}$. Choose horizontal lines at $\pm\iu d$ within the smaller strip. Integrate
+\[
+             \frac{f(z)\sin(\pi x/h_n)}
+                  {(z-x)\sin(\pi z/h_n)}
+\]
+on the intervening rectangle, with vertical edges halfway between mesh points tending to infinity. The residues give the value minus the infinite cardinal sum, with error bounded by $C_d e^{-\pi d/h_n}$ from the horizontal lines. At a mesh point use continuity. The discarded real samples cost $O(h_n^{-1}e^{-\delta n h_n})$ by a geometric series. These estimates are uniform in any other real variable with the above hypotheses. Applying them successively to $f_3$ costs at most the operator bound $2n+1$ for the first sum. This proves \eqref{sinctensor} in values.
+
+On the real axes each fixed derivative of the finite expressions grows at most polynomially in $n$, by the integral formula $\operatorname{sinc}(x)=\frac12\int_{-1}^1e^{\iu\pi sx}\dd s$. The derivatives of the exact functions are uniformly bounded on the real axes by Cauchy. Apply the elementary inequality $\|v'\|_\infty^2\le4\|v\|_\infty\|v''\|_\infty$ to an error, successively in each variable, to get the derivative assertions.
+\end{proof}
+
+\pg{Recovering the physical functions}
+The sampling data in \eqref{sinctensor} are defined by \eqref{series}, or by \eqref{onepower} and limits. With $G_a$ from either representation recover $F,q$ from
+\[
+  \frac{F(2-p)}{2-pF}=\exp\big(2G_a-2\be(1-pF)\big),\qquad
+       q=\frac{2}{2-p}\left(\tfrac12+\pd_H G_a\right).
+\]
+The scalar inversion is well conditioned on the northern interval since $\pd_F D=h/S$. Invert $pF=t$ to recover $p(r,\theta)$. Use $q$ at the two radial ends in Section~\ref{geom} for $\Om,H_{\rm pol}$. The errors of $F,q,\Om,H_{\rm pol}$ using \eqref{sinctensor} are $O(e^{-c\sqrt n})$ including the axis. The inverse flux error is $O(t e^{-c\sqrt n})$ since $w_t$ is bounded below uniformly, and the finite approximants eventually have the same strict monotonicity by the first derivative estimate. The unknown sampling data and the exponent in the asymptotic estimate should be distinguished from the explicit finite error bounds of \eqref{series}. No assumption of analyticity at the joint pole and null infinity is required.
+

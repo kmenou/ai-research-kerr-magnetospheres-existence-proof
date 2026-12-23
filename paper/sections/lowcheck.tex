@@ -1,0 +1,101 @@
+\section{Checks for the lower interval}\label{lowcheck}
+\subsection{First derivative of the power}
+The increasing parameter here is $\varpi$ from \eqref{lowb}. We use \eqref{transport} on $|\delta|\le10^{-6}$, $\tau=.048$. We claim
+\begin{gather}
+ |\mathcal P-\mathcal P_\star|<10^{-18},\qquad
+ |\pd_\varpi(\mathcal P-\mathcal P_\star)|<10^{-5},\qquad
+ |\kappa-\kappa_\star|<10^{-7}.                               \label{lowmove}
+\end{gather}
+We include the details because the estimates in Section~\ref{transfer} use a lower bound on $b$.
+
+Use $|b_\varpi|=|200/(55-18\varpi)^2|<.147$ here. By the formulas of Section~\ref{transfer} we have
+\[
+ |\pd_b\log X_r|\le1.26,\qquad |\pd_b\Theta|\le.64
+\]
+and the changes in $\al_\delta/\al,z,\be$ from center values are each below $2\cdot10^{-6}$. The same justification as in Section~\ref{hbench} applies, with the imaginary angle below $.020$. Here $|\be_\delta'|<.90 A$ by $|r\be|\le|a^2/r|/|1+bX_r^2|<.33$ in the displacement. Use radial weight $1.035$ and spin weight $1.10$ for the bounds on the six columns in Section~\ref{transfer}, each with bound $10$ for the value and derivative, and radial weight $17/16$ with bound $300$ for the two unmultiplied bulk rows. Thus $F,w_t$ change by less than $10^{-5}$ since
+\[
+                  .147\cdot20+.190(20+.19\cdot10)<10 .
+\]
+The changes of $S,h$ cost below $.00003,.00002$ and those of $q,q_j$ below $.0002$. The prefactor of $X_r B_r$ has modulus below $.6A$ and relative change below $.001$. The additional angle displacement costs at most $10\cdot.64\cdot1.5\cdot10^{-7}/.012$ in this row. Hence
+$|C_\delta|\le\min(.101,.75 A)$ at the trial.
+
+With the frozen addition $s_1 V$ of Section~\ref{hbench}, take
+\[
+ |\omega_c|\le\min(.102,.44Z+k_V),\quad |\omega_D|\le .51 Z,
+                   \quad |\omega_{DD}|\le1.22 Z.
+\]
+Indeed $|u'_V|\le8M/(.28\cdot.004)$ here. Use the same partial derivative tables as in Section~\ref{variation} for the unstarred gradient. The needed bounds on $q,q_j$, their inverses, $S,h,G$, $\mu,\la$ and $O$ hold by the preceding changes. In differentiating $L_1$ in its short form use the direct bound $14a_X$, and in the factored form allow $1.141$ for the end derivative of $r_z\qb$. This last change in the majorant for $J_s$ can be covered by using $91$ for its first partials. For the loaded part of the mixed estimate split at $Z=.006$ as in Section~\ref{hbench}. Below this value we are in the exterior, with
+\[
+  |X_{r,\delta}|\le2.1 A,\quad |z_\delta|\le6A^2,\qquad
+  |q_\delta-q_{o,\delta}|\le4000 A^2
+\]
+on the displaced trial. For the last bound use $|F_\delta-F_{o,\delta}|, |w_{t,\delta}-w_{o,\delta}|\le 260 A^2$ and $q=w_t(1/S-p\be)$. Then $A^2\le.060 Z^2$, so $|q-r_{z_\delta}\qb|\le3 Z+k_V$ on the displaced segment. Use $|(r_{z_\delta}-R_E)E|\le3Z^2\Sigma_E$ and $|z_\delta(1-z_\delta)|\le Z^2$ on this region. On the full contours this gives
+\[
+          |(L_1)_X|\le 21 k_X+(2500 Z+91 k_V)a_X.
+\]
+The four norms in the mixed estimate of Section~\ref{hbench} are now bounded in units of $\HH_X$ by $610,263,6.71,10^{-6}$. For the last use \eqref{lowlim} with \eqref{Bm}. Keep the bounds $144,600,100,5$ there for the other components. The metric factors cost at most $1.01$. Consequently $\N(\Pi_{\delta,X})\le10^7\HH_X$, as before. The exterior source condition there uses $Z\le19.76\nu$ and holds with the same argument since only finiteness is needed.
+
+The residual bound $\N((g_\delta,0,0))<10^{-28}$ is justified below. Thus
+\[
+   \HH_{V_1}\le265\cdot10^6(10^{-28}+10^7\cdot5.6\cdot10^{-27})
+                                              <1.5\cdot10^{-11}.
+\]
+In the averaging proof of \eqref{Eerror} take $[E_X]\le90\HH_X$, with $2.4,3\cdot10^6$ as in Section~\ref{hbench}. For the axis use \eqref{spatial} with $|f-f_\star|<4\cdot10^{-14}$ from \eqref{lowlim}, $|e+1/e-1|<2$, and Cauchy on radius $.045$ at zero. These prove \eqref{lowmove}.
+
+\subsection{Angular and spin integrals}
+For $D_c$ use the real bound $.49$. The angular and spin ellipse tests use respectively
+\[
+             (d_1,d_2,d_3)=(.030,.030,0),\quad(.046,0,.016)
+\]
+in Section~\ref{hbench}. In fact on the spin ellipse of parameter $1.10$ displacement is below $.096$ and $|b_\varpi|<.147$, so the cost in $b$ is below $.016$. The trace test is that of Section~\ref{hbench} with $.016,.190$ as multipliers. In the change in $D_c$ use $2.38,1.42,.190$ in place of $3.25,1.68,.625$. The change is below $.18$ in both cases. Thus the bound $5000$ on the integrand still holds. The three polar rows in \fn{egrid.py} have total mass each below $6$ at the spin weight, so $5000$ suffices again by \eqref{spatial}.
+
+Use the quadrature error budget $10^{-33}$, $960$ spin nodes, and retain $100$ coefficients at each differentiation. Check the same three quantities as in \eqref{lowmove} by \fn{critical.py}, adding the analytic, interpolation and truncation bounds. The derivative majorants are applied on $2048$ equal spin cells. Use \fn{hemisphere.py} as in Section~\ref{capfront} on the full parameter interval for \eqref{lowhemi} and \eqref{foedge}. For $p<2^{-40}$ extend the bound on $F_{o\star}$ by the same estimate on its first derivative.
+
+
+\subsection{Residual and geometry record}
+Use Section~\ref{atlas} with the same angular intervals, replacing the last degree by $50$. There are $771$ stored rows and $282$ columns. Use $208$ fractional bits and spin degrees $0$ through $95$. In \eqref{spinparam} put $g_s=1/10$, $u_s=2\varpi/5$ to obtain \eqref{lowb}. The digest of this reference is
+\begin{center}
+\fn{6c6d359c0f46ae5984852501f3e5e999}\\[-2pt]
+\fn{cc019e2669275dfa19535f79e381e910}.
+\end{center}
+
+As before, form the nine geometric rows with the same compression and tail reserves from spin degree $12$. Keep the original radial weights and the upper mass $3.8$ for $F_p$. For the displaced rows of Section~\ref{transfer} the weights and bounds are the ones used for \eqref{lowmove}. The box tests have the replacements of Section~\ref{lower}. Use $D_c>.49$ and $.985<(4O/w_o)^2<1.14$. In \eqref{dctlift} take $k_b=1$ and $C_r=40$ on \emph{every} panel. At the node stage this means multiplying every mass by $b$, with no further power on any of the first $30$ panels.
+
+Use $.190$ as upper bound for the spatial alias estimates. Use Section~\ref{meshproof} with $b_-=.041,b_+=.190$ and $\tau=.076$. The four auxiliary masses are unchanged except for $k_b$. In Section~\ref{spinres} use
+\[
+ n_s=116,\quad R_s=4.2,\quad X_s=(R_s+1/R_s)/5,\qquad
+ B_s=\frac{.1(1+X_s)}{1.1-.9X_s}.
+\]
+The Lebesgue bound is below $4.184$, the majorant $M_s$ below $1.026\cdot10^{30}$, and the first tail below $7.043\cdot10^{-42}$. Thus the two real-spin bounds in the order of \eqref{resid} are below $1.215\cdot10^{-29}$ and $4.633\cdot10^{-19}$.
+
+On the spin displacement disk for \eqref{lowmove} use the ellipse parameter $1.002$ as in Section~\ref{hcheck}, at cost less than two for the extended masses. With radial height $.048$ use the same angle and vanishing-factor estimates as in Section~\ref{meshproof}. Indeed $|\delta b|<1.5\cdot10^{-7}$, $|\pd_b\log v|\le.158$ and $|\pd_b\log(1-v)|<1.26$, and the change of angle is below $.001 D_x$. Use $.9999$ for the three lower-bound reductions. In the prefactor, $|\delta X|<3\cdot10^{-7}$ and $|\delta F|,|\delta w_t|<10^{-5}$ give changes below $.0001,.00005,.00002$ in $D_c,\sigma,\rho$ respectively. Before displacement use $D_c>.49$, $|w_t|>.55$, $|\sigma|>.965$, $|\rho|\ge1$, $|1-bX|>.80$. The prefactor costs a ratio less than $1.02$ and $|\al_\delta/\al|<1.0001$. Thus five times the real bounds suffice for the displaced estimates as before. This proves the residual assertion used in \eqref{lowmove}.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Calculation & Spin intervals & Box calls & Accepted tests\\
+\midrule
+Straight strip & 32 & 69\,914 & 53\,389\\
+Real invariants and roots & 32 & 47\,920 & 42\,392\\
+Two contours & 32 & 2\,685\,918 & 1\,379\,823\\
+Hermitian form & 32 & 1\,903\,290 & 988\,509\\
+Real comparison & 32 & 224\,908 & 131\,158\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the same conventions as in Section~\ref{replay}, the last two minimum pivot lower endpoints exceed $1.50\cdot10^{-9}$ and $1.66\cdot10^{-6}$.
+
+\subsection{Lower-spin observables and identification}\label{joinlow}
+The checks in \fn{proof/critical.py} give
+\[
+ 1.0130<\mathcal P<1.0422,\qquad
+ .0108<\pd_\varpi\mathcal P<.0170,\qquad
+ .0074<\kappa<.0170.
+\]
+Both $\power$ and $\mathcal P$ are increasing and the polar sign used in Section~\ref{lowsign} holds. At $b=3/73$ the power is in
+\[
+           (.0108993459000468063,\ .0108993459000468065).
+\]
+
+At $b_l=.158750117242$ in the common interval use \fn{proof/contact.py} here and in Section~\ref{contact}. Both input directories contain the same \fn{M0.json}. With $\varpi$ local to each reference the nine weighted norms of the differences from this one array are each below $10^{-22}$, including the angular-degree padding. Thus the two trials agree within $10^{-18}$ in $D,q$ at equal radius and label. Equations \eqref{lowlim} and \eqref{realbound}, with integration of the slope change from the wall, give real differences for the solutions below $4\cdot10^{-14}$. Theorem~\ref{realunique} gives equality, first in a neighborhood by continuity, then throughout the connected overlap by analyticity. No construction of a third exact field at $b_l$ is needed. In particular the four middle intervals join one another without any other input.
+

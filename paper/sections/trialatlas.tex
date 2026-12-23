@@ -1,0 +1,118 @@
+\section{The reference and its polynomial residual}\label{atlas}
+The reference is one polynomial in the spin coordinate $\varpi$ of \eqref{spinparam} with a common angular grid. All data used to specify it are integers. We verify the actual continuous functions obtained from these data. The collocation procedure that produced them is independent of the verification.
+
+\subsection{Data convention}
+Put $X=X_r=r_+/r$, $v=X^{1/8}$, $p=y^2$. The fractional root is taken positive on the physical exterior. The two parts of the approximation are
+\begin{align}
+ U_r=u_r(y)+X^2 V_r(v,y),\qquad
+                       F_\star=1+b U_r,\qquad t_\star=pF_\star .
+                                                               \label{trial}
+\end{align}
+The wall condition is $U_r(v,1)=0$. In $v$ use the basis $T_k(2v-1)$ for $0\le k\le280$ in $V_r$, where $T_k$ is the first-kind Chebyshev polynomial. The $282$ columns of each data array specify $u_r$ first and then these $281$ coefficients in increasing order. The $31$ angular intervals have endpoints $0,2^{-30},2^{-29},\ldots,1$ and degrees
+\[
+ \begin{array}{rrrrrrrrrrrrrrrr}
+ 30&15&15&15&15&15&15&15&15&16&17&18&20&21&22&24\\
+ 25&26&27&29&30&31&33&34&35&36&38&39&40&41&68 .
+ \end{array}
+\]
+Use the affine coordinate $Y\in[-1,1]$ on each panel $[l,r_d]$. For a panel of degree $n$ the stored angular rows stand for
+\begin{enumerate}[itemsep=0pt]
+\item the value and scaled $y$ derivative at $l$,
+\item the coefficients of $T_j(Y)$ for $0\le j\le n$ in increasing order, omitting $\lfloor 2n/3\rfloor,\lfloor 2n/3\rfloor+1,n-1,n$,
+\item the value and scaled $y$ derivative at $r_d$.
+\end{enumerate}
+Obtain the four omitted coefficients by solving the endpoint equations. The two missing degrees of each parity are distinct, so this system is nonsingular. Consecutive panels share the two endpoint rows. The derivative multiplier at an interface is the nearest binary64 number to $(r_d-l)/n^2$ for the panel on its left. The same convention on the first panel gives the scale at zero. The derivative at zero and the value at one are prescribed zero and their rows omitted, leaving $789$ rows. Thus the reference is $C^1$ in $y$ with vanishing $y$ derivative at zero. The dyadic scales in this formula are used exactly, including in the checker.
+
+Each array entry is the sum of its spin coefficients times $T_j(\varpi)$ from degree zero through degree $85$. The file \fn{data/reference.json} specifies dimensions, angular degrees, bit precision and byte locations in \fn{data/reference.dat}. Each zlib stream gives the new rows of one angular panel, ordered by spin degree, angular row, then radial column, with the last index fastest. The bytes are in planes from least significant to most significant. Interpret each group of $28$ bytes as an unsigned little-endian integer $k$. The coefficient is
+\[
+      2^{-208}\begin{cases}
+           k/2 & k\text{ even},\\
+          -(k+1)/2 & k\text{ odd}.
+        \end{cases}
+\]
+This is \fn{proof/source.py}. The two end slopes and the rational loads are recomputed from the interpolant.
+
+\pg{Construction}
+For context, we used interior collocation with direct block elimination, followed by iterative refinement. At the two anchor spins $b=0.158750117242$ and $b=0.4$ we formed formal local series by solving successively for coefficients with a common linearization at each center. The grids agree except for an increase from degree $50$ to $68$ on the final angular panel. After promotion to the larger grid, two-point Hermite interpolation in $\varpi$ and rounding gave the trial. Neither analyticity radii for these formal expansions nor invertibility of the discrete linearization are hypotheses of the proof.
+
+\subsection{From the direct field equation}
+With $x_{\!B}=h_0 X$, define
+\[
+ M_r=(1-X)(1-bX),\quad A_r=X^2 M_r,\quad
+ \rho=1+bX^2,\quad \sigma=1+bX^2(1-t)^2,\quad B=h_0 X^2-\rho O .
+\]
+Thus $\Delta_c=h_0^2 A_r$ and $k=(\Delta_c c^2-b s B^2)/\sigma$. The direct numerator in \eqref{rD} is
+\begin{equation}
+ \mathscr S=k(\Delta_c p_{x_{\!B}x_{\!B}}+s p_{tt})
+ +\Delta_c k_{x_{\!B}}p_{x_{\!B}}+s k_t p_t
+ +\tfrac12 k_\Om\Om_p(\Delta_c p_{x_{\!B}}^2+s p_t^2)
+                     +\sigma H_{\rm pol}(H_{\rm pol})_p.      \label{direct}
+\end{equation}
+The metric partials in this formula hold the load fixed. It also follows by contracting the current of Section~\ref{geom} with the field. Indeed in $r,t$ the volume density is $R-a^2s$, and its product with $\F^{rt}$ equals $H_{\rm pol}$. The two poloidal current components are therefore proportional to $(-p_t,p_r)(H_{\rm pol})_p$. Writing $\eta=\dd\phi-\Om\dd T$, one has $\eta^T=-\tfrac12\partial_\Om|\eta|^2$ and $|\eta|^2=k r^2/((r^2-2r+a^2)s)$. Combining the two remaining current components as $J^\phi-\Om J^T$ gives \eqref{direct} after the radial change of variable.
+
+
+For the calculation suppress stars. Write $w=w_t$, $W=(1+\pd_\ell)U_r$, $T=\pd_p W$, $w=1+b W$, and $S=F(2-pF)$. At fixed $p$ let $B_r=(2+X\pd_X)V_r$, $B_w=(1+\pd_\ell)B_r$, $J_r=(1+X\pd_X)B_r$. Thus
+\[
+  (U_r)_X=X B_r,\quad (U_r)_{XX}=J_r,\quad
+  W_X=X B_w,\quad D_1=S+p X^4 M_r b^2 B_r^2 .
+\]
+With $C_j=F_j(2-pF_j)$ at the two ends and $S_i^c=1+b(1-pF_i)^2$, define
+\begin{equation}
+ D_c=\tfrac14\{C_i w_o(1+b)+C_o w_i S_i^c\},\qquad
+   \la=C_o C_i (1+b)/(8D_c).                                \label{angdc}
+\end{equation}
+This is the same denominator as in Section~\ref{integral}. Use $O_1=\dot O$, $\lambda_1=\dot\lambda$ and
+\[
+ k_t^c=k_t/b,\qquad k_o^c=k_\Om/(2p\sqrt b).
+\]
+Inverting in \eqref{direct} with $p_t=1/w$, $p_{x_{\!B}}=-pb X B_r/(h_0 w)$ gives
+\begin{align}
+ -\frac{w^3}{p b}\mathscr S
+   ={}&k\{D_1 T+A_r w(w J_r-2b X^2 B_r B_w)\}\notag\\
+     &-\{(S k_t^c-A_r k_X X B_r)w+k_o^c D_1 O_1\}w
+                            -\sigma w^3\lambda(\lambda+\lambda_1).
+                                                               \label{compact}
+\end{align}
+For example the second radial derivative follows from
+$w p_{x_{\!B}x_{\!B}}=-(t_{x_{\!B}x_{\!B}}+2 w_{x_{\!B}} p_{x_{\!B}}+w_p p_{x_{\!B}}^2)$,
+where terms on the right use the inverse variables.
+
+Define a polynomial numerator
+\[
+       \mathcal G=\frac{\sigma^2 D_c^3}{X^2}
+                              \left(-\frac{w^3}{p b}\mathscr S\right).
+\]
+More precisely each term on a positive lower panel is polynomial after multiplication by $y$. Indeed the only possible angular divisions are in the $T$ rows at the local and two end radii, which occur at most linearly and use $\pd_p=(2y)^{-1}\pd_y$. The first panel needs no such multiplier because of the derivative constraint. At $X=0$ the nominal expression is divisible by $X^2$ by the signed outer relation and the form of \eqref{trial}. At $X=1$ it vanishes by the inner signed relation. Directly, in \eqref{compact} at an end the contribution containing $A_r$ vanishes, and the remaining terms cancel by angular differentiation of the corresponding signed load. This works panel by panel including the one-sided limits. Equivalently use \eqref{euler} at the horizon, where the radial flux is odd and $\Gamma_1=0$, and at infinity where $C$ vanishes to order two and $\Gamma_1\to0$. Thus the final quotient by $1-v$ below is exact.
+
+To specify the arithmetic in \fn{trial/cleared.py}, put
+\[
+ \widetilde O=D_c O=C_i w_o(1+b)/8,\quad
+ \widetilde\lambda=D_c\lambda=C_i C_o(1+b)/8,\quad
+ \widetilde B=h_0 X^2 D_c-\rho\widetilde O,\quad
+ \widetilde c=h_0D_c-b s\widetilde O.
+\]
+Then
+\begin{align*}
+ N&=\sigma D_c^2 k=A_r\widetilde c^2-b s\widetilde B^2,\\
+ K_t&=\sigma^2 D_c^2 k_t^c
+    =2(1-t)\{(-\widetilde B^2-2 A_r\widetilde c\widetilde O)\sigma+X^2 N\},\\
+ K_o&=\sigma^2 D_c k_o^c=S\sigma(\rho\widetilde B-A_r\widetilde c),\\
+ K_X&=\sigma^2 D_c^2 k_X/X\\
+    &=\{[2-3(1+b)X+4b X^2]\widetilde c^2
+              -4b s\widetilde B(h_0D_c-b\widetilde O)\}\sigma-2b(1-t)^2 N .
+\end{align*}
+The code forms
+\begin{align*}
+ G_0&=\sigma N D_1 T D_c
+          -w\{S K_t wD_c +K_o D_1 D_c^2 O_1\}
+                      -(\sigma w)^3 D_c^3\lambda(\lambda+\lambda_1),\\
+ \mathcal G&=G_0/X^2+M_r w D_c\{\sigma N(wJ_r-2bX^2 B_r B_w)+w X^2 K_X B_r\}.
+\end{align*}
+In $G_0$ carry a factor as a pair $(a,h)$ meaning $a+X^2h$ with $a$ its outer value. The second component of a product with $(c,d)$ is $(a+X^2h)d+h c$. The result has first component zero, so division uses just its second component. Formula \eqref{rD} gives
+\begin{align}
+    r_D&=-\frac{b\rho^2}{h_0^2(1-bX)(w\sigma D_c)^3}\,
+           \frac{p\mathcal G}{1-v}\frac1{\sum_{j=0}^7v^j},
+ &\mathcal E&=\alpha^2 r_D .                                  \label{dctlift}
+\end{align}
+This normalization is used in the error estimates. In particular bounding a collocation residual in a different weight would not imply \eqref{resid}.
+

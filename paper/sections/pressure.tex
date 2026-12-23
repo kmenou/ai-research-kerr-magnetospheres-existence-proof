@@ -1,0 +1,120 @@
+\section{Recovering the pointwise bounds}\label{pressure}
+The energy alone does not give uniform bounds near the pole. To obtain them, use the angular component of the linearized gradient, including its dependence on \emph{both} end slopes. Work in $S_\tau$ with $3/64<\tau\le.077$. In addition to \eqref{small} assume on this strip
+\begin{equation}
+    \sup(|u_V'|+|u_V''|+|v_V'|)\le10^{-5}.                   \label{tinyjet}
+\end{equation}
+These derivative bounds on the accumulated background will follow by Cauchy's estimate before each solve. They are not required of the unknown linear solution $X$. Use $\Pi^*$ at the changed background. If $F_{\rm s}$ is a weak source, let
+\begin{align}
+ \mathcal A(F_{\rm s};\sigma)
+   ={}&\sup\frac{|F_1|}{\gamma^2 y^{1/4}}+
+       \sup\frac{|F_0|}{\gamma^2 y^{1/4}}+
+       \sup\frac{y|(\pd_\z-\chi) F_2|}{\gamma^2 y^{1/4}},
+                                                            \label{AP}
+\end{align}
+where the suprema use the two curves at $\sigma$ and the real half-line. At the origin use the removable value. We will use weak sources piecewise continuous in label, with the equation understood in distributions.
+
+\begin{prop}[Angular estimate]\label{angle}
+Suppose $\HH_X$ is taken at $\tau$ and $\eta>0$, $\sigma=\tau-\eta$, $\sigma-\eta/8\ge3/64$, $\eta\le .025$. Under the same linear solution hypotheses as for \eqref{pert}, on $S_{\sigma-\eta/8}$ we have
+\begin{equation}
+        \M_X\ \le\ 2.25\cdot10^6\eta^{-5/2}\HH_X+
+                                      182\,\mathcal A(F_{\rm s};\sigma).
+                                                           \label{Mgain}
+\end{equation}
+If $F_{\rm s}$ is a signed nonlinear remainder $\pm\mathcal T_T$ in \eqref{quadN} evaluated with the starred gradient, formed at a background satisfying \eqref{small}, \eqref{tinyjet} on $S_\tau$, then
+\begin{equation}
+           \mathcal A(F_{\rm s};\sigma)\le
+                              (10^5/\eta)\M_T^2.      \label{quadP}
+\end{equation}
+Here $\M_T$ on the right is taken at $\tau$. It suffices for \eqref{quadP} that the smallness of $\M$ hold on the segment.
+\end{prop}
+
+\begin{proof}
+Let $\M_v$ denote \eqref{supnorm} without $w$ on $S_\sigma$, and put $T_k=c_k\eta^{-1/2-k}\HH_X$ for $0\le k\le2$. In particular
+\begin{equation}
+ [\pd_\z^k v]\le T_k,\qquad [\pd_\z^k u]\le4T_k/3,\qquad
+ |\pd_\z^k u|\le y^{-3/2}T_k,\qquad [\Sigma_E]\le T_0        \label{T}
+\end{equation}
+throughout $S_\sigma$ by \eqref{traceineq} and angular Hardy. Write
+\[
+    \mathcal I g=p^{-1}\int_{-\infty}^{\ell}p(s)g(s)\dd s .
+\]
+The weak equation gives the identity
+\begin{equation}
+ \Pi^*_1=F_1+\mathcal I\big(\Pi^*_0-F_0-
+                          y(\pd_\z-\chi)(\Pi^*_2-F_2)\big).   \label{pressureeq}
+\end{equation}
+Boundedness excludes the homogeneous $p^{-1}$ term. The variable $y$ inside $\mathcal I$ refers to the integration variable. We use $\gamma(s)^2\le\gamma(\ell)^2$ for $s\le\ell$, and
+\[
+ \mathcal I(p|f|)\le\sqrt{2/5}\ y^{1/2}[f] .
+\]
+
+\pg{Terms of order zero in the radial equation}
+At the changed state
+\begin{align}
+ |\Pi^*_0|/\gamma^2
+ &\le p(310|u|+175|v|+6\Sigma_E+15|u'|)
+            +50\M_V y^{1/4}(|u|+|v|),                       \label{pressure0}\\
+ \left|\Pi^*_1/\gamma^2-\mK v-\mB E\right|
+ &\le p(175|u|+3|u'|)+10^5\M_V \M_v y^{1/4}.           \label{pressure1}
+\end{align}
+The row $(\mK,\mB)$ is at the original reference. To verify these estimates, use
+\[
+ |N(q)|\le2.2|q-1/2|,\quad |N'(q)|\le9|q-1/2|,\quad
+ |q-1/2|\le5p+\M_V y^{1/4}.
+\]
+The first two derivatives of $1/S$ are bounded by $3.08,18.1$. For $B_1$ use $81,11,.34$ for $DD,Dq,Dq_j$ from the same rational calculation. Also $\min(5p,.59)\le .8 y^{1/4}$. At the changed state $|\omega_c|\le .101 y$ by \eqref{tinyjet}, $|\omega_D|\le.30 y$, $|\omega_{DD}|\le.63 y$. For either $R_j$ use $|(R_j)_q|\le17$ and $|(R_j)_{q_i}|,|(R_j)_{q_o}|\le14$. With these entries the quadratic terms in $\Pi_0^*$ cost at most
+$p(12|u|+5|v|+5\Sigma_E+12|u'|)$ after division. For example the coefficient for $u$ uses
+\[
+ 845\cdot.101^2/2+2\cdot87\cdot.101\cdot.30+
+                  8(.30^2+.101\cdot.63)<12.
+\]
+The change in the row multiplying $v,E$ in $\Pi_1^*$ costs at most $2500\cdot12\cdot3\M_V\M_v y^{1/4}$. Indeed the second variation of this one component of $\pi^*$ has unweighted bound $2500 a_Xa_T$ by the table, using the direct $L_1$ entry. This proves \eqref{pressure0}--\eqref{pressure1}.
+
+\pg{Radial term}
+Keep the two metric factors separate. Thus
+\begin{align*}
+ \Pi_2^*&=y\big(\al^2 U_0+(bp/16)U_1\big),\\
+ U_j&=R_j u'+\left(R_j\be't_D+C(R_j)_D\right)u+
+                 C\left((R_j)_qv+\nabla_{\qb}R_j\cdot E\right).
+\end{align*}
+Coefficients of $u',u,v,E_o,E_i$ in each $U_j$ have bounds $8,12,2,2,2$. Their radial derivatives are bounded by $65$ times the respective bounds. Indeed at the point in question freeze the increments $u_V,v_V,u'_V,E_o^V,E_i^V$. On a circle of radius $.016$ the estimates still hold for this frozen perturbation, by \eqref{regular}, since $\tau\le.077$. Cauchy's estimate costs $62.5$. Thawing the perturbation contributes less than $1$ to each entry using \eqref{tinyjet}. For this last step each state partial is below $1000$ by the table, the bounds on $C,\be' t_D,\be't_{DD}$ and the fact that the end increments are independent of radius.
+
+Consequently
+\[
+ [U_j]\le10.67 T_1+20T_0,\qquad
+ [U_j']\le10.67 T_2+715T_1+1300T_0.
+\]
+On the curves and at real $\z\ge.05$ one has $|\chi|<30$ by \eqref{am} and $|r\al|\le1.1$. For $0<\z<.05$ real use $\z|\chi|<1.02$ and oddness to bound $[\chi U_j]$ by $1.02\sup_{0\le t\le\z}[U_j'(t)]$. Before angular averaging the divided radial contribution is bounded by
+\[
+         p(Z^2|U_0'+\chi U_0|+Y^2|U_1'-\chi U_1|).
+\]
+For the average in \eqref{pressureeq} keep $\al^2$ and $bp/16$ outside the integral, using the upper label in the latter. Thus the two terms together after averaging and division by $\gamma^2$ cost at most
+\[
+ \sqrt{2/5}\ y^{1/2}\max\big\{
+ 10.67 T_2+1036T_1+1900T_0,\,
+ 2.02(10.67 T_2+715T_1+1300T_0)\big\}.
+\]
+
+\pg{Solving for the slopes}
+The last displays and \eqref{pressureeq} give on the curves and real line
+\[
+ y^{-1/4}|\mK v+\mB E|
+ \le 1.2\cdot10^4\eta^{-5/2}\HH_X+
+                 1.01\cdot10^5\M_V\M_v+\mathcal A(F_{\rm s};\sigma).
+\]
+Use $\eta\le.025$ in the coefficients. At the two reference roots $\mK=0$. Inequality \eqref{bs} bounds $y^{-1/4}|E|_\infty$ by the same right side divided by $.33$. Next \eqref{ks} bounds $y^{-1/4}|v|$ on the two curves by that right side times
+\[
+      (1/\sqrt{.085}+\sqrt{2.55}/.33)/\sigma <177 .
+\]
+The maximum principle gives this throughout $S_\sigma$, by first multiplying by $\exp(-\epsilon\z^2)$. Integrate from the wall and absorb the term with $\M_v$. The identities used here hold first for almost every label and the bounds for the continuous solution follow by limits.
+
+If $y^{3/4}\le\eta/250$, Cauchy's estimate with loss $\eta/8$ gives $|w|/y^{1/4}\le\M_v$ since $64/(.28\cdot250)<1$. For the other labels use $|w|/y^{1/4}\le250T_1/\eta$ from \eqref{T}. This proves \eqref{Mgain}.
+
+\pg{Remainder}
+On the full strip the starred remainder components $F_0,F_1$ are each bounded by $1.25\cdot10^5\gamma^2 y^{1/4}\M_T^2$. Also write $F_2=\al^2 f_0+(bp/16) f_1$, with odd $f_j$, where $|f_j|\le10500 y^{1/4}\M_T^2$. Indeed along the segment $|\omega_c|\le.101 y^{1/4}$, $|(\omega_c)_T|\le3.4 y^{1/4}\M_T$ and $|(\omega_c)_{TT}|\le.63\cdot64 y\M_T^2$. One can use $|\omega_D|\le.30 y$ also on the segment. The last component costs
+\[
+ \tfrac12(845\cdot144\cdot.101+174\cdot12\cdot3.4+8\cdot.63\cdot64)<10500
+\]
+in the stated units. For the two other components the quadratic terms cost less than $16000$ each by the product rule in Lemma~\ref{twovar}. The $pB_1$ term costs at most $930\cdot144/2$, the $L_1$ term at most $86\cdot9/2$. For the neutral term use $|N|\le3.31 y^{1/4}$, $|N'|\le13.51y^{1/4}$, $|N''|\le8.5$, $|N'''|\le52$ and derivative bounds $3.08,18.1,157$ on $1/S$. This costs less than $2.1\cdot10^4$. Finally for the last component Cauchy's bound on the smaller strip and the same treatment of $\chi$ cost at most $\max(1/(.28\eta)+30,2.02/(.28\eta))$. This gives \eqref{quadP}.
+\end{proof}
+

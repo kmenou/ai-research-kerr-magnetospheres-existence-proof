@@ -1,0 +1,90 @@
+\section{Transfer to the quadratic power benchmark}\label{hbench}
+For \eqref{further} we need just a first derivative of the power. Use \eqref{transport} with the same fixed-center interpretation but take $|\delta|\le10^{-6}$, $\tau=.048$. We claim
+\begin{equation}
+ \HH_{V_1}<2.2\cdot10^{-11},\qquad
+ |\mathcal P-\mathcal P_\star|<7\cdot10^{-24},\qquad
+ |\pd_\varpi(\mathcal P-\mathcal P_\star)|<10^{-7}.
+                                                               \label{hmove}
+\end{equation}
+The spin derivative is taken in the local coordinate of \eqref{further}. As in Section~\ref{transfer} we also check the residual bound
+$\N((g_\delta,0,0))<10^{-28}$, with $g_\delta=O(A^2)$ at infinity uniformly in label. We give the changes for the mixed derivative estimate.
+
+\pg{Short displacements}
+Use the metric identities of Section~\ref{transfer}. The change in $b$ is at most $1.25\cdot10^{-7}$. The two derivatives there of $\log X_r$ and of the radial Chebyshev angle with respect to $b$ are bounded in modulus by $2.72,1.4$. Indeed on the real spin $|\arg X_r|\le.048$ and $|1-X_r|\le1.01$. On the radial ellipse of parameter $1.035$ we can still take $|v_r(1-v_r)|<.251$. The imaginary angle therefore stays below $.020$ by continuation, using $.357\cdot.048$ at the center. The changes in $\al_\delta/\al,z,\be$ cost below $2\cdot10^{-6}$ each, using $|1+b_\delta X_{r,\delta}^2|>.999$, $|X_{r,\delta}|\le1.002$ and the same formulas. Use $|\be'_\delta|\le.99A$.
+
+For both the values and fixed-radial-angle spin derivatives of the six columns of the table in Section~\ref{transfer} use $10$, with spin ellipse $1.10$ and radial ellipse $1.035$. The unmultiplied $V_r,W_r$ have masses less than $200$. These are checked with the coefficient tables. The changes in $F,w_t$ are bounded by $2\cdot10^{-5}$, since $|\pd_\varpi\log X_r|<.34$ and
+\[
+            20/8+.626(20+.34\cdot10)<20.
+\]
+Hence the changes in $S,h$ are below $.00005,.000025$ and those in $q,q_j$ below $.0003$. For $X_r B_r$ the additional movement in radial angle costs at most $10\cdot1.4\cdot1.25\cdot10^{-7}/.012$ as in Section~\ref{transfer}. The prefactor in $C$ has modulus below $2.1 A$ and relative change below $.001$. We may use $|C_\delta|\le\min(.15,1.45 A)$. With a frozen addition $s_1 V$, $0\le s_1\le1$, the effect on $\omega_c$ is bounded by $|w_V|+.99 A y|\delta t|$ where this last $\delta t$ denotes the change due to the frozen addition. All the bounds in the derivative table following \eqref{hprod} still hold. In the geometric series for the slope functions use $1/(.99-.0006)<1.012$ and $|O_\delta-O|\le.0003/(2(.99-.0006))$. Use $1.141$ in the end derivative of $r_z\qb$ throughout the rational computation. The factors $\al_\delta/\al$ and $(b_\delta/b)\al/\al_\delta$ both have modulus less than $1.01$.
+
+\pg{The mixed estimate}
+In \eqref{signed} we can now take, including the frozen addition,
+\[
+ |\omega_c|\le\min(.16,.44Z+k_V),\qquad
+ |\omega_D|\le .51 Z,\qquad |\omega_{DD}|\le1.22 Z.
+\]
+By \eqref{hprod}, in units of $\HH_X$,
+\[
+ \nz{Z^2 b_X}{d}\le354,\quad \nz{Y^2 Z a_X}{d}\le263,\quad
+ \nz{k_X}{d}\le6.71,\quad \nz{Y^2 k_V a_X}{d}<10^{-6}.
+\]
+Thus the static $B_0$ components together cost at most $144\cdot354$ before the factor $1.01$. For $R_j\omega_c^2/2$ the differentiated gradient costs at most
+\[
+   600|\omega_c| b_{X,j} + 100|w+\omega_D u|+5 Z|u|,
+   \qquad b_{X,0}=b_X,\qquad b_{X,1}=a_X.
+\]
+This uses $1670\cdot.16+127\cdot.51+127<600$ for the first coefficient. Apply the first bound for $|\omega_c|$ to the $Z^2$ term, the second to the $Y^2$ term, as in Section~\ref{movehess}.
+
+On $Z\ge.006$ use $12a_X$ for the first variation of $L_1$. The remaining points are in the exterior by Section~\ref{htraces}. There $|X_{r,\delta}|\le1.8 A$, $|z_\delta|\le6A^2$. Hence at the displaced reference
+$|q_\delta-q_{o,\delta}|\le4000 A^2$, using $q=w_t(1/S-p\be)$, $|F_\delta-F_{o,\delta}|, |w_{t,\delta}-w_{o,\delta}|\le410A^2$. Consequently at the displaced state used in the variation,
+\[
+   |q-r_{z_\delta}\qb|\le3 Z+k_V,\quad
+   |(r_{z_\delta}-R_E)E|\le3Z^2\Sigma_E,\quad
+   |z_\delta(1-z_\delta)|\le Z^2.
+\]
+Use $A^2<.088 Z^2$. By \eqref{loadcancel} we can bound the first variation of $L_1$ on both regions by
+$21 k_X+(2100 Z+91 k_V)a_X$. Summing all entries of the derivative gives, with ample room,
+\[
+               \N(\Pi_{\delta,X})\le 10^7\HH_X .
+\]
+Throughout the exterior these same estimates give the finite exterior source condition of Section~\ref{transfer} with $X=V$, using the factored load estimate for all small $x$ and $Z\le6.54\nu$. Thus \eqref{hXX} justifies the energy bound for the differentiated solution. Cauchy's formula for $\Phi_\delta(V)$ and $g_\delta$ now gives
+\[
+       \HH_{V_1}\le320\cdot10^6
+                (10^{-28}+10^7\cdot6.8\cdot10^{-27})<
+                                2.2\cdot10^{-11}.
+\]
+The remaining assertions of \eqref{hmove} follow by the same averaging of $G_1$ as in Section~\ref{powerpeak} with $[E_X]\le60\HH_X$ and bounds $2.4,3\cdot10^6$ on the first partials and their spin derivatives at a fixed addition. Also
+\[
+                  |\kappa-\kappa_\star|<5\cdot10^{-12}
+\]
+by \eqref{spatial}, using $|e+1/e-1|<4$, $|f-f_\star|<3.8\cdot10^{-14}$ and a circle of radius $.045$ at the origin.
+
+
+\subsection{Integration on the higher interval}
+In Section~\ref{integral} replace the lower bound for $D_c$ on the real rectangle by $.59$. The bounds $5000$ on the integrand and on the axial expression suffice again. Here are the details.
+
+On the new angular ellipses the five changes of $y,F_j,w_j$ are all bounded by $.04$. On the spin ellipse of parameter $1.10$ the displacement is less than $.096$, thus $|\delta b|<.012$. For each of the four trace rows $T$ before multiplication by $b$ we use
+\[
+   .012\sum_{k}1.10^k |T_k|_{\rm abs}+
+   .625\sum_k \frac{1.10^k-1.10^{-k}}2|T_k|_{\rm abs}<.075 .
+\]
+Here the remaining norms are absolute coefficient sums on a panel. They are bounded in \fn{enclose.py} by the same table as for geometry. The three axial rows in \fn{egrid.py} each have mass less than $10$ at this parameter. In particular the expression in \eqref{spatial} is bounded as claimed, since both $1+b$ and $1-b$ remain separated from zero.
+
+With $(d_1,d_2,d_3)$ denoting the bounds on changes in a trace, $y$ and $b$ respectively, put
+\[
+ \begin{split}
+ s&=2d_1+d_1^2+(2d_2+d_2^2)(1.03+d_1)^2,\\
+ t_0&=d_1+(2d_2+d_2^2)(1.03+d_1),\quad v=2t_0+t_0^2 .
+ \end{split}
+\]
+These bound the changes in $S_j,pF_j,(1-pF_j)^2$. Thus
+\[
+ |\delta D_c|\le \frac14\left\{
+  3.25[2.04d_1+(1.68+d_1)s]+
+   (1.68+d_1)(2.04+s)[.625v+d_3(2+v)]\right\}.
+\]
+For $(.04,.04,0)$ this is below $.473$ and for $(.075,0,.012)$ below $.465$. The integrand bounds now follow from the displayed rational expression in Section~\ref{integral}.
+
+Use the same positive quadrature error budget of $10^{-33}$ and $960$ nodes in the spin interpolation, with $R_s=1.10$. Retain the same $76$ low modes in each differentiated expansion. Only orders zero and one of the normalized power and order zero of $\kappa$ are used. In \fn{critical.py} apply \eqref{hmove} and the axial error, with the interpolation and truncation errors, and test on $2048$ equal spin intervals. Add on each the coefficient majorant for the derivative, $\sum k^2|a_k|$, times the half-width. Point evaluations for a sign test omit only this last addition.
+

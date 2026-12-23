@@ -1,0 +1,245 @@
+\clearpage
+\section{Motion of the line at half speed}\label{motion}
+
+\begin{thm}[Ordered transitions]\label{ordered}
+The map $p_z:(a_c,a_{\rm w})\longrightarrow(0,1)$ is an increasing analytic diffeomorphism. In particular for each fixed $0<p<1$ there is exactly one spin on \eqref{allrange} at which $\Om(p)=\Omh/2$. At that spin $\pd_a(\Om(p)/\Omh)<0$.
+\end{thm}
+
+By Theorem~\ref{onereturn} the missing sign is the spin derivative at a return. Use
+\[
+       D_{\rm e}=(q_o-q_i)/p,\qquad
+         L_a=\frac{p D_{\rm e}}{2(q_o+q_i)}.
+\]
+We prove $\pd_\varpi D_{\rm e}<0$ there. Each local parameter increases with spin. Use the first interval from $\varpi=.76$ up to $b=.424$, then the second from $b=.424$ to $5/8$, with the third for the rest. These cover the claimed range by \eqref{spinparam}, \eqref{further}, \eqref{lastb} and the enclosure of $a_c$.
+
+\subsection{A finite sign test}
+In the respective \fn{proof} directories run \fn{../../stage7/rotation/turn.py}. It uses the transformation in \fn{band.py} and the same panels $k\ge11$. With local lower endpoints $.76,-.608,-1$ and upper endpoint $1$ the tests give
+\[
+\begin{array}{c|cc}
+ &\multicolumn{2}{c}{\text{if } |D_{{\rm e}\star}|\le10^{-5}}\\
+ &y>&\pd_\varpi D_{{\rm e}\star}<\\\hline
+ 1&0&-.044\\
+ 2&.17&-.032\\
+ 3&.60&-.030
+\end{array}
+\]
+For each trace use $(q_j-1/2)/p=(F_j^2+2(F_j)_p)/(2S_j)-\be_j w_j$ with $\be_o=0$ and $\be_i=b/(1+b)$. Differentiate the polynomial factors in spin before evaluation, and use the product and quotient rules for the rest. The two-variable tests use recursive bisection at $420$ bits and enclose closed rectangles. For $p\ge2^{-28}$, at any return the antecedent holds by $2\cdot 5.1\cdot10^{-15}p^{-7/8}<10^{-5}$. On the second and third intervals smaller labels are excluded by Section~\ref{return}.
+
+\subsection{Derivative transfer for the first interval}
+Write $V_1=\pd_\varpi V$ as in Proposition~\ref{transferprop}. At $p\ge 2^{-28}$ use its linearized equation at the two true light surfaces. In \eqref{pressureeq} the coefficient of $v_{V_1}$ is zero there, as is the one of $w_{V_1}$ by \eqref{density}. The load rows \eqref{div} have dominance margin at least $.32$. Use \eqref{bs}, since $|\K_\star|/\gamma^2<.0001$ and the variation table with the actual error bounds changes the rows by less than $10^{-8}$. When $p\le 2^{-24}$ use the better margin $2.5$. Indeed the margin in units of $bp$ exceeds $.49$ by the estimates at \eqref{shrunk}, and
+$bp/\gamma^2=1/(1/16+\mu^2 S/c^2)>5.2$.
+
+The other terms of the row, divided by $\gamma^2$, have total modulus bounded by
+\begin{equation}
+ 8.4\cdot10^7\HH_{V_1} y^{1/2}
+            +1.07\cdot10^{-9} y^{1/4}+1.3\cdot10^{-7} y^{5/4}.       \label{motion1}
+\end{equation}
+For detail refer to \eqref{T} with $(T_0,T_1,T_2)=(640,20000,4.46\cdot10^6)\HH_{V_1}$ on the real line, as in Section~\ref{wallest}. The distance in the kernel estimate is at least $.28\cdot.0529$ here. The radial part of Section~\ref{pressure} costs at most
+\[
+ .633\cdot2.02(10.67 T_2+715T_1+1300T_0)y^{1/2}.
+\]
+The zeroth part uses \eqref{pressure0}, with $\mathcal I(p|f|)\le.633 y^{1/2}[f]$. Its term in $\M_V$ costs less than $2\cdot10^{-15}y^{1/4}$ by $\M_{V_1}<1.5\cdot10^{-4}$. In \eqref{pressure1} take the slope row at the exact solution, so only $p(210|u|+4|u'|)$ is needed there, by $|q-1/2|\le 6p$ at this upper label. The source terms have the bounds of the last paragraph of Section~\ref{transfer}. This proves \eqref{motion1}.
+
+Use $\HH_{V_1}<8.1\cdot10^{-17}$. Twice \eqref{motion1} divided by the margin and by $y^2$ is less than $.033$ for $2^{-14}\le y\le 2^{-12}$ and less than $.027$ for $2^{-12}\le y\le1$. This bounds the derivative error for $D_{\rm e}$, as required.
+
+\subsection{Transfer on the upper two intervals}
+First improve \eqref{hmove} on the second interval. Keep the parameter radius $10^{-6}$ for $g_\delta$ and use $3\cdot10^{-5}$ for $\Phi_\delta$. The bounds up to the derivative table in Section~\ref{upder} hold on this larger disk in the second chart as well. In detail $|\delta b|\le 3.75\cdot10^{-6}$, the metric changes of Section~\ref{hbench} cost less than $.00006$ each, and the same coefficient masses give changes in $F,w_t$ below $.0006$. For the change of $X_r B_r$ use $.0003+10\cdot1.4\cdot3.75\cdot10^{-6}/.012$. Use $.01$ for the relative change in the prefactor of $X_r B_r$ and $2.2 A$ for its magnitude. This gives the stated bounds for $C$, including the frozen addition as in that section. In particular all entries fit the table used in Section~\ref{upder} with its factors $1.01$.
+
+For $Z^2 b_X,Y^2 Z a_X,k_X,Y^2 k_V a_X$ use $354,263,7,10^{-6}$ in units of $\HH_X$ by \eqref{hprod}. Follow the mixed estimate of Section~\ref{upder}. On $Z<.008$ use $|X_{r,\delta}|\le1.9 A$ and $|z_\delta|\le7.5 A^2$ on the exterior, so the two end differences in $F,w_t$ cost less than $460 A^2$ each. The resulting $|q_\delta-q_{o,\delta}|<10^4 A^2$ at the reference and $A^2<.088 Z^2$ give the same load estimate as there. The static and kinetic estimates are unchanged apart from the four product bounds. Thus
+\[
+ \N(\Pi_{\delta,X})\le3\cdot10^6\HH_X,\qquad
+ \HH_{V_1}\le320\left(10^{-22}+
+    \frac{3\cdot10^6\cdot6.8\cdot10^{-27}}{3\cdot10^{-5}}\right)
+                         <2.3\cdot10^{-13}.
+\]
+For the third interval use $\HH_{V_1}<2.6\cdot10^{-13}$ as before.
+
+Here is the general-label version of Section~\ref{wallest}. Again the bulk slope and radial increment drop out of the pressure row at both actual zeros, while $u$ itself must be retained. The margins of \eqref{div} can be taken as $.26,.21$ by the same perturbation argument. Use the unstarred convention, and set
+\[
+   B(y)=1.8\cdot10^8 y^{1/2}+10^7 y^{-3/2}+6\cdot10^7 y^{-1/2}.
+\]
+The two integrated terms of any first variation at a displaced reference with frozen addition, together with the term in $u$ in its upper row, cost at most $B(y)\HH_X$, in units of $\gamma^2$. Indeed use the first term of $B$ for the radial part as in Section~\ref{wallest}. For the zeroth part the estimate is
+\[
+  1250\sqrt2\,y^{-3/2}\big(\tfrac{10}3 T_0+\tfrac43 y T_1\big)
+\]
+since $\mathcal I|f|\le\sqrt2\,y^{-3/2}[f]$ and $w=yu'$. For the upper row the coefficient of $u$ is below $2000$ by the same derivative table. Its other coefficients are bounded by $2000$ as well, directly from the $q$ component of the differentiated gradient.
+
+Consequently at a return the full error in $\pd_\varpi D_{\rm e}$ is bounded by twice
+\[
+  B(y)\HH_{V_1}+10^{-10}
+       +\frac{B(y)\HH_V+24000 M}{3\cdot10^{-5}}
+\]
+divided by the margin and by $y^2$. Here $M=\M_V$. Use $a_V\le12M$ in the displaced upper row. The direct residual uses the pointwise bounds in Sections~\ref{hcheck} and \ref{upder} with Cauchy's estimate on radius $10^{-6}$. This gives less than $.025$ for the second interval at $y\ge.17$ and less than $.002$ for the third at $y\ge.60$. This proves the spin sign on these two charts.
+
+
+\subsection{Arbitrarily small returns on the first interval}
+Take $0<p\le p_0=2^{-28}$ on $.76\le\varpi\le1$. Use the notation $d_j$ of Section~\ref{capfront}, so $D_{\rm e}=d_o-d_i$. We prove at such a return
+\begin{equation}
+ |D_{\rm e}-2\kappa|<.0006,\qquad
+ |\pd_\varpi(D_{\rm e}-2\kappa)|<.020.                       \label{tinyturn}
+\end{equation}
+Here it helps to use the actual pressure, including its constant term, rather than a pointwise error estimate divided by $p$.
+
+Use $\partial_s$ for the derivative in $\varpi$ at fixed $\z$, and $\mathscr D$ for the total derivative along a root $\z_j(\varpi,p)$, keeping $p$ fixed. The equality of the two end slopes holds only at the spin under consideration and is \emph{not} differentiated. The running flux in \eqref{retpress} will be $v$. Thus when differentiating its integrand the radius is always at the root for $p$, including for $v<p$.
+
+\pg{Underlying spin bounds}
+Uniformly for $v\le p_0$ on $S_{.047}$, also at either end, write
+\[
+ \begin{split}
+ m(v)&=\min(16000v,5v+2\cdot10^{-15}v^{1/8}),\\
+ n(v)&=600v+177\big(1.2\cdot10^4\cdot .005^{-5/2}\cdot8.1\cdot10^{-17}v^{1/4}
+       +1.06\cdot10^{-9}v^{1/8}+1.3\cdot10^{-7}v^{5/8}\big).
+ \end{split}
+\]
+Then $|q-1/2|\le m(v)<2\cdot10^{-8}$ and $|\partial_s q|\le n(v)<3.1\cdot10^{-6}$. The first uses \eqref{roughcap} and the direct bound above $p_c$. The second follows from Section~\ref{transfer} by Cauchy on the trial slope with $|q_\delta-1/2|\le6v$. Also
+\begin{align}
+  m^2/v&\le50v+2\cdot10^{-13},&
+   mn/v&<2.2\cdot10^{-5},\notag\\
+  \int_0^p m(v)\frac{\dd v}v&<1.9\cdot10^{-8},&
+  \int_0^p n(v)\frac{\dd v}v&<5.5\cdot10^{-6}.               \label{mnspin}
+\end{align}
+For the second use $16000 n$ up to $10^{-21}$, then $5n+2\cdot10^{-15}v^{-7/8}n$, bounding each power separately. We may take $|u_{V_1}|\le3.4\cdot10^{-6}$ at all labels on this strip. Indeed the estimate with $y_0$ at the end of Section~\ref{transfer} bounds any partial integral below $y_0$ and the direct estimate decreases above it. Thus $|\partial_s F|<.8$ using \eqref{move} and $F_D=S/h$ at these labels. In the small end disks below we also use
+\[
+ |\partial_s (C-C_\star)|<.000078,\qquad
+ |\partial_s (C-C_\star)'|<.0034
+\]
+at the real centers. Use the first two derivative estimates for $u_{V_1}$ on radius $.045$, and differentiate $\be'(t-t_\star)$, with $|t-t_\star|\le31vM$. These disks fit by \eqref{curves}.
+
+\pg{Motion of the roots}
+We have
+\begin{align}
+ 0<\z_i<1.66y,\qquad X_c=\exp(-\z_o)/e<.13y,\qquad
+ |\mathscr D\z_i|\le3\z_i,\quad |\mathscr D\z_o|\le3.       \label{zetamove}
+\end{align}
+The location bounds follow as at \eqref{shrunk} directly for all these labels. To check the derivative use
+\[
+  2\log A+2\log c-\log b-2\log|\mu|-\log S=\log p .
+\]
+The fixed-radius derivative has modulus below $4.8$. Use $|\partial_s\log A|\le1.2$ from the metric formulas of Section~\ref{transfer}, $|\partial_s\log b|<.54$, $|\partial_s S|\le1.61$ and $S>.969$. At these centers $|\partial_s O|\le2\cdot10^{-6}$ and $|\partial_s z|\le5\min(z,1-z)$ by the explicit formula in $X_r$, using also $1-z=(1-X_r^2)/(1+bX_r^2)$. The radial derivative, multiplied at the inner root by $\z_i$, has modulus greater than $1.98$. Use $\chi$, $z'=-2r\al z$, $S'=2(1-t)S C/h$, $|C|<.12\z_i$ at the first root and $|C|<5\cdot10^{-9}$ at the second by \eqref{referenceend}. This proves \eqref{zetamove}.
+
+For both roots use
+\[
+  |\mathscr D q|\le n+75m,\quad
+  m|\mathscr D q|/v<4\cdot10^{-5},\quad
+  |\mathscr D\mu|<4\cdot10^{-6},\quad
+  |\mathscr D F|<.81,\quad |\mathscr D S|<1.63.
+\]
+The slope estimate uses a circle of radius $.04$. For $d_v=bv/(16A^2)$ one has $d_v<1.05$ and $|\mathscr D d_v|\le 11d_v$, by $\K=0$ and the logarithmic derivatives just used. For $B_i=1-z$ and $B_o=z$ put
+\[
+     W_i=B_i/A^2=(r+r_+)R/(r-r_-),\qquad
+     W_o=B_o/A^2=2r_+R/(r^2-2r+a^2).
+\]
+Their end values are $W_i^0=2r_+^2/e$ and $W_o^0=2r_+$. At the respective roots
+\begin{equation}
+       |W_j-W_j^0|<.00011,\qquad
+       |\mathscr D(W_j-W_j^0)|<.001 .                        \label{wturn}
+\end{equation}
+For the inner one insert $r-r_+=e(\cosh\z_i-1)$, of modulus below $3\cdot10^{-9}$ and derivative below $3\cdot10^{-8}$. For the outer one use $1/r\le2 X_c$ and $|\mathscr D\log r|<4$ in $W_o=2r_+/(1-2r/R)$.
+
+For later use, at the respective roots
+\begin{equation}
+ |F-f_j|<2\cdot10^{-7},\qquad
+             |\mathscr D(F-f_j)|<5\cdot10^{-5}.              \label{fturn}
+\end{equation}
+First compare with the axial limit at the same radius. In
+$D-\log y=\tfrac12\log(F/(2-vF))+\be(1-vF)$
+the differences at fixed radius in value and spin derivative are bounded by the integrals in \eqref{mnspin}. Hence the corresponding bounds for $F$ are $10^{-7},2\cdot10^{-5}$, using $F_D=S/h$. Between the inner center and zero integrate $F'=SC/h$ using $|C/\z|<.12$ and $|\partial_s C/\z|<38$ there (as verified below). At the outer center compare the two axial values first on the displaced trial. Their difference is bounded by $.427\cdot28(2.6\cdot10^{-5})^2$ by the mass of $V_r$ and the formula in Section~\ref{transfer}. The derivative costs at most $100$ times this. The spin derivative errors in the two axial values are below $7.1\cdot10^{-6}$ each by \eqref{kerror} and its proof. The extra motion term $F'\mathscr D\z_j$ costs below $4\cdot10^{-8}$ in either case.
+
+\pg{Pressure and its derivative}
+We claim
+\begin{equation}
+  |H_{{\rm a},j}-H^0_j|<.0002,\qquad
+  |\mathscr D(H_{{\rm a},j}-H^0_j)|<.018,\quad
+    H_i^0=-2C_a'(0),\quad H_o^0=0,                            \label{haturn}
+\end{equation}
+where $C_a=f'/(2f)$. All terms on the right of \eqref{retpress} are differentiated first on positive labels. The uniform estimates below permit the limit at zero. For the differentiated integral one may equally use a small real spin neighborhood. The bounds are strict and the location and metric estimates have slack there by continuity, with the label $p$ of the root fixed.
+
+First let $Z_v$ be the zeroth term of \eqref{retpress}. By \eqref{null},
+\[
+ Z_v=\frac{N(q)}{v}(1/S)_D+(B_1)_D+
+         \tfrac12\pd_D\{(R_0+d_v R_1)C^2\},
+ \qquad N(q)=2(q-1/2)^2/q .
+\]
+At both centers $|Z_v|<10^{-5}$, $|\mathscr D Z_v|<.0015$. Here are details. Use $|N|/v<8\cdot10^{-7}$ and $|\mathscr D N|/v<.00033$, with $|(1/S)_D|<2.1$ and its derivative below $6$. In $(B_1)_D$ the sum of the value and derivative bounds is less than $200v$ by $t_D=s/h$, $s_D=2(1-t)t_D$, and $|\mathscr D\be|<1$. In the last term use $|C|<1.3\cdot10^{-5}$, $|\mathscr D C|<.0045$, $|C_D|+|\mathscr D C_D|<50v$ from $C_D=\be' s/h$. Also $|R_k|<4.3$, $|(R_k)_D|<10$ and their total derivatives cost less than $100$ each by $R_0=c^2/(h^2q)$ and $R_1=-16\mu^2 S/(h^2 q)$. These give the indicated estimates, using the end bounds for $C$ below.
+
+\pg{Inner radial part}
+Let $f_k(v)=R_k(v) C(v)$ as in \eqref{retpress}. On $|\z|\le.04$ use
+\[
+\begin{array}{c|ccc}
+ & C/\z&f_0/\z&f_1/\z\\\hline
+ \text{modulus}&.12&.25&.52\\
+ |\partial_s|&38&77&167
+\end{array}
+\]
+The first row follows as at \eqref{retcompare} from $|\al/\z|<.161$ and $|C_\star/\al|\le.71$. For the second row apply \eqref{move} on the circle to the trial, giving $2.3\cdot.161/.01$. For the spin error use the additional Cauchy radius $.005$ for $u_{V_1}'$ on this circle and divide by $.04$. Apply parity and the maximum principle. On the disk $|R_0|<2.01$, $|R_1|<4.3$ and $|\partial_s R_0|<2\cdot10^{-5}$, $|\partial_s R_1|<6$ by the same product formulas and $|\partial_s z|\le5|1-z|$ there. This proves the table.
+
+Set $T_\pm=\pd_\z\pm\chi$. The differences
+\[
+         T_+ f_0-2 f_0'(0),\qquad T_- f_1
+\]
+at the inner root have moduli below $8\cdot10^{-6}$ and total derivatives below $.0026$. Indeed put $x=\z_i/.04$. Apply the even expansions of $f_k/\z$ as in Section~\ref{firstreturn}. The tail factors for $\pd_\z\pm1/\z$ are $4.01x^2,2.01x^2$. The motion derivatives of these tails cost at most $6.1$ times those bounds against the first row, by summing $6j(2j+2) x^{2j}$ or $6j(2j)x^{2j}$ for $j\ge1$. Add $|\z_i\chi-1|<3\z_i^2$, $|\mathscr D(\z_i\chi-1)|<50\z_i^2$ from the explicit metric.
+
+Finally $C_1(v)=C'(0,v)$ differs from $C_a'(0)$ by less than $2\cdot10^{-5}$ and the derivative of this difference is below $.0055$. Use $C_1=D''(0,v)-\be''(0)(1-t_i)$ and \eqref{mnspin} with two radial derivatives at zero at cost $2/.045^2$. The term $\be''(0)t_i$ and its spin derivative cost less than $10v$. With $|R_0(0,v)-2|<2\cdot10^{-7}$ this proves the inner bounds of \eqref{haturn}. In detail the derivative cost is at most
+\[
+  \tfrac12\big(.0015+.0026+1.05(.0026+11\cdot8\cdot10^{-6})
+                       +4\cdot.0055+.00005\big).
+\]
+The half comes from the mass of the average in \eqref{retpress}.
+
+
+\pg{Outer radial part}
+At the center use
+\[
+ \begin{array}{c|rr}
+   &C&C'\\\hline
+ \text{modulus}&5\cdot10^{-9}&1.2\cdot10^{-7}\\
+ |\mathscr D|&.00011&.0041
+ \end{array}
+\]
+Here is one way to get the small derivative without differentiating the full outer expansion. On $|\z-\z_o|\le.04$ we have $A<1.72\cdot10^{-5}$, $|X_{r,\delta}|<2.6\cdot10^{-5}$, even allowing $|\delta|\le.01$ for the latter. Apply \eqref{referenceend} at real spin throughout this disk and use $|u_V|\le1.6\cdot10^{-14}$ on radius $.045$ for the change. This gives the first row at the center and also $|C''|<6\cdot10^{-6}$.
+
+For the displaced trial use $|V_r|<28$. The circle of radius $.02|v_r|$ about the displaced $v_r$ stays inside the radial ellipse of parameter $1.035$. Indeed $|v_r|<.27$ and $|\arg v_r|<.006$ by the formula for $X_r$ and its spin change. Along the segment from the real modulus to any point on this circle the change of $\arccos(2v_r-1)$ is bounded by
+$.027\sqrt{.27}/\sqrt{.973\cdot.72}<.018$.
+Thus $|B_r|\le 56+28/(8\cdot.02)=231$. The expression for $C_\delta$ in Section~\ref{transfer} gives
+\[
+ |\partial_s C_\star|\le100\cdot1.24 A\cdot2.6\cdot10^{-5}\cdot231
+                      <1.3\cdot10^{-5}.
+\]
+For the radial derivative use also the radius $.04$. Adding the errors for $\partial_s(C-C_\star)$ and its derivative, and the motion contributions using $|\mathscr D\z_o|\le3$, gives the second row.
+
+The product formulas give $|R_k'|<.0001$, $|\mathscr D R_k|<6$, $|\mathscr D R_k'|<300$. For example on radius $.04$ the differences from the outer traces have modulus below $2\cdot10^{-6}$ by the bounds on $q-1/2$, $z,\be$ and $|F-F_o|<2\cdot10^{-8}$ from the trial and its error. The fixed-radius spin derivatives of $R_k$ there cost below $5$ by $|\partial_s S|<1.61$ and the slope bound. Apply Cauchy's estimate and \eqref{zetamove}. With $|\chi|<1.01$, $|\mathscr D\chi|<1$, both $T_+ f_0,T_- f_1$ have moduli below $10^{-6}$ and total derivative bounds $.0095,.020$ respectively. Inserting them into \eqref{retpress} proves the outer bounds of \eqref{haturn}.
+
+\pg{Substitution and sign}
+At the two moving zeros use the identity preceding \eqref{outeracc} with $B_j$ in place of $z$, obtained at the inner zero by taking the opposite square root for $q_o-z(q_o+q_i)$. With the same local branch at nearby spins this gives
+\begin{align*}
+ d_j={}&\frac1{2p}
+ \left(c\sqrt{\frac{h}{1-t-hsH_{{\rm a},j}/2}}-1\right)
+         + W_j(q_o+q_i)b\mu^2 S/c^2 .
+\end{align*}
+In the first term replace the expression by
+\[
+       F\big(1/4-\be/2-ad\,O+H_{{\rm a},j}/4\big).
+\]
+Both the error and its derivative are below $2000p$. Indeed with $U=t+hs H_{{\rm a},j}/2$ we have
+$|U|<1.4p$, $|\mathscr D U|<90p$ using $|H_{{\rm a},j}|<.3$, $|\mathscr D H_{{\rm a},j}|<80$ by \eqref{haturn} and the inner disk table. Use $|1-h|<.66p$, $|1-c|<.32p$, $|\mathscr D h|<3p$ and $|\mathscr D c|<p$. Expand the square roots through the linear terms, with remainder bounded by twice the squared argument increment and derivative bounded by four times its modulus times the increment derivative. Use $S=2F-pF^2$ to obtain the bound.
+
+Now compare with
+\[
+ d_j^0=f_j\left(1/4-\be_j/2-ad/4+H_j^0/4+b W_j^0/8\right),
+\]
+where $f_j$ here again denotes the axial value of $F$. One obtains
+$|d_j-d_j^0|<.0003$ and $|\pd_\varpi(d_j-d_j^0)|<.010$.
+For clarity, in the last term of the identity use
+\[
+ \begin{array}{c|rr}
+ &\text{modulus}&\text{derivative bound}\\\hline
+ q_o+q_i-1&4\cdot10^{-8}&7\cdot10^{-6}\\
+ \mu^2-1/16&10^{-7}&3\cdot10^{-6}\\
+ S-2f_j&5\cdot10^{-7}&.00011\\
+ c^{-2}-1&3\cdot10^{-9}&10^{-8}
+ \end{array}
+\]
+with \eqref{wturn}, $|W_j^0|<12$, $|\partial_s W_j^0|<20$. Its replacement costs less than $.0001$ in value and $.001$ in derivative. In the first term use \eqref{fturn}, \eqref{haturn}, $O=1/4$ at the return with $|\partial_s O|<2\cdot10^{-6}$, and $|\be-\be_j|+|\mathscr D(\be-\be_j)|<10^{-6}$ by the metric. The largest derivative cost here is $1.04\cdot.018/4$.
+
+Substitution gives $4d_o^0=f_o$ and $4d_i^0=(e+1/e-1)f_i-f''(0)$. This proves \eqref{tinyturn}. At a return we must therefore have $|\kappa|<.0003$. By Section~\ref{events} this puts $\varpi$ between $3/4$ and $13/16$, with $\partial_s\kappa<-.0264$. Hence $\partial_s D_{\rm e}<0$ also in this remaining range. This completes the sign proof. Since $\pd_p L_a>0$ at each interior return by Section~\ref{return}, implicit differentiation and the two endpoint limits prove Theorem~\ref{ordered}.\hfill$\square$
+

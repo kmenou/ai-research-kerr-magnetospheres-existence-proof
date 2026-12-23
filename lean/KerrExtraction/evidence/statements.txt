@@ -1,0 +1,837 @@
+structure Kerr.SignedAt (K : Spin) (p qo qi Ω H : ℝ) : Prop
+number of parameters: 6
+fields:
+  Kerr.SignedAt.outgoing : qo * H + p * Ω = 0
+  Kerr.SignedAt.future : qi * H + p * (K.omegaH - Ω) = 0
+constructor:
+  Kerr.SignedAt.mk {K : Spin} {p qo qi Ω H : ℝ} (outgoing : qo * H + p * Ω = 0)
+    (future : qi * H + p * (K.omegaH - Ω) = 0) : SignedAt K p qo qi Ω H
+structure Kerr.SignedBoundary (K : Spin) (q : Slopes) (L : Loads) : Prop
+number of parameters: 3
+fields:
+  Kerr.SignedBoundary.outer_pos : ∀ p ∈ positiveLabels, 0 < q.qo p
+  Kerr.SignedBoundary.inner_pos : ∀ p ∈ positiveLabels, 0 < q.qi p
+  Kerr.SignedBoundary.signed : ∀ p ∈ positiveLabels, SignedAt K p (q.qo p) (q.qi p) (L.Ω p) (L.H p)
+constructor:
+  Kerr.SignedBoundary.mk {K : Spin} {q : Slopes} {L : Loads} (outer_pos : ∀ p ∈ positiveLabels, 0 < q.qo p)
+    (inner_pos : ∀ p ∈ positiveLabels, 0 < q.qi p)
+    (signed : ∀ p ∈ positiveLabels, SignedAt K p (q.qo p) (q.qi p) (L.Ω p) (L.H p)) : SignedBoundary K q L
+structure Kerr.Slice.Regular (Y : Slice) : Prop
+number of parameters: 1
+fields:
+  Kerr.Slice.Regular.axis : Y.P 0 = 0
+  Kerr.Slice.Regular.wall : Y.P 1 = 1
+  Kerr.Slice.Regular.angular : ∀ t ∈ labels, HasDerivWithinAt Y.P (Y.pt t) labels t
+  Kerr.Slice.Regular.continuous_pt : ContinuousOn Y.pt labels
+  Kerr.Slice.Regular.pt_pos : ∀ t ∈ positiveLabels, 0 < Y.pt t
+constructor:
+  Kerr.Slice.Regular.mk {Y : Slice} (axis : Y.P 0 = 0) (wall : Y.P 1 = 1)
+    (angular : ∀ t ∈ labels, HasDerivWithinAt Y.P (Y.pt t) labels t) (continuous_pt : ContinuousOn Y.pt labels)
+    (pt_pos : ∀ t ∈ positiveLabels, 0 < Y.pt t) : Y.Regular
+structure Kerr.RayEnd (K : Spin) (Y : ℝ → Slice) (L : Loads) (ε z : ℝ) : Prop
+number of parameters: 5
+fields:
+  Kerr.RayEnd.flux : ∀ t ∈ positiveLabels,
+      Filter.Tendsto (fun x => (Y x).P t) (nhdsWithin z Kerr.interior) (nhds ((Y z).P t))
+  Kerr.RayEnd.angular : ∀ t ∈ positiveLabels,
+      Filter.Tendsto (fun x => (Y x).pt t) (nhdsWithin z Kerr.interior) (nhds ((Y z).pt t))
+  Kerr.RayEnd.bounded : ∀ t ∈ positiveLabels, BoundedAtEnd z fun x => (Y x).chartXT K L ε x t
+constructor:
+  Kerr.RayEnd.mk {K : Spin} {Y : ℝ → Slice} {L : Loads} {ε z : ℝ}
+    (flux : ∀ t ∈ positiveLabels, Filter.Tendsto (fun x => (Y x).P t) (nhdsWithin z Kerr.interior) (nhds ((Y z).P t)))
+    (angular :
+      ∀ t ∈ positiveLabels, Filter.Tendsto (fun x => (Y x).pt t) (nhdsWithin z Kerr.interior) (nhds ((Y z).pt t)))
+    (bounded : ∀ t ∈ positiveLabels, BoundedAtEnd z fun x => (Y x).chartXT K L ε x t) : RayEnd K Y L ε z
+structure Kerr.RegularEnds (K : Spin) (Y : ℝ → Slice) (L : Loads) : Prop
+number of parameters: 3
+fields:
+  Kerr.RegularEnds.slices : ∀ x ∈ labels, (Y x).Regular
+  Kerr.RegularEnds.loads : L.ContinuousLoads
+  Kerr.RegularEnds.infinity : RayEnd K Y L (-1) 0
+  Kerr.RegularEnds.horizon : RayEnd K Y L 1 1
+constructor:
+  Kerr.RegularEnds.mk {K : Spin} {Y : ℝ → Slice} {L : Loads} (slices : ∀ x ∈ labels, (Y x).Regular)
+    (loads : L.ContinuousLoads) (infinity : RayEnd K Y L (-1) 0) (horizon : RayEnd K Y L 1 1) : RegularEnds K Y L
+@extraction_at : ∀ {K : Spin} {p qo qi Ω H : ℝ},
+  0 < p →
+    0 < qo →
+      0 < qi →
+        SignedAt K p qo qi Ω H →
+          Ω = K.d * lam qo qi * qo ∧
+            H = -p * K.d * lam qo qi ∧
+              Ω / K.omegaH = qo / (qo + qi) ∧
+                0 < Ω ∧
+                  Ω < K.omegaH ∧
+                    H < 0 ∧
+                      -2 * Real.pi * Ω * H = Real.pi * K.b * p * qo / (2 * (qo + qi) ^ 2) ∧ 0 < -2 * Real.pi * Ω * H
+@energy_extraction : ∀ {K : Spin} {q : Slopes} {L : Loads},
+  SignedBoundary K q L →
+    L.ContinuousLoads →
+      (∀ p ∈ positiveLabels,
+          0 < L.Ω p ∧
+            L.Ω p < K.omegaH ∧
+              L.H p < 0 ∧
+                L.Ω p / K.omegaH = q.qo p / (q.qo p + q.qi p) ∧
+                  HasDerivWithinAt L.power (-2 * Real.pi * L.Ω p * L.H p) labels p ∧
+                    -2 * Real.pi * L.Ω p * L.H p = Real.pi * K.b * p * q.qo p / (2 * (q.qo p + q.qi p) ^ 2) ∧
+                      0 < derivWithin L.power labels p) ∧
+        StrictMonoOn L.power labels ∧
+          L.powerN = ∫ (p : ℝ) in 0..1, Real.pi * K.b * p * q.qo p / (2 * (q.qo p + q.qi p) ^ 2) ∧ 0 < L.powerN
+Spin.currents : ∀ (K : Spin) {r t : ℝ},
+  K.rPlus < r →
+    t ∈ Set.Ioc 0 1 →
+      ∀ (pr pt Ω H : ℝ),
+        have g := K.metric r t;
+        have F := K.field r t pr pt Ω H;
+        energyCurrent g F 1 = -Ω * H * pt ∧
+          energyCurrent g F 2 = Ω * H * pr ∧ axialCurrent g F 1 = -H * pt ∧ axialCurrent g F 2 = H * pr
+@stress_energy_extraction : ∀ {K : Spin} {q : Slopes} {L : Loads} {Y : Slice} {r : ℝ},
+  K.rPlus < r →
+    Y.Regular →
+      L.ContinuousLoads →
+        SignedBoundary K q L →
+          Y.surfaceFlux K L r 0 1 = 2 * Real.pi ∧
+            Y.surfacePower K L r 0 1 = ∫ (p : ℝ) in 0..1, Real.pi * K.b * p * q.qo p / (2 * (q.qo p + q.qi p) ^ 2) ∧
+              0 < Y.surfacePower K L r 0 1 ∧ ∀ a ∈ labels, ∀ b ∈ labels, a < b → 0 < Y.surfacePower K L r a b
+@extraction_from_regular_ends : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads},
+  RegularEnds K Y L →
+    ∀ {x : ℝ},
+      x ∈ Kerr.interior →
+        have q := endSlopes K Y;
+        have r := K.radius x;
+        have E := (Y x).cap K L r;
+        (∀ p ∈ positiveLabels,
+            0 < q.qo p ∧
+              0 < q.qi p ∧
+                L.Ω p = K.d * lam (q.qo p) (q.qi p) * q.qo p ∧
+                  L.H p = -p * K.d * lam (q.qo p) (q.qi p) ∧
+                    0 < L.Ω p ∧
+                      L.Ω p < K.omegaH ∧
+                        L.H p < 0 ∧
+                          L.Ω p / K.omegaH = q.qo p / (q.qo p + q.qi p) ∧
+                            (Y x).surfaceFlux K L r 0 ((Y x).angle p) = 2 * Real.pi * p ∧
+                              HasDerivWithinAt E (-2 * Real.pi * L.Ω p * L.H p) labels p ∧
+                                derivWithin E labels p = Real.pi * K.b * p * q.qo p / (2 * (q.qo p + q.qi p) ^ 2) ∧
+                                  0 < derivWithin E labels p) ∧
+          StrictMonoOn E labels ∧
+            (Y x).surfacePower K L r 0 1 = ∫ (p : ℝ) in 0..1, Real.pi * K.b * p * q.qo p / (2 * (q.qo p + q.qi p) ^ 2) ∧
+              0 < (Y x).surfacePower K L r 0 1
+@Slice.Regular.flux_derivative : ∀ {K : Spin} {L : Loads} {Y : Slice} {r p : ℝ},
+  Y.Regular →
+    K.rPlus < r →
+      L.ContinuousLoads → p ∈ labels → HasDerivWithinAt (Y.powerByFlux K L r) (-L.Ω p * L.H p) fluxes (magneticFlux p)
+@RegularEnds.axis : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads},
+  RegularEnds K Y L →
+    0 < (Y 0).pt 0 → 0 < (Y 1).pt 0 → L.Ω 0 = K.omegaH / 2 ∧ L.H 0 = 0 ∧ HasDerivWithinAt L.power 0 labels 0
+@qLine_deriv_extreme : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {p : ℝ},
+  K.b = 1 →
+    (∀ x ∈ labels, (Y x).Regular) →
+      SignedBoundary K (endSlopes K Y) L →
+        p ∈ positiveLabels →
+          ControlledLine K Y L 1 1 p → HasDerivWithinAt (qLine K Y p) (qLine K Y p 0 + qLine K Y p 1) labels 1
+@RegularEnds.wall_extreme : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads},
+  RegularEnds K Y L →
+    K.b = 1 → HasDerivWithinAt (fun x => (Y x).pt 1) (-((2 + qLine K Y 1 0 / qLine K Y 1 1) * (Y 1).pt 1)) labels 1
+@extreme_corner_obstruction : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads},
+  K.b = 1 →
+    (∀ x ∈ labels, (Y x).Regular) →
+      SignedBoundary K (endSlopes K Y) L →
+        (∀ x ∈ labels, 0 < (Y x).pt 0) →
+          (∀ p ∈ positiveLabels, ControlledLine K Y L 1 1 p) →
+            (∀ x ∈ labels,
+                Filter.Tendsto (fun p => (Y x).slopeAt (K.betac x) p) (nhdsWithin 0 positiveLabels) (nhds (1 / 2))) ∧
+              ¬ContinuousWithinAt (horizonSlopeDerivative K Y) labels 0
+@extremal_log_law : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads},
+  RegularEnds K Y L →
+    K.a = 1 →
+      0 < (Y 0).pt 0 →
+        0 < (Y 1).pt 0 →
+          (∀ p ∈ positiveLabels, BandBound K Y L 1 1 p) →
+            (∀ p ∈ positiveLabels, HasDerivWithinAt (fun x => (Y x).angle p) (angleSpeed K Y p) labels 1) ∧
+              Filter.Tendsto (fun p => horizonAngleDerivative Y p / (p * Real.log p)) (nhdsWithin 0 positiveLabels)
+                  (nhds (2 / (Y 1).pt 0)) ∧
+                Filter.Tendsto (fun p => horizonAngleDerivative Y p / (Y 1).angle p - 2 * Real.log p)
+                  (nhdsWithin 0 positiveLabels) (nhds (-Real.log (4 * (Y 0).pt 0 * (Y 1).pt 0)))
+@extremal_no_mixed_derivative : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads},
+  RegularEnds K Y L →
+    K.a = 1 →
+      0 < (Y 0).pt 0 →
+        0 < (Y 1).pt 0 →
+          (∀ p ∈ positiveLabels, BandBound K Y L 1 1 p) →
+            Filter.Tendsto (fun p => horizonAngleDerivative Y p / p) (nhdsWithin 0 positiveLabels) Filter.atBot ∧
+              ¬DifferentiableWithinAt ℝ (horizonAngleDerivative Y) labels 0
+Example.boundary_witness : ∀ (K : Spin),
+  ∃ Y L, RegularEnds K Y L ∧ (∀ (t : ℝ), (Y 0).P t = t ∧ (Y 1).P t = t) ∧ 0 < L.powerN
+Example.example_corner : ∀ (K : Spin),
+  K.a = 1 →
+    ¬ContinuousWithinAt (horizonSlopeDerivative K (Example.family K)) labels 0 ∧
+      Filter.Tendsto (fun p => horizonAngleDerivative (Example.family K) p / (p * Real.log p))
+          (nhdsWithin 0 positiveLabels) (nhds 2) ∧
+        ¬DifferentiableWithinAt ℝ (horizonAngleDerivative (Example.family K)) labels 0
+structure Kerr.EM.FieldData (K : Spin) (Y : ℝ → Slice) (F : Tensor) : Prop
+number of parameters: 3
+fields:
+  Kerr.EM.FieldData.slices : ∀ x ∈ Kerr.interior, (Y x).Regular
+  Kerr.EM.FieldData.radial : ∀ x ∈ Kerr.interior,
+      ∀ t ∈ Kerr.interior, HasDerivAt (fun y => (Y y).P t) (K.drdx x * (Y x).pr t) x
+  Kerr.EM.FieldData.potential : ∀ x ∈ Kerr.interior, ∀ t ∈ labels, F (x, t) 1 3 = (Y x).pr t ∧ F (x, t) 2 3 = (Y x).pt t
+  Kerr.EM.FieldData.differentiable : ∀ z ∈ openBox, ∀ (i j : Index), DifferentiableAt ℝ (EM.component F i j) z
+  Kerr.EM.FieldData.angular : ∀ x ∈ Kerr.interior, ∀ (i j : Index), ContinuousOn (fun t => F (x, t) i j) labels
+  Kerr.EM.FieldData.skew : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, Matrix.transpose (F (x, t)) = -F (x, t)
+  Kerr.EM.FieldData.degenerate : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, pfaffian4 (F (x, t)) = 0
+  Kerr.EM.FieldData.axis : ∀ x ∈ Kerr.interior, F (x, 0) 0 3 = 0
+constructor:
+  Kerr.EM.FieldData.mk {K : Spin} {Y : ℝ → Slice} {F : Tensor} (slices : ∀ x ∈ Kerr.interior, (Y x).Regular)
+    (radial : ∀ x ∈ Kerr.interior, ∀ t ∈ Kerr.interior, HasDerivAt (fun y => (Y y).P t) (K.drdx x * (Y x).pr t) x)
+    (potential : ∀ x ∈ Kerr.interior, ∀ t ∈ labels, F (x, t) 1 3 = (Y x).pr t ∧ F (x, t) 2 3 = (Y x).pt t)
+    (differentiable : ∀ z ∈ openBox, ∀ (i j : Index), DifferentiableAt ℝ (EM.component F i j) z)
+    (angular : ∀ x ∈ Kerr.interior, ∀ (i j : Index), ContinuousOn (fun t => F (x, t) i j) labels)
+    (skew : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, Matrix.transpose (F (x, t)) = -F (x, t))
+    (degenerate : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, pfaffian4 (F (x, t)) = 0)
+    (axis : ∀ x ∈ Kerr.interior, F (x, 0) 0 3 = 0) : EM.FieldData K Y F
+structure Kerr.EM.Solution (K : Spin) (Y : ℝ → Slice) (F : Tensor) : Prop
+number of parameters: 3
+parents:
+  Kerr.EM.Solution.toFieldData : EM.FieldData K Y F
+fields:
+  Kerr.EM.FieldData.slices : ∀ x ∈ Kerr.interior, (Y x).Regular
+  Kerr.EM.FieldData.radial : ∀ x ∈ Kerr.interior,
+      ∀ t ∈ Kerr.interior, HasDerivAt (fun y => (Y y).P t) (K.drdx x * (Y x).pr t) x
+  Kerr.EM.FieldData.potential : ∀ x ∈ Kerr.interior, ∀ t ∈ labels, F (x, t) 1 3 = (Y x).pr t ∧ F (x, t) 2 3 = (Y x).pt t
+  Kerr.EM.FieldData.differentiable : ∀ z ∈ openBox, ∀ (i j : Index), DifferentiableAt ℝ (EM.component F i j) z
+  Kerr.EM.FieldData.angular : ∀ x ∈ Kerr.interior, ∀ (i j : Index), ContinuousOn (fun t => F (x, t) i j) labels
+  Kerr.EM.FieldData.skew : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, Matrix.transpose (F (x, t)) = -F (x, t)
+  Kerr.EM.FieldData.degenerate : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, pfaffian4 (F (x, t)) = 0
+  Kerr.EM.FieldData.axis : ∀ x ∈ Kerr.interior, F (x, 0) 0 3 = 0
+  Kerr.EM.Solution.closed : ∀ z ∈ openBox, EM.ClosedAt K F z
+  Kerr.EM.Solution.force_free : ∀ z ∈ openBox, EM.ForceFreeAt K F z
+constructor:
+  Kerr.EM.Solution.mk {K : Spin} {Y : ℝ → Slice} {F : Tensor} (toFieldData : EM.FieldData K Y F)
+    (closed : ∀ z ∈ openBox, EM.ClosedAt K F z) (force_free : ∀ z ∈ openBox, EM.ForceFreeAt K F z) : EM.Solution K Y F
+field notation resolution order:
+  Kerr.EM.Solution, Kerr.EM.FieldData
+structure Kerr.EM.EndCondition (K : Spin) (Y : ℝ → Slice) (F : Tensor) (ε z : ℝ) : Prop
+number of parameters: 5
+fields:
+  Kerr.EM.EndCondition.regular : (Y z).Regular
+  Kerr.EM.EndCondition.flux : ∀ t ∈ positiveLabels,
+      Filter.Tendsto (fun x => (Y x).P t) (nhdsWithin z Kerr.interior) (nhds ((Y z).P t))
+  Kerr.EM.EndCondition.angular : ∀ t ∈ positiveLabels,
+      Filter.Tendsto (fun x => (Y x).pt t) (nhdsWithin z Kerr.interior) (nhds ((Y z).pt t))
+  Kerr.EM.EndCondition.bounded : ∀ t ∈ positiveLabels, BoundedAtEnd z fun x => pull (K.jacobian ε x) (F (x, t)) 1 2
+constructor:
+  Kerr.EM.EndCondition.mk {K : Spin} {Y : ℝ → Slice} {F : Tensor} {ε z : ℝ} (regular : (Y z).Regular)
+    (flux : ∀ t ∈ positiveLabels, Filter.Tendsto (fun x => (Y x).P t) (nhdsWithin z Kerr.interior) (nhds ((Y z).P t)))
+    (angular :
+      ∀ t ∈ positiveLabels, Filter.Tendsto (fun x => (Y x).pt t) (nhdsWithin z Kerr.interior) (nhds ((Y z).pt t)))
+    (bounded : ∀ t ∈ positiveLabels, BoundedAtEnd z fun x => pull (K.jacobian ε x) (F (x, t)) 1 2) :
+    EM.EndCondition K Y F ε z
+structure Kerr.EM.Magnetosphere (K : Spin) (Y : ℝ → Slice) (F : Tensor) : Prop
+number of parameters: 3
+parents:
+  Kerr.EM.Magnetosphere.toSolution : EM.Solution K Y F
+fields:
+  Kerr.EM.FieldData.slices : ∀ x ∈ Kerr.interior, (Y x).Regular
+  Kerr.EM.FieldData.radial : ∀ x ∈ Kerr.interior,
+      ∀ t ∈ Kerr.interior, HasDerivAt (fun y => (Y y).P t) (K.drdx x * (Y x).pr t) x
+  Kerr.EM.FieldData.potential : ∀ x ∈ Kerr.interior, ∀ t ∈ labels, F (x, t) 1 3 = (Y x).pr t ∧ F (x, t) 2 3 = (Y x).pt t
+  Kerr.EM.FieldData.differentiable : ∀ z ∈ openBox, ∀ (i j : Index), DifferentiableAt ℝ (EM.component F i j) z
+  Kerr.EM.FieldData.angular : ∀ x ∈ Kerr.interior, ∀ (i j : Index), ContinuousOn (fun t => F (x, t) i j) labels
+  Kerr.EM.FieldData.skew : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, Matrix.transpose (F (x, t)) = -F (x, t)
+  Kerr.EM.FieldData.degenerate : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, pfaffian4 (F (x, t)) = 0
+  Kerr.EM.FieldData.axis : ∀ x ∈ Kerr.interior, F (x, 0) 0 3 = 0
+  Kerr.EM.Solution.closed : ∀ z ∈ openBox, EM.ClosedAt K F z
+  Kerr.EM.Solution.force_free : ∀ z ∈ openBox, EM.ForceFreeAt K F z
+  Kerr.EM.Magnetosphere.infinity : EM.EndCondition K Y F (-1) 0
+  Kerr.EM.Magnetosphere.horizon : EM.EndCondition K Y F 1 1
+constructor:
+  Kerr.EM.Magnetosphere.mk {K : Spin} {Y : ℝ → Slice} {F : Tensor} (toSolution : EM.Solution K Y F)
+    (infinity : EM.EndCondition K Y F (-1) 0) (horizon : EM.EndCondition K Y F 1 1) : EM.Magnetosphere K Y F
+field notation resolution order:
+  Kerr.EM.Magnetosphere, Kerr.EM.Solution, Kerr.EM.FieldData
+@EM.Solution.representation : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x t : ℝ},
+  EM.Solution K Y F → x ∈ Kerr.interior → t ∈ positiveLabels → F (x, t) = (Y x).F K (EM.loads K Y F) (K.radius x) t
+@EM.Magnetosphere.pointwise : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x t : ℝ},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      t ∈ positiveLabels →
+        have Ω := EM.rotation F (x, t);
+        have H := EM.poloidal K F (x, t);
+        have g := EM.blMetric K (x, t);
+        0 < Ω ∧ Ω < K.omegaH ∧ H < 0 ∧ 0 < energyCurrent g (F (x, t)) 1 ∧ 0 < axialCurrent g (F (x, t)) 1
+@EM.force_free_extraction : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x : ℝ},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      have q := endSlopes K Y;
+      have L := EM.loads K Y F;
+      have E := EM.capPower K Y F x;
+      (∀ p ∈ positiveLabels,
+          0 < q.qo p ∧
+            0 < q.qi p ∧
+              L.Ω p = K.d * lam (q.qo p) (q.qi p) * q.qo p ∧
+                L.H p = -p * K.d * lam (q.qo p) (q.qi p) ∧
+                  L.Ω p / K.omegaH = q.qo p / (q.qo p + q.qi p) ∧
+                    0 < L.Ω p ∧
+                      L.Ω p < K.omegaH ∧
+                        L.H p < 0 ∧
+                          EM.capFlux Y F x p = 2 * Real.pi * p ∧
+                            HasDerivWithinAt E (-2 * Real.pi * L.Ω p * L.H p) labels p ∧
+                              derivWithin E labels p = Real.pi * K.b * p * q.qo p / (2 * (q.qo p + q.qi p) ^ 2) ∧
+                                0 < derivWithin E labels p) ∧
+        HasDerivWithinAt E 0 labels 0 ∧
+          StrictMonoOn E labels ∧
+            IntervalIntegrable (EM.ring K F x) MeasureTheory.volume 0 1 ∧
+              EM.surface K F x 0 1 = ∫ (p : ℝ) in 0..1, Real.pi * K.b * p * q.qo p / (2 * (q.qo p + q.qi p) ^ 2) ∧
+                0 < EM.surface K F x 0 1
+@EM.Solution.local_energy : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {z : Point},
+  EM.Solution K Y F →
+    z ∈ openBox →
+      DifferentiableAt ℝ (EM.radialEnergy K F) z ∧
+        DifferentiableAt ℝ (EM.polarEnergy K F) z ∧ dr K (EM.radialEnergy K F) z + dt (EM.polarEnergy K F) z = 0
+@EM.Solution.local_torque : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {z : Point},
+  EM.Solution K Y F →
+    z ∈ openBox →
+      DifferentiableAt ℝ (EM.radialTorque K F) z ∧
+        DifferentiableAt ℝ (EM.polarTorque K F) z ∧ dr K (EM.radialTorque K F) z + dt (EM.polarTorque K F) z = 0
+@EM.Solution.cap_current : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x p : ℝ},
+  EM.Solution K Y F →
+    x ∈ Kerr.interior →
+      p ∈ positiveLabels →
+        IntervalIntegrable (EM.currentRing K F x) MeasureTheory.volume 0 ((Y x).angle p) →
+          EM.capCurrent K Y F x p = 2 * Real.pi * (EM.loads K Y F).H p
+Spin.horizon_extraction_iff : ∀ (K : Spin) {t : ℝ},
+  t ∈ positiveLabels →
+    ∀ (pr Ω U : ℝ) {pt : ℝ}, pt ≠ 0 → (0 < energyCurrent (K.horizonMetric t) (form pr pt Ω U) 1 ↔ 0 < Ω ∧ Ω < K.omegaH)
+@EM.Magnetosphere.conservation : ∀ {K : Spin} {Y : ℝ → Slice} {p x : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      p ∈ labels →
+        ∀ (di do' : TraceData),
+          have L := EM.loads K Y F;
+          have fi := horizonRing K (Y 1) L di;
+          have fo := infinityRing K (Y 0) L do';
+          IntervalIntegrable fi MeasureTheory.volume 0 ((Y 1).angle p) ∧
+            IntervalIntegrable fo MeasureTheory.volume 0 ((Y 0).angle p) ∧
+              traceCap (Y 1) fi p = EM.capPower K Y F x p ∧ EM.capPower K Y F x p = traceCap (Y 0) fo p
+@EM.Magnetosphere.dissipation : ∀ {K : Spin} {Y : ℝ → Slice} {p x : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      p ∈ positiveLabels →
+        ∀ (d : TraceData),
+          have L := EM.loads K Y F;
+          have A := Y 1;
+          have J := traceCap A (torqueRing K A L d) p;
+          have D := traceCap A (generatorRing K A L d) p;
+          have P := EM.capPower K Y F x p;
+          0 < J ∧ 0 < D ∧ K.omegaH * J - P = D ∧ 0 < P ∧ P < K.omegaH * J
+structure Kerr.EndFlow (K : Spin) (Y : ℝ → Slice) (L : Loads) : Prop
+number of parameters: 3
+fields:
+  Kerr.EndFlow.outer : (Y 0).Regular
+  Kerr.EndFlow.inner : (Y 1).Regular
+  Kerr.EndFlow.signed : SignedBoundary K (endSlopes K Y) L
+  Kerr.EndFlow.current : ContinuousOn L.H labels
+  Kerr.EndFlow.energy : ContinuousOn L.energy labels
+constructor:
+  Kerr.EndFlow.mk {K : Spin} {Y : ℝ → Slice} {L : Loads} (outer : (Y 0).Regular) (inner : (Y 1).Regular)
+    (signed : SignedBoundary K (endSlopes K Y) L) (current : ContinuousOn L.H labels)
+    (energy : ContinuousOn L.energy labels) : EndFlow K Y L
+@EndFlow.fixed_torque : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads},
+  EndFlow K Y L →
+    E K L - Q K L ^ 2 / moment K Y 0 = gap K Y L 0 (Q K L / moment K Y 0) ∧
+      Q K L - Q K L ^ 2 / moment K Y 1 - E K L = gap K Y L 1 (1 - Q K L / moment K Y 1) ∧
+        Q K L ^ 2 / moment K Y 0 ≤ E K L ∧ E K L ≤ Q K L - Q K L ^ 2 / moment K Y 1
+@EndFlow.at_half_speed : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads},
+  EndFlow K Y L →
+    E K L + gap K Y L 1 (1 / 2) = moment K Y 1 / 4 ∧
+      E K L ≤ moment K Y 1 / 4 ∧
+        (E K L = moment K Y 1 / 4 ↔ ∀ p ∈ positiveLabels, (endSlopes K Y).qo p = (endSlopes K Y).qi p)
+@EM.Magnetosphere.peak : ∀ {K : Spin} {Y : ℝ → Slice} {x : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      EM.surface K F x 0 1 ≤ Real.pi * K.b * moment K Y 1 / 8 ∧
+        (EM.surface K F x 0 1 = Real.pi * K.b * moment K Y 1 / 8 ↔
+          ∀ p ∈ positiveLabels, (endSlopes K Y).qo p = (endSlopes K Y).qi p)
+@EndFlow.power_lower : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {δ : ℝ},
+  EndFlow K Y L → δ ∈ Kerr.interior → (1 - δ) ^ 4 / (moment K Y 0 * lengthD K Y δ ^ 2) ≤ E K L
+@EndFlow.square_bounds : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {δ : ℝ},
+  EndFlow K Y L →
+    δ ∈ Kerr.interior →
+      0 < squareLength K Y δ ∧
+        (1 - δ) ^ 4 / (squareMass (Y 0) * squareLength K Y δ ^ 2) ≤ E K L ∧ E K L ≤ squareMass (Y 1) / 2
+@EM.Magnetosphere.power_bounds : ∀ {K : Spin} {Y : ℝ → Slice} {B x : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      concentration Y ≤ B →
+        0 < floorPower B ∧ K.b * floorPower B ≤ EM.surface K F x 0 1 ∧ EM.surface K F x 0 1 ≤ Real.pi * K.b * B / 4
+@power_limit_bounds : ∀ {B : ℝ} {ι : Type u_1} {l : Filter ι} {k : ι → Spin} {y : ι → ℝ → Slice} {m : ι → Loads}
+  [l.NeBot] {P : ℝ},
+  (∀ (i : ι), EndFlow (k i) (y i) (m i)) →
+    Filter.Tendsto (fun i => (k i).a) l (nhds 1) →
+      (∀ᶠ (i : ι) in l, concentration (y i) ≤ B) →
+        Filter.Tendsto (fun i => (m i).powerN) l (nhds P) → 0 < floorPower B ∧ floorPower B ≤ P ∧ P ≤ Real.pi * B / 4
+@EM.extinction_forces_concentration : ∀ {ι : Type u_1} {l : Filter ι} {k : ι → Spin} {y : ι → ℝ → Slice}
+  {f : ι → Tensor} {z : ι → ℝ},
+  (∀ (i : ι), EM.Magnetosphere (k i) (y i) (f i)) →
+    (∀ (i : ι), z i ∈ Kerr.interior) →
+      Filter.Tendsto (fun i => (k i).a) l (nhds 1) →
+        Filter.Tendsto (fun i => EM.surface (k i) (f i) (z i) 0 1) l (nhds 0) →
+          Filter.Tendsto (fun i => concentration (y i)) l Filter.atTop
+structure Kerr.ZeroBand (f : ℝ → ℝ) (c u v : ℝ) : Prop
+number of parameters: 4
+fields:
+  Kerr.ZeroBand.left_mem : u ∈ Set.Ioo 0 c
+  Kerr.ZeroBand.right_mem : v ∈ Set.Ioo c 1
+  Kerr.ZeroBand.left : f u = 0
+  Kerr.ZeroBand.right : f v = 0
+  Kerr.ZeroBand.pos : ∀ x ∈ Set.Ioo u v, 0 < f x
+constructor:
+  Kerr.ZeroBand.mk {f : ℝ → ℝ} {c u v : ℝ} (left_mem : u ∈ Set.Ioo 0 c) (right_mem : v ∈ Set.Ioo c 1) (left : f u = 0)
+    (right : f v = 0) (pos : ∀ x ∈ Set.Ioo u v, 0 < f x) : ZeroBand f c u v
+structure Kerr.EM.Represented (K : Spin) (Y : ℝ → Slice) (F : Tensor) (L : Loads) : Prop
+number of parameters: 4
+parents:
+  Kerr.EM.Represented.toFieldData : EM.FieldData K Y F
+fields:
+  Kerr.EM.FieldData.slices : ∀ x ∈ Kerr.interior, (Y x).Regular
+  Kerr.EM.FieldData.radial : ∀ x ∈ Kerr.interior,
+      ∀ t ∈ Kerr.interior, HasDerivAt (fun y => (Y y).P t) (K.drdx x * (Y x).pr t) x
+  Kerr.EM.FieldData.potential : ∀ x ∈ Kerr.interior, ∀ t ∈ labels, F (x, t) 1 3 = (Y x).pr t ∧ F (x, t) 2 3 = (Y x).pt t
+  Kerr.EM.FieldData.differentiable : ∀ z ∈ openBox, ∀ (i j : Index), DifferentiableAt ℝ (EM.component F i j) z
+  Kerr.EM.FieldData.angular : ∀ x ∈ Kerr.interior, ∀ (i j : Index), ContinuousOn (fun t => F (x, t) i j) labels
+  Kerr.EM.FieldData.skew : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, Matrix.transpose (F (x, t)) = -F (x, t)
+  Kerr.EM.FieldData.degenerate : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, pfaffian4 (F (x, t)) = 0
+  Kerr.EM.FieldData.axis : ∀ x ∈ Kerr.interior, F (x, 0) 0 3 = 0
+  Kerr.EM.Represented.field : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, F (x, t) = (Y x).F K L (K.radius x) t
+constructor:
+  Kerr.EM.Represented.mk {K : Spin} {Y : ℝ → Slice} {F : Tensor} {L : Loads} (toFieldData : EM.FieldData K Y F)
+    (field : ∀ x ∈ Kerr.interior, ∀ t ∈ positiveLabels, F (x, t) = (Y x).F K L (K.radius x) t) : EM.Represented K Y F L
+field notation resolution order:
+  Kerr.EM.Represented, Kerr.EM.FieldData
+def Kerr.stream : Spin → (ℝ → Slice) → Loads → Point → ℝ :=
+fun K Y L z =>
+  have r := K.radius z.1;
+  have p := psi Y z;
+  have k := coefficient K Y L;
+  K.delta r * dr K (k * psiR Y) z + s z.2 * dt (k * psiT Y) z +
+      orbitTerm K Y L z * deriv L.Ω p * K.gradientSq r z.2 (psiR Y z) (psiT Y z) +
+    K.sigma r z.2 * L.H p * deriv L.H p
+def Kerr.critical : Spin → (ℝ → Slice) → Loads → Point → ℝ :=
+fun K Y L z =>
+  have r := K.radius z.1;
+  have p := psi Y z;
+  have k₀ := frozen K (L.Ω p);
+  K.delta r * dr K k₀ z * psiR Y z + s z.2 * dt k₀ z * psiT Y z -
+      orbitTerm K Y L z * deriv L.Ω p * K.gradientSq r z.2 (psiR Y z) (psiT Y z) +
+    K.sigma r z.2 * L.H p * deriv L.H p
+Spin.light_formula : ∀ (K : Spin) {r : ℝ},
+  0 < r → ∀ (t Ω : ℝ), K.light r t Ω = (K.delta r * (1 - K.a * Ω * s t) ^ 2 - s t * (K.a - K.R r * Ω) ^ 2) / K.sigma r t
+Spin.field_invariant : ∀ (K : Spin) {r t : ℝ},
+  K.rPlus < r →
+    t ∈ positiveLabels →
+      ∀ (pr pt Ω H : ℝ),
+        have F := K.field r t pr pt Ω H;
+        K.sigma r t * K.delta r * s t * fieldSquare (K.metric r t) F / 2 =
+          K.light r t Ω * K.gradientSq r t pr pt + K.sigma r t * H ^ 2
+@EM.Magnetosphere.magnetic_of_light : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    ∀ {x t : ℝ},
+      x ∈ Kerr.interior →
+        t ∈ positiveLabels →
+          0 ≤ K.light (K.radius x) t (EM.rotation F (x, t)) → 0 < fieldSquare (K.metric (K.radius x) t) (F (x, t))
+@EM.Magnetosphere.two_lights : ∀ {K : Spin} {Y : ℝ → Slice} {p : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    p ∈ positiveLabels →
+      have Ω := (EM.loads K Y F).Ω p;
+      have k := lightLine K Y Ω p;
+      ∃ c u v,
+        c ∈ Kerr.interior ∧
+          K.radialRate c = Ω ∧
+            ZeroBand k c u v ∧
+              (∀ (d a b : ℝ), d ∈ Kerr.interior → K.radialRate d = Ω → ZeroBand k d a b → d = c ∧ a = u ∧ b = v) ∧
+                ∀ x ∈ Set.Icc u v, 0 < fieldSquare (K.metric (K.radius x) ((Y x).angle p)) (F (x, (Y x).angle p))
+@EM.FieldData.mixed : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {z : Point},
+  EM.FieldData K Y F → z ∈ openBox → dr K (psiT Y) z = dt (psiR Y) z
+@EM.Represented.closed : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {L : Loads} {z : Point},
+  EM.Represented K Y F L → z ∈ openBox → EM.ClosedAt K F z
+@EM.Represented.force_identity : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {F : Tensor} {z : Point},
+  EM.Represented K Y F L →
+    z ∈ openBox →
+      ∀ (i : Index),
+        K.delta (K.radius z.1) * s z.2 * ∑ j, F z i j * EM.current K F z j =
+          -![0, psiR Y z, psiT Y z, 0] i * stream K Y L z
+@EM.solution_iff_stream : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor},
+  EM.Solution K Y F ↔ ∃ L, EM.Represented K Y F L ∧ ∀ z ∈ openBox, stream K Y L z = 0
+@EM.Magnetosphere.light_conditions : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {p : ℝ},
+  EM.Magnetosphere K Y F →
+    p ∈ Kerr.interior →
+      have L := EM.loads K Y F;
+      have k := lightLine K Y (L.Ω p) p;
+      have C := fun x => critical K Y L (x, (Y x).angle p);
+      ∃ c u v, c ∈ Kerr.interior ∧ K.radialRate c = L.Ω p ∧ ZeroBand k c u v ∧ C u = 0 ∧ C v = 0
+@EM.Solution.exceptional_rate : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {z : Point} {f : ℝ → ℝ},
+  EM.Solution K Y F → z ∈ openBox → (psi Y =ᶠ[nhds z] fun u => f u.2) → (EM.loads K Y F).Ω (psi Y z) = 1 / (K.a * s z.2)
+@EM.Magnetosphere.no_radial_patch : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {z : Point},
+  EM.Magnetosphere K Y F → z ∈ openBox → ∀ (f : ℝ → ℝ), ¬psi Y =ᶠ[nhds z] fun u => f u.2
+@EM.Magnetosphere.radial_variation : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor},
+  EM.Magnetosphere K Y F → IsOpen (varying Y) ∧ openBox ⊆ closure (varying Y)
+structure Kerr.Cone.Exact (K : Spin) (F : Tensor) : Prop
+number of parameters: 2
+fields:
+  Kerr.Cone.Exact.components_diff : ∀ z ∈ openBox, ∀ (i j : Index), DifferentiableAt ℝ (EM.component F i j) z
+  Kerr.Cone.Exact.lifted_diff : ∀ z ∈ openBox, ∀ (i j : Index), DifferentiableAt ℝ (EM.lifted K F i j) z
+  Kerr.Cone.Exact.skew : ∀ z ∈ openBox, Matrix.transpose (F z) = -F z
+  Kerr.Cone.Exact.degenerate : ∀ z ∈ openBox, pfaffian4 (F z) = 0
+  Kerr.Cone.Exact.closed : ∀ z ∈ openBox, EM.ClosedAt K F z
+  Kerr.Cone.Exact.force_free : ∀ z ∈ openBox, EM.ForceFreeAt K F z
+constructor:
+  Kerr.Cone.Exact.mk {K : Spin} {F : Tensor}
+    (components_diff : ∀ z ∈ openBox, ∀ (i j : Index), DifferentiableAt ℝ (EM.component F i j) z)
+    (lifted_diff : ∀ z ∈ openBox, ∀ (i j : Index), DifferentiableAt ℝ (EM.lifted K F i j) z)
+    (skew : ∀ z ∈ openBox, Matrix.transpose (F z) = -F z) (degenerate : ∀ z ∈ openBox, pfaffian4 (F z) = 0)
+    (closed : ∀ z ∈ openBox, EM.ClosedAt K F z) (force_free : ∀ z ∈ openBox, EM.ForceFreeAt K F z) : Cone.Exact K F
+def Kerr.Cone.SquareLaw : Spin → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop :=
+fun K V J b => ∀ t ∈ Kerr.interior, J t ^ 2 - V t ^ 2 / K.a ^ 2 = b
+def Kerr.Cone.Example.profile : Slice :=
+{ P := fun t => t ^ 2, pr := fun x => 0, pt := fun t => 2 * t }
+def Kerr.Cone.Example.load : Spin → ℝ → ℝ → Loads :=
+fun K ε c => { Ω := Cone.Example.omega K, H := Cone.Example.currentFn K ε c }
+@EM.Solution.radial_classification : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor},
+  EM.Solution K Y F →
+    Radial Y →
+      ∃ ε,
+        ε ^ 2 = 1 ∧
+          ∀ z ∈ openBox,
+            have L := EM.loads K Y F;
+            have p := psi Y z;
+            L.Ω p = 1 / (K.a * s z.2) ∧ L.H p = ε * psiT Y z / K.a ∧ fieldSquare (EM.blMetric K z) (F z) = 0
+@Cone.Matches.current_vector : ∀ {K : Spin} {F : Tensor} {V J : ℝ → ℝ} {z : Point} {v j : ℝ},
+  Cone.Matches K V J F →
+    z ∈ openBox →
+      HasDerivAt V v z.2 →
+        HasDerivAt J j z.2 → EM.current K F z = ![Cone.timeCoeff K z.1 * v, j, 0, Cone.axialCoeff K z.1 * v]
+@Cone.Matches.exact_iff : ∀ {K : Spin} {F : Tensor} {V J : ℝ → ℝ},
+  Cone.Matches K V J F →
+    (∀ t ∈ Kerr.interior, DifferentiableAt ℝ V t) →
+      (∀ t ∈ Kerr.interior, DifferentiableAt ℝ J t) → (Cone.Exact K F ↔ ∃ b, Cone.SquareLaw K V J b)
+@Cone.Matches.invariant : ∀ {K : Spin} {F : Tensor} {V J : ℝ → ℝ} {z : Point},
+  Cone.Matches K V J F →
+    z ∈ openBox →
+      K.delta (K.radius z.1) * s z.2 * fieldSquare (EM.blMetric K z) (F z) / 2 = J z.2 ^ 2 - V z.2 ^ 2 / K.a ^ 2
+@Cone.Matches.force_iff : ∀ {K : Spin} {F : Tensor} {V J : ℝ → ℝ} {z : Point} {v j : ℝ},
+  Cone.Matches K V J F →
+    z ∈ openBox → HasDerivAt V v z.2 → HasDerivAt J j z.2 → (EM.ForceFreeAt K F z ↔ V z.2 * v / K.a ^ 2 = J z.2 * j)
+@Cone.Matches.bounded_iff : ∀ {K : Spin} {F : Tensor} {V J : ℝ → ℝ} {t z : ℝ},
+  Cone.Matches K V J F →
+    t ∈ Kerr.interior →
+      z = 0 ∨ z = 1 → ∀ (ε : ℝ), (BoundedAtEnd z fun x => pull (K.jacobian ε x) (F (x, t)) 1 2) ↔ J t = ε * V t / K.a
+@Cone.Example.as_loads : ∀ {t : ℝ} (K : Spin) (ε c x : ℝ),
+  t ∈ labels → Cone.Example.tensor K ε c (x, t) = Cone.Example.profile.F K (Cone.Example.load K ε c) (K.radius x) t
+@Cone.Example.solution : ∀ {ε c : ℝ} (K : Spin), ε ^ 2 = 1 → 0 ≤ c → Cone.Exact K (Cone.Example.tensor K ε c)
+@Cone.Example.timelike : ∀ {ε c : ℝ} {z : Point} (K : Spin),
+  ε ^ 2 = 1 →
+    0 < c →
+      z ∈ openBox →
+        have F := Cone.Example.tensor K ε c;
+        0 < fieldSquare (EM.blMetric K z) (F z) ∧
+          Cone.normSq (EM.blMetric K z) (EM.current K F z) < 0 ∧ EM.current K F z 0 ≠ 0
+@Cone.Example.both_singular : ∀ {ε c t : ℝ} (K : Spin),
+  ε ^ 2 = 1 →
+    0 < c →
+      t ∈ Kerr.interior →
+        have F := Cone.Example.tensor K ε c;
+        (¬BoundedAtEnd 0 fun x => pull (K.jacobian (-1) x) (F (x, t)) 1 2) ∧
+          ¬BoundedAtEnd 1 fun x => pull (K.jacobian 1 x) (F (x, t)) 1 2
+@Cone.Example.polar_singular : ∀ {ε c x : ℝ} (K : Spin),
+  ε ^ 2 = 1 → 0 < c → x ∈ Kerr.interior → ¬BoundedAtEnd 0 fun t => Cone.Example.tensor K ε c (x, t) 1 2
+@Cone.Example.bulk : ∀ {ε : ℝ} (K : Spin), ε ^ 2 = 1 → EM.Solution K Cone.Example.slices (Cone.Example.radialField K ε)
+@Cone.Example.represented : ∀ {ε : ℝ} (K : Spin),
+  ε ^ 2 = 1 → EM.Represented K Cone.Example.slices (Cone.Example.radialField K ε) (Cone.Example.load K ε 0)
+@Cone.Example.null_field_current : ∀ {ε : ℝ} {u : Point} (K : Spin),
+  ε ^ 2 = 1 →
+    u ∈ openBox →
+      have F := Cone.Example.radialField K ε;
+      fieldSquare (EM.blMetric K u) (F u) = 0 ∧
+        Cone.normSq (EM.blMetric K u) (EM.current K F u) = 0 ∧ EM.current K F u 1 ≠ 0
+Cone.Example.one_end : ∀ (K : Spin),
+  EM.Solution K Cone.Example.slices (Cone.Example.radialField K 1) ∧
+    EM.EndCondition K Cone.Example.slices (Cone.Example.radialField K 1) 1 1 ∧
+      ¬EM.EndCondition K Cone.Example.slices (Cone.Example.radialField K 1) (-1) 0 ∧
+        EM.Solution K Cone.Example.slices (Cone.Example.radialField K (-1)) ∧
+          EM.EndCondition K Cone.Example.slices (Cone.Example.radialField K (-1)) (-1) 0 ∧
+            ¬EM.EndCondition K Cone.Example.slices (Cone.Example.radialField K (-1)) 1 1
+@Cone.Example.surface_eq : ∀ {x : ℝ} (K : Spin) (ε : ℝ),
+  x ∈ Kerr.interior →
+    IntervalIntegrable (EM.ring K (Cone.Example.radialField K ε) x) MeasureTheory.volume 0 1 ∧
+      EM.surface K (Cone.Example.radialField K ε) x 0 1 = -8 * Real.pi * ε / K.a ^ 2 * (2 * Real.log 2 - 1)
+@Cone.Example.opposite_powers : ∀ {x : ℝ} (K : Spin),
+  x ∈ Kerr.interior →
+    EM.surface K (Cone.Example.radialField K 1) x 0 1 < 0 ∧ 0 < EM.surface K (Cone.Example.radialField K (-1)) x 0 1
+def Kerr.EM.Bands : Spin → Tensor → ℝ → ℝ → Prop :=
+fun K F ε z =>
+  ∀ u ∈ positiveLabels,
+    ∃ C, ∀ᶠ (x : ℝ) in nhdsWithin z Kerr.interior, ∀ t ∈ Set.Icc u 1, |pull (K.jacobian ε x) (F (x, t)) 1 2| ≤ C
+@EM.Magnetosphere.infinity_angle : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {p : ℝ},
+  EM.Magnetosphere K Y F →
+    EM.Bands K F (-1) 0 → p ∈ positiveLabels → HasDerivWithinAt (fun x => (Y x).angle p) 0 labels 0
+@EM.Magnetosphere.extremal_angle : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {p : ℝ},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 → p ∈ positiveLabels → HasDerivWithinAt (fun x => (Y x).angle p) (angleSpeed K Y p) labels 1
+@EM.Magnetosphere.corner : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        Filter.Tendsto (fun p => horizonAngleDerivative Y p / (Y 1).angle p) (nhdsWithin 0 positiveLabels)
+            Filter.atBot ∧
+          Filter.Tendsto (fun p => horizonAngleDerivative Y p / p) (nhdsWithin 0 positiveLabels) Filter.atBot ∧
+            ¬DifferentiableWithinAt ℝ (horizonAngleDerivative Y) labels 0
+@EM.Magnetosphere.corner_precise : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        0 < (Y 0).pt 0 →
+          0 < (Y 1).pt 0 →
+            Filter.Tendsto (fun p => horizonAngleDerivative Y p / (p * Real.log p)) (nhdsWithin 0 positiveLabels)
+                (nhds (2 / (Y 1).pt 0)) ∧
+              Filter.Tendsto (fun p => horizonAngleDerivative Y p / (Y 1).angle p - 2 * Real.log p)
+                (nhdsWithin 0 positiveLabels) (nhds (-Real.log (4 * (Y 0).pt 0 * (Y 1).pt 0)))
+def Kerr.EM.axisXT : Spin → Tensor → ℝ → ℝ → ℝ :=
+fun K F ε x => pull (K.jacobian ε x) (F (x, 0)) 1 2
+@EM.Magnetosphere.ingoing_axis : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x : ℝ},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior → 0 < (Y 1).pt 0 → (1 - K.b * x) * EM.axisXT K F 1 x = K.a * (1 + x) * (Y x).pt 0 / (2 * x ^ 2)
+@EM.Magnetosphere.outgoing_axis : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x : ℝ},
+  EM.Magnetosphere K Y F → x ∈ Kerr.interior → 0 < (Y 0).pt 0 → K.A x * EM.axisXT K F (-1) x = K.d * (Y x).pt 0
+@EM.Magnetosphere.extremal_axis : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      0 < (Y 1).pt 0 →
+        Filter.Tendsto (fun x => (Y x).pt 0) (nhdsWithin 1 Kerr.interior) (nhds ((Y 1).pt 0)) →
+          Filter.Tendsto (fun x => (1 - x) * EM.axisXT K F 1 x) (nhdsWithin 1 Kerr.interior) (nhds ((Y 1).pt 0)) ∧
+            ¬BoundedAtEnd 1 (EM.axisXT K F 1)
+@EM.Magnetosphere.subextreme_axis : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    K.a < 1 →
+      0 < (Y 1).pt 0 →
+        Filter.Tendsto (fun x => (Y x).pt 0) (nhdsWithin 1 Kerr.interior) (nhds ((Y 1).pt 0)) →
+          Filter.Tendsto (EM.axisXT K F 1) (nhdsWithin 1 Kerr.interior) (nhds (K.a * (Y 1).pt 0 / (1 - K.b)))
+@EM.Magnetosphere.polar_power : ∀ {K : Spin} {u v : ℝ} {Y : ℝ → Slice} {F : Tensor} {x : ℝ},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      Filter.Tendsto (endSlopes K Y).qo (nhdsWithin 0 positiveLabels) (nhds u) →
+        Filter.Tendsto (endSlopes K Y).qi (nhdsWithin 0 positiveLabels) (nhds v) →
+          u + v ≠ 0 →
+            have L := EM.loads K Y F;
+            Filter.Tendsto L.Ω (nhdsWithin 0 positiveLabels) (nhds (K.omegaH * u / (u + v))) ∧
+              HasDerivWithinAt L.H (-K.omegaH / (u + v)) labels 0 ∧
+                HasDerivWithinAt L.energy (Real.pi * K.b * u / (2 * (u + v) ^ 2)) labels 0 ∧
+                  Filter.Tendsto (fun p => EM.capPower K Y F x p / p ^ 2) (nhdsWithin 0 positiveLabels)
+                    (nhds (Real.pi * K.b * u / (4 * (u + v) ^ 2)))
+@EM.Magnetosphere.small_cap : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x : ℝ},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      0 < (Y 0).pt 0 →
+        0 < (Y 1).pt 0 →
+          have L := EM.loads K Y F;
+          Filter.Tendsto L.Ω (nhdsWithin 0 positiveLabels) (nhds (K.omegaH / 2)) ∧
+            HasDerivWithinAt L.H (-K.omegaH) labels 0 ∧
+              HasDerivWithinAt L.energy (Real.pi * K.b / 4) labels 0 ∧
+                Filter.Tendsto (fun p => EM.capPower K Y F x p / p ^ 2) (nhdsWithin 0 positiveLabels)
+                  (nhds (Real.pi * K.b / 8))
+def Kerr.horizonFluxDerivative : (ℝ → Slice) → ℝ → ℝ :=
+fun Y t => derivWithin (fun x => (Y x).P t) labels 1
+@EM.Magnetosphere.infinity_flux : ∀ {K : Spin} {Y : ℝ → Slice} {t : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F → EM.Bands K F (-1) 0 → t ∈ positiveLabels → HasDerivWithinAt (fun x => (Y x).P t) 0 labels 0
+@EM.Magnetosphere.extremal_flux : ∀ {K : Spin} {Y : ℝ → Slice} {t : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        t ∈ positiveLabels → HasDerivWithinAt (fun x => (Y x).P t) (-(Y 1).pt t * angleSpeed K Y ((Y 1).P t)) labels 1
+@EM.Magnetosphere.concentration : ∀ {K : Spin} {Y : ℝ → Slice} {t : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        t ∈ Kerr.interior →
+          0 < horizonFluxDerivative Y t ∧ ∀ᶠ (x : ℝ) in nhdsWithin 1 Kerr.interior, (Y x).P t < (Y 1).P t
+def Kerr.Coeff : (ℝ → ℝ) → ℕ → ℝ → Prop :=
+fun f n c => Filter.Tendsto (fun t => f t / t ^ n) (nhdsWithin 0 positiveLabels) (nhds c)
+structure Kerr.PolarLoads (L : Loads) (w j : ℝ) : Prop
+number of parameters: 3
+fields:
+  Kerr.PolarLoads.current : Filter.Tendsto (fun p => -L.H p / p) (nhdsWithin 0 positiveLabels) (nhds j)
+  Kerr.PolarLoads.rotation : ∃ d, Filter.Tendsto (fun p => (L.Ω p - w) / p) (nhdsWithin 0 positiveLabels) (nhds d)
+constructor:
+  Kerr.PolarLoads.mk {L : Loads} {w j : ℝ}
+    (current : Filter.Tendsto (fun p => -L.H p / p) (nhdsWithin 0 positiveLabels) (nhds j))
+    (rotation : ∃ d, Filter.Tendsto (fun p => (L.Ω p - w) / p) (nhdsWithin 0 positiveLabels) (nhds d)) :
+    PolarLoads L w j
+def Kerr.cornerBox : ℝ → ℝ → Set (ℝ × ℝ) :=
+fun r b => Set.Icc r 1 ×ˢ Set.Icc 0 b
+@EM.Magnetosphere.flux_growth : ∀ {K : Spin} {Y : ℝ → Slice} {n : ℕ} {c : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        Coeff (Y 1).pt n c →
+          0 < c →
+            Coeff (horizonFluxDerivative Y) n 0 ∧
+              Filter.Tendsto (fun t => horizonFluxDerivative Y t / t ^ (n + 1)) (nhdsWithin 0 positiveLabels)
+                Filter.atTop
+@EM.Magnetosphere.order_obstruction : ∀ {K : Spin} {Y : ℝ → Slice} {n : ℕ} {c r : ℝ} {F : Tensor},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        Coeff (Y 1).pt n c → 0 < c → 0 < r → ¬ContDiffOn ℝ (↑(n + 1)) (horizonFluxDerivative Y) (Set.Icc 0 r)
+@SignedBoundary.polar_current : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {c : ℝ},
+  SignedBoundary K (endSlopes K Y) L →
+    (Y 0).Regular →
+      (Y 1).Regular → Filter.Tendsto (fun p => -L.H p / p) (nhdsWithin 0 positiveLabels) (nhds c) → K.omegaH ≤ c
+@SignedBoundary.polar_strict : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {w j : ℝ},
+  SignedBoundary K (endSlopes K Y) L →
+    (Y 0).Regular → (Y 1).Regular → PolarLoads L w j → 0 < w ∧ w < K.omegaH ∧ K.omegaH ≤ j
+@SignedBoundary.polar_slopes : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {w j : ℝ},
+  SignedBoundary K (endSlopes K Y) L →
+    (Y 0).Regular →
+      (Y 1).Regular →
+        PolarLoads L w j →
+          Filter.Tendsto (endSlopes K Y).qo (nhdsWithin 0 positiveLabels) (nhds (w / j)) ∧
+            Filter.Tendsto (endSlopes K Y).qi (nhdsWithin 0 positiveLabels) (nhds ((K.omegaH - w) / j))
+@Slice.Regular.pole_order : ∀ {Z : Slice} {n : ℕ} {v r β : ℝ},
+  Z.Regular →
+    0 ≤ β →
+      Filter.Tendsto (Z.q β) (nhdsWithin 0 positiveLabels) (nhds v) →
+        1 < 2 * (↑n + 1) * v → 0 < r → ContDiffOn ℝ (↑n) Z.pt (Set.Icc 0 r) → ∃ m ≤ n, ∃ c > 0, Coeff Z.pt m c
+@Slice.Regular.slope_order : ∀ {Z : Slice} {n : ℕ} {c : ℝ},
+  Z.Regular →
+    ∀ (β : ℝ), Coeff Z.pt n c → 0 < c → Filter.Tendsto (Z.q β) (nhdsWithin 0 positiveLabels) (nhds (1 / (2 * (↑n + 1))))
+@EM.Magnetosphere.no_order_box : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {n : ℕ} {r b c : ℝ},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        Coeff (Y 1).pt n c → 0 < c → r < 1 → b ∈ positiveLabels → ¬ContDiffOn ℝ (↑(n + 2)) (psi Y) (cornerBox r b)
+@EM.Magnetosphere.no_finite_box : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {n : ℕ} {r b v : ℝ},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        Filter.Tendsto (endSlopes K Y).qi (nhdsWithin 0 positiveLabels) (nhds v) →
+          1 < 2 * (↑n + 1) * v → r < 1 → b ∈ positiveLabels → ¬ContDiffOn ℝ (↑(n + 2)) (psi Y) (cornerBox r b)
+@EM.Magnetosphere.no_smooth_box : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {r b w j : ℝ},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        PolarLoads (EM.loads K Y F) w j → r < 1 → b ∈ positiveLabels → ¬ContDiffOn ℝ (↑⊤) (psi Y) (cornerBox r b)
+structure Kerr.EM.RegularPole (F : Tensor) (x : ℝ) : Prop
+number of parameters: 2
+fields:
+  Kerr.EM.RegularPole.positive : 0 < F (x, 0) 2 3
+  Kerr.EM.RegularPole.electric : DifferentiableWithinAt ℝ (fun t => F (x, t) 0 2) labels 0
+  Kerr.EM.RegularPole.magnetic : DifferentiableWithinAt ℝ (fun t => F (x, t) 2 3) labels 0
+constructor:
+  Kerr.EM.RegularPole.mk {F : Tensor} {x : ℝ} (positive : 0 < F (x, 0) 2 3)
+    (electric : DifferentiableWithinAt ℝ (fun t => F (x, t) 0 2) labels 0)
+    (magnetic : DifferentiableWithinAt ℝ (fun t => F (x, t) 2 3) labels 0) : EM.RegularPole F x
+def Kerr.EM.polarRate : Spin → (ℝ → Slice) → Tensor → ℝ → ℝ :=
+fun K Y F x => -(K.delta (K.radius x) / K.R (K.radius x) * F (x, 0) 1 2) / ((Y x).pt 0 / 2)
+def Kerr.relativeFlux : (ℝ → Slice) → ℝ → ℝ :=
+fun Y t => horizonFluxDerivative Y t / (t * (Y 1).pt t)
+def Kerr.rayMate : (ℝ → Slice) → ℝ → ℝ :=
+fun Y t => (Y 0).angle ((Y 1).P t)
+def Kerr.logPair : (ℝ → Slice) → ℝ → ℝ :=
+fun Y t => Real.log (t / (2 - t)) + Real.log (rayMate Y t / (2 - rayMate Y t))
+@EM.Solution.polar_loads : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x : ℝ},
+  EM.Solution K Y F →
+    x ∈ Kerr.interior → EM.RegularPole F x → PolarLoads (EM.loads K Y F) (EM.rotation F (x, 0)) (EM.polarRate K Y F x)
+@EM.Magnetosphere.polar_field : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x : ℝ},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      EM.RegularPole F x → 0 < EM.rotation F (x, 0) ∧ EM.rotation F (x, 0) < K.omegaH ∧ K.omegaH ≤ EM.polarRate K Y F x
+@EM.Magnetosphere.polar_toroidal : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x : ℝ},
+  EM.Magnetosphere K Y F → x ∈ Kerr.interior → 0 < F (x, 0) 2 3 → K.omegaH ≤ EM.polarRate K Y F x ∧ F (x, 0) 1 2 < 0
+@EM.Magnetosphere.no_smooth_corner : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {x r b : ℝ},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        x ∈ Kerr.interior → EM.RegularPole F x → r < 1 → b ∈ positiveLabels → ¬ContDiffOn ℝ (↑⊤) (psi Y) (cornerBox r b)
+@SignedBoundary.smooth_orders : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {w j r : ℝ},
+  SignedBoundary K (endSlopes K Y) L →
+    (Y 0).Regular →
+      (Y 1).Regular →
+        PolarLoads L w j →
+          0 < r →
+            ContDiffOn ℝ (↑⊤) (Y 0).pt (Set.Icc 0 r) →
+              ContDiffOn ℝ (↑⊤) (Y 1).pt (Set.Icc 0 r) →
+                ∃ m n u v,
+                  0 < u ∧
+                    0 < v ∧
+                      Coeff (Y 0).pt m u ∧
+                        Coeff (Y 1).pt n v ∧
+                          w = K.omegaH * (↑n + 1) / (↑n + 1 + (↑m + 1)) ∧
+                            j = 2 * K.omegaH * (↑n + 1) * (↑m + 1) / (↑n + 1 + (↑m + 1))
+@EM.Magnetosphere.power_orders : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {u v x : ℝ} {m n : ℕ},
+  EM.Magnetosphere K Y F →
+    x ∈ Kerr.interior →
+      Coeff (Y 0).pt m u →
+        Coeff (Y 1).pt n v →
+          0 < u →
+            0 < v →
+              have M := ↑m + 1;
+              have N := ↑n + 1;
+              have G := EM.loads K Y F;
+              Filter.Tendsto G.Ω (nhdsWithin 0 positiveLabels) (nhds (K.omegaH * N / (N + M))) ∧
+                HasDerivWithinAt G.H (-(2 * K.omegaH * N * M / (N + M))) labels 0 ∧
+                  Filter.Tendsto (fun p => EM.capPower K Y F x p / p ^ 2) (nhdsWithin 0 positiveLabels)
+                    (nhds (Real.pi * K.b * M * N ^ 2 / (2 * (N + M) ^ 2)))
+@EM.Magnetosphere.direct_log_law : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {t : ℝ},
+  EM.Magnetosphere K Y F →
+    K.a = 1 → EM.Bands K F 1 1 → t ∈ positiveLabels → relativeFlux Y t = -rayFactor t * logPair Y t
+@EM.Magnetosphere.direct_log_finite : ∀ {K : Spin} {Y : ℝ → Slice} {F : Tensor} {m n : ℕ} {u v : ℝ},
+  EM.Magnetosphere K Y F →
+    K.a = 1 →
+      EM.Bands K F 1 1 →
+        Coeff (Y 0).P m u →
+          Coeff (Y 1).P n v →
+            0 < u →
+              0 < v →
+                0 < m →
+                  Filter.Tendsto (fun t => relativeFlux Y t + (1 + ↑n / ↑m) * Real.log t) (nhdsWithin 0 positiveLabels)
+                    (nhds (Real.log 4 - Real.log (v / u) / ↑m))
+def Kerr.SlopesTo.{u_1} : {ι : Type u_1} → Filter ι → (ι → Spin) → (ι → ℝ → Slice) → Spin → (ℝ → Slice) → Prop :=
+fun {ι} l k y K Y =>
+  ∀ (x : ℝ),
+    x = 0 ∨ x = 1 → ∀ p ∈ positiveLabels, Filter.Tendsto (fun i => qLine (k i) (y i) p x) l (nhds (qLine K Y p x))
+@power_liminf : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {ι : Type u_1} {l : Filter ι} {k : ι → Spin}
+  {y : ι → ℝ → Slice} {m : ι → Loads},
+  (∀ (i : ι), EndFlow (k i) (y i) (m i)) →
+    EndFlow K Y L →
+      SlopesTo l k y K Y →
+        ∀ [l.IsCountablyGenerated],
+          Filter.Tendsto (fun i => (k i).b) l (nhds K.b) → ∀ {P : ℝ}, P < L.powerN → ∀ᶠ (i : ι) in l, P < (m i).powerN
+@power_limit : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {x : ℝ} {ι : Type u_1} {l : Filter ι} {k : ι → Spin}
+  {y : ι → ℝ → Slice} {m : ι → Loads},
+  (∀ (i : ι), EndFlow (k i) (y i) (m i)) →
+    EndFlow K Y L →
+      SlopesTo l k y K Y →
+        ∀ [l.IsCountablyGenerated],
+          Filter.Tendsto (fun i => (k i).b) l (nhds K.b) →
+            x = 0 ∨ x = 1 →
+              Filter.Tendsto (fun i => moment (k i) (y i) x) l (nhds (moment K Y x)) →
+                Filter.Tendsto (fun i => (m i).powerN) l (nhds L.powerN)
+@strong_limit : ∀ {K : Spin} {Y : ℝ → Slice} {L : Loads} {x : ℝ} {ι : Type u_1} {l : Filter ι} {k : ι → Spin}
+  {y : ι → ℝ → Slice} {m : ι → Loads},
+  (∀ (i : ι), EndFlow (k i) (y i) (m i)) →
+    EndFlow K Y L →
+      SlopesTo l k y K Y →
+        ∀ [l.IsCountablyGenerated],
+          Filter.Tendsto (fun i => (k i).b) l (nhds K.b) →
+            x = 0 ∨ x = 1 →
+              Filter.Tendsto (fun i => moment (k i) (y i) x) l (nhds (moment K Y x)) →
+                Filter.Tendsto (fun i => (m i).powerN) l (nhds L.powerN) ∧
+                  Filter.Tendsto (fun i => total fun p => |(m i).energy p - L.energy p|) l (nhds 0) ∧
+                    TendstoUniformlyOn (fun i => (m i).power) L.power l labels
+'Kerr.extraction_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kerr.energy_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kerr.EM.force_free_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kerr.EM.Magnetosphere.power_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kerr.EM.solution_iff_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kerr.Cone.Example.opposite_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kerr.EM.Magnetosphere.no_smooth_corner' depends on axioms: [propext, Classical.choice, Quot.sound]

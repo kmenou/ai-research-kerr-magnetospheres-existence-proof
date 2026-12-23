@@ -1,0 +1,33 @@
+\section{Signs and localization}\label{events}
+Here are the finite tests in \fn{proof/critical.py}. In addition to the interpolation and rounding errors of Section~\ref{integral}, add \eqref{Eerror} and \eqref{kerror} before testing any sign. On each of $2048$ equal subintervals of $[-1,1]$, evaluate the degree-$75$ approximations at the midpoint by Arb. Add to the error on the subinterval the half-length times $\sum j^2|c_j|$, where $c_j$ are the coefficients of the approximation being tested, including for a derivative. This is the bound on the derivative of that polynomial alone. The other errors already hold uniformly. The resulting outward weakenings are
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+Quantity & $\varpi$ range & Bound\\\midrule
+$\mathcal P$ & all & $1.0364<\mathcal P<1.0473$\\
+$\pd_\varpi\mathcal P$ & all & $-.029<\pd_\varpi\mathcal P<.016$\\
+$\pd_\varpi\mathcal P$ & $[-1,1/8]$ & $>.00085$\\
+$\pd_\varpi\mathcal P$ & $[1/4,1]$ & $<-.00195$\\
+$\pd_\varpi^2\mathcal P$ & $[1/8,1/4]$ & $<-.0189$\\
+$\kappa$ & $[-1,3/4]$ & $>.00056$\\
+$\kappa$ & $[13/16,1]$ & $<-.00121$\\
+$\pd_\varpi\kappa$ & $[3/4,13/16]$ & $<-.0264$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the power per $b$ has exactly one maximum and $\kappa$ exactly one zero. The physical northern power increases strictly since $b'(\varpi)>.099$ and $\power=\pi b\mathcal P/12$.
+
+For localization, predict a zero by $82$ midpoint bisections using the sign of the midpoint of the ball at each step. The guarantee comes from testing the two endpoints of a fresh interval about the resulting center with all the above errors. For the maximum use half-width $5\cdot10^{-12}$ in $\varpi$ and for the zero of $\kappa$ use $1.5\cdot10^{-10}$. The signed margins have magnitudes above $2.5\cdot10^{-14}$ and $5.3\cdot10^{-13}$ respectively. The spin enclosures are
+\begin{align*}
+ .8308706196779&<a_{\rm pk}<.8308706196792,\\
+ .8942512594049&<a_c<.8942512594330 .
+\end{align*}
+The narrow interval for the maximum value follows by Taylor's theorem around the true critical point. A bound $.1$ on $|\pd_\varpi^2\mathcal P|$ on this interval suffices. The tests give
+\begin{align*}
+ 1.04722539828298370104935
+     &<\mathcal P(a_{\rm pk})<1.04722539828298370104938,\\
+ .0781261673600&<\power(a_{\rm pk})<.0781261673605,\\
+ .1041312486594&<\power(a_c)<.1041312486750 .
+\end{align*}
+The powers are for one hemisphere and the flux in Section~\ref{geom}. These sign and localization statements apply to the branch on \eqref{spinparam}. No claim about other spins follows from extrapolating these polynomials.
+

@@ -1,0 +1,69 @@
+\section{Power and its maximum after normalization}\label{powerpeak}
+To separate the leading quadratic law from the variation of the magnetosphere itself put
+\[
+ \mathcal P(\varpi)=\frac{12\power}{\pi b}
+       =12\int_0^1 y^3\frac{q_o}{(q_o+q_i)^2}\dd y.
+\]
+Indeed $\power=-2\pi\int_0^1\Om H_{\rm pol}\dd p$ is the outward energy per unit Killing time through the north. Our normalization is relative to the quadratic law in $\Omh$ for unit polar flux label. It is not an efficiency relative to accreted rest mass. The two power functions have different monotonicity properties.
+
+\subsection{Error in the observable}
+Denote the analogous result from the reference by $\mathcal P_\star$. Then, on the full interval of \eqref{spinparam}, with derivatives in $\varpi$,
+\begin{align}
+ |\mathcal P-\mathcal P_\star|&<6\cdot10^{-24},&
+ |\pd_\varpi(\mathcal P-\mathcal P_\star)|&<8.5\cdot10^{-14},&
+ |\pd_\varpi^2(\mathcal P-\mathcal P_\star)|&<.0024 .
+                                                               \label{Eerror}
+\end{align}
+For a direct verification let $G_1(\qb)=q_o/(q_o+q_i)^2$. Each first partial is bounded by $2.4$ on the real reference and correction segments, since the numerators after cubing the denominator are $q_i-q_o$ and $-2q_o$. On the displaced disk of radius $.01$ use $3.2$ from the preceding section, so the first and second spin derivatives of the first partials evaluated at the reference are bounded by $320,64000$. On fixed additions $s_1 E_V$ the same argument applies. The second partials are below $20$ and their spin derivatives at the displaced reference with the addition held fixed are bounded by $2000$. This follows by differentiating the two displayed numerators over the cube, with $|q_i+q_o|\ge.90$.
+
+For vector errors $f$ one has
+\[
+        12\int_0^1 y^3(|f_o|+|f_i|)\dd y
+                   \le 6\sqrt{4/5}\,[f].
+\]
+Apply \eqref{Eineq}, \eqref{realbound} and \eqref{spinH} to $E_V,E_{V_1},E_{V_2}$. For the zeroth order average the first partials from the reference to the solution. For the first and second derivatives, take the spin derivatives of $G_1(\qb_\star+E_V)$ first with $E_V$ frozen, and subtract the corresponding derivatives at the reference. Their bounds are the preceding averaged bounds with $320,64000$ respectively. The remaining terms in the second derivative cost at most
+\[
+ 6\sqrt{4/5}\left(2.4 [E_{V_2}]+
+   (640+40\M_{V_1})[E_{V_1}]\right).
+\]
+The analogous term in the first derivative costs $6\sqrt{4/5}\cdot2.4 [E_{V_1}]$. This proves \eqref{Eerror}.
+
+\subsection{Angular integral for the reference}\label{integral}
+The two real quantities whose spin dependence is needed are $\mathcal P_\star$ and the spatial polar expression $\kappa_\star$ of Section~\ref{poleturn}. Here we give the rigorous interpolation method for both. In \fn{proof/observable.py} the traces of the reference array are obtained by summing radial coefficients. The radial derivative factor on the inner section is computed from $B_r(1,y)$ by the multipliers $2+j^2/4$ on the radial modes $j$ of $V_r$.
+
+Write $F_o,F_i,w_o,w_i$ for the two end values of $F,w_t$ on the reference and $S_j=F_j(2-pF_j)$. The denominator $D_c$ and the integrand are
+\[
+  D_c=\tfrac14\{w_o S_i(1+b)+w_i S_o[1+b(1-pF_i)^2]\},\qquad
+  12y^3 G_1=\frac{3y^3 w_o S_o S_i^2(1+b)^2}{4 D_c^2}.
+\]
+The real test gives $D_c>.54$. A bound $5000$ on the integrand suffices on each of the following two kinds of ellipse. We extend only one variable at a time, keeping the other real.
+\begin{enumerate}[leftmargin=1.6em]
+ \item For the angular variable use a separate Bernstein ellipse in the panel coordinate $Y$ of Section~\ref{atlas}. On the ellipse of parameter $R_y$, changes from $\cos\theta$ to $(R_y e^{\iu\theta}+R_y^{-1}e^{-\iu\theta})/2$ in $T_j$ cost at most $(R_y^j-R_y^{-j})/2$. Use the absolute coefficient sums in spin. Choose $R_y$ in the finite list of \fn{observable.py} so that $y$ changes by less than $.05$ and the four values $F_j,w_j$ change by less than $.045$. Then the changes in $p,pF_j,S_j$ are below $.103,.156,.212$ respectively. For example the last bound uses $2\cdot.045+.045^2+.103(1.03+.045)^2$. Thus the change in $D_c$ costs at most
+\[
+ \frac{2\cdot1.425(.045\cdot2.04+1.465\cdot.212)+
+          1.465\cdot2.252\cdot.425(2\cdot.156+.156^2)}4<.41 .
+\]
+ \item For spin use the ellipse of parameter $R_s=1.16$. Its displacement from the corresponding real point is below $.15$, and $|b|\le .427$, $|\delta b|<.031$ by \eqref{spinparam}. By the trace sums and first derivatives of Section~\ref{masschecks} the changes in $F_j,w_j$ cost at most $.031\cdot1.14+.425\cdot.15\cdot.33<.06$. In particular $|\delta S_j|<.124$ and the change in $D_c$ is less than $.32$ by the same calculation.
+\end{enumerate}
+Consequently $|D_c|>.13$, which proves the stated integrand bound. For $\kappa_\star$ the bound $5000$ on the spin ellipse also follows immediately from \eqref{spatial} and the mass test on the three axial entries in \fn{proof/egrid.py}.
+
+For integration on a panel choose Gauss--Legendre order $m$ such that
+\[
+             4\cdot5000 R_y^{-2m}/(1-1/R_y)<10^{-33}.
+\]
+Indeed the quadrature is exact through degree $2m-1$ and positive, and the sup norm of the omitted Chebyshev series is at most half this error budget. Scaling by the panel length and summing preserves the budget. Legendre roots and weights are enclosed by Arb.
+
+\pg{Spin interpolation and derivative control}
+Use $N=576$ zeros of $T_N$ and transform by the ordinary discrete cosine matrix in Arb. The true spin coefficients at degrees $k\ge N$ are bounded by $10^4 R_s^{-k}$. Thus each retained coefficient computed from the quadrature differs from the true one by at most
+\[
+       \epsilon_c=2\left(10^{-33}+
+                      \frac{10^4 R_s^{-N}}{1-1/R_s}\right)
+\]
+in addition to ball radii. By Markov's inequality the corresponding uniform error for derivative order $d=0,1,2$ is at most
+\[
+       N^{2d+1}\epsilon_c+
+             \frac{10^4 N^{2d} R_s^{-N}}
+                        {1-(1+1/N)^{2d}/R_s}.
+\]
+This covers both the propagated errors and the true tail. After differentiation the program additionally drops all modes numbered $76$ or higher and adds their absolute sums to the error.
+

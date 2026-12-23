@@ -1,0 +1,54 @@
+\subsection{Integrating through both ends}\label{meshproof}
+Here we use different radial weights over the radial mesh, since the angular change on the radial ellipse is smaller toward infinity. Write $x=\exp(-\xi)$. Cut $[0,1]$ at the multiples of $1/384$ and at $2^{-48},\ldots,2^{-9}$. For a cell $[L_x,R_x]$ set
+\[
+ b_-=.145,\quad b_+=.425,\quad
+ e_\pm=(1-b_\mp)/(1+b_\mp),\quad
+ a_-=2\sqrt{b_-}/(1+b_-),\quad c_0=.9949 .
+\]
+Take $|\im\z|\le.1$ for the elementary estimates here. For $[E_0,E_1]$ running through the $16$ equal subdivisions of $[e_-,e_+]$, use
+\begin{align*}
+ A/x&\le a_x=
+ \max_{[E_0,E_1]}
+ \frac{E_1[(1-L_x^2)/2+R_x/10]}
+ {.980[(L_x+E_0(1+L_x^2)/2)^2+a_-^2 L_x^2]},\\
+ v_-^8&=\frac{(1+e_+)L_x}{L_x+e_+(1+L_x^2)/2},\quad
+ v_+^8=\max_{e=e_-,e_+}\frac{(1+e)R_x}{R_x+c_0 e(1+R_x^2)/2}.
+\end{align*}
+Indeed $|x\sinh\z|\le(1-x^2)/2+x/10$, by writing $\sinh(\xi+\iu h)$ and using $\sin^2 h\le.01$. Also $\re(x^2R)\ge \cos(.2)((x+e(1+x^2)/2)^2+a^2 x^2)$. The bounds $v_-\le |v|\le v_+$ use the real part and the triangle inequality on $xr$. The ratios are increasing in $x$ and fractional linear in $e$.
+
+Use
+\[
+ s_8=c_0\sum_{j=0}^7v_-^j\le\left|\sum_{j=0}^7v^j\right|,\qquad
+    |\Theta'|\le D_x=
+ \left(\frac{1-b_- v_-^8}{64 c_0}
+                       \sum_{j=1}^8 v_+^j\right)^{1/2}.
+\]
+The second bound follows from $1-bX=e(\cosh\z+1)/r$ by the triangle inequality for the numerator, the real part for the denominator, and the lower bound at real radius on $X$. For height $\tau$ take the first weight exceeding $\exp(\tau D_x)$ in
+\[
+ 1.009,\,1.012,\,1.015,\,1.017,\,1.019,\,1.021,\,
+ 1.023,\,1.025,\,1.027,\,1.030,\,1.033 .
+\]
+For the real spin residual calculation take $\tau=.076$. Write $C_r=76$ except on the last angular panel where $C_r=34$. The first factor in \eqref{dctlift} has modulus below $C_r b^{k_b}$ on the straight strip by the shape test. Thus the pointwise bound for $y^{-1/4}|r_D|$ is the maximum of
+\[
+              (C_r/s_8)r_d^{-1/4} Q_0^{1/4}Q_1^{3/4}.
+\]
+For the weighted integral put
+\[
+       Z_x^2=\begin{cases}
+       1,&l=0,\\
+       (1+b_-l^2/(16a_x^2 R_x^2))^{-1},&l>0.
+       \end{cases}
+\]
+Take $v_-$ and $\max(0,1-v_+)$ as lower bounds on $|v|,|1-v|$ in $Q_*$. Then
+\[
+ \N((\Ec,0,0))^2
+  \le 2\sum_{\rm panels}r_d^2
+        \sum_{\rm cells} (R_x-L_x)a_x Z_x^2 (C_r Q_*/s_8)^2 .
+\]
+Indeed $p A Z^2 |r_D|^2$ is the integrand for each contour with measure $\dd\xi\,\dd\ell$. The factor two uses both contours. These calculations are in \fn{proof/measure.py} with the node envelope in \fn{proof/continuum.py}.
+
+\pg{Small complex spin displacement}
+We give the details needed for \eqref{gcomplex}. Continue to use the same real mesh at $\tau=.076$, but take $|\im\z|\le.0529$ and $|\delta|\le10^{-5}$. Now $|b_\delta-b|\le2\cdot10^{-6}$. The extra change of $\Theta$ is below $.001 D_x$ on each cell. Indeed by the derivative in Section~\ref{transfer}, $|\pd_b\Theta|\le 2\sqrt{v_+}$ along the short segment since $|\pd_b\log v|\le.23$, $|v|\le1.002$ and $|1-v|\le1.01$. Also $D_x\ge.09\sqrt{v_+}$. Thus the chosen radial ellipse still suffices. The lower bounds for $|v|,|1-v|$ may be multiplied by $.9999$, since $|\pd_b\log(1-v)|=|v\sum_{j=0}^7v^j|/(8|1-b|)<2$. The bound $s_8$ may likewise be multiplied by $.9999$ by the argument and modulus bounds, and $|\al_\delta/\al|\le1.0001$.
+
+The factor $|\rho^2 b^{1-k_b}/(h_0^2(1-bX)(w\sigma D_c)^3)|$ in the calculation increases by less than $1.02$ as a ratio. For clarity, the changes in $F,w$ and their end values are below $8\cdot10^{-6}$ by the derivative proof of \eqref{move}. Thus $|\delta D_c|<.0001$ by \eqref{angdc}, $|\delta\sigma|<.00005$ and $|\delta\rho|<.00002$ by $|\delta X|<.000004$. Use the lower bounds $|w|>.55$, $D_c>.54$, $|\sigma|>.965$, $|\rho|\ge1$ and $|1-bX|>.57$ at the real spin. In particular, with the extra factor two for spin interpolation, the pointwise and integral bounds for $|g_\delta/A^2|$ and the corresponding weak source cost less than five times the previous bounds. The norm uses the \emph{center} $Z^2$ and $\gamma^2$. This proves \eqref{gcomplex}, including its version with $A^2$.
+

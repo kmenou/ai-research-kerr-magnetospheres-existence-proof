@@ -1,0 +1,308 @@
+\clearpage
+\section{A band closer to extremality}\label{high}
+Consider the spin interval
+\begin{equation}
+ b=\frac{11(5+s_c)}{60+10s_c},\qquad
+ -1\le s_c\le1,\qquad \frac{22}{25}\le b\le\frac{33}{35}.
+ \label{highb}
+\end{equation}
+Here $1/34\le e\le3/47$, $.938<d<.972$ and $ad<.972$. The two changes most useful in this regime are an estimate of both signed traces in the variable $e\sinh\xi$ and a more local bound for the derivatives of the signed density.
+
+\subsection{Hypotheses for an a posteriori test}
+Retain the two contour pairs and the coefficients in front of $|\widehat P|^2$ and the trace squares of Section~\ref{top}, with the same domain, the same $T_E$, and the same tests in \eqref{am}, \eqref{ks}. For the real root test \eqref{bs} use $.100,.198$. In the tilt use the rows in the following table, again in order of increasing degree. In each pair take first $P_0$, then $P_1$.
+\begin{center}\scriptsize
+\begin{tabular}{ccrrrrrrrrr}
+\toprule
+$j$ & End & \multicolumn{9}{c}{Coefficients}\\\midrule
+$27/32$ & $o$ &5.741 & 4.484 & 13.931 & -12.249 & 16 & 16 & -16 & -0.017 & 16\\
+& &-16 & -16 & -16 & -16 & -6.499 & -16 & -16 & -16 & -7.231\\
+& $i$ &1.316 & 2.833 & -9.508 & 15.417 & -16 & -16 & 16 & 16 & -11.726\\
+& &-1.97 & 5.021 & 16 & 16 & -16 & -16 & 16 & 16 & 16\\
+$9/8$ & $o$ &5.776 & 6.765 & 6.732 & -4.802 & 16 & 3.748 & -16 & 8.338 & 16\\
+& &-16 & -16 & -16 & -16 & 7.005 & -16 & -16 & -16 & -16\\
+& $i$ &0.902 & 2.215 & -11.272 & 16 & -16 & -16 & 16 & 16 & -14.684\\
+& &0.936 & 3.688 & 16 & 16 & -16 & 8.501 & 16 & 16 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On $|\im\z|\le.09375$ require the following real ranges and bounds on the absolute imaginary parts,
+\[
+\begin{array}{ccc}
+ F:\ (.168,1.03),\ .025 & w_t:\ (.168,2.43),\ .046 & q:\ (.492,1.24),\ .014\\
+ S:\ (.336,2.04),\ .050 & h:\ (.510,1.015),\ .024 & G:\ (.336,3.94),\ .135\\
+ \multicolumn{3}{c}{Gq^2/\RR:\ (.080,6.12),\ .170}.
+\end{array}
+\]
+Retain the other bounds of Section~\ref{top} with the following replacements,
+\begin{gather*}
+ |\be|<.490,\quad |C|<.201,\quad |C/\al|<7.3,\qquad
+ .495<q_o<1.10,\quad .495<q_i<1.24,\\
+ .223<O<.266,\qquad .213<\la<.505,\qquad
+ .041<d_0<.51,\quad .044<d_2<.27,\\
+ .65<16d_0/(2-p)^3<1.25,\qquad S_o q_o^2>.350 .
+\end{gather*}
+For $x\le.008$ require $|C|\le14 A^2$, $|q-q_o|\le5.5 A^2$ and $|z|\le7.5 A^2$. The argument principle and the unperturbed contour estimate \eqref{topgain} apply without change. The value of the constant in the weighted Hardy inequality \eqref{hardymu} will be specified below.
+
+\subsection{Both traces and products of increments}
+In \eqref{toprecover} we can use
+\begin{equation}
+ [E_o]\le12\HH,\qquad [E]\le29\HH,\qquad
+ \nz{Z U E}{d}\le154\HH,\qquad (c_0,c_1,c_2)=(86,164,2115)
+ \label{hightrace}
+\end{equation}
+for $\eta\le.015$. To see this, set $t_r=e\sinh\xi$. On either contour,
+\[
+ R_{\rm r}=2+2\sqrt{e^2+t_r^2}+t_r^2,\qquad
+ AW\dd\xi\ge.996\,\dd t_r/R_{\rm r},\qquad
+ A^2\le 1.027(t_r^2+.00505^2)/R_{\rm r}^2 .
+\]
+For $t_r\ge4$ use $R_{\rm r}\le1.627 t_r^2$, $1-\zzr>.91$ and $u_r=1/t_r$. Thus the one-curve coefficient of $E_o^2$ in the energy is at least
+\[
+ .0025\frac{.996\cdot.91\cdot.88}{1.627}y^4
+ \int_0^{1/4}\frac{\dd u_r}{1.031 u_r^2+.059y^2}>.004 y^3 .
+\]
+For $0\le t_r\le1/2$ use $R_{\rm r}<3.259$, giving a coefficient for $E_i^2$ of at least
+\[
+ .0025\cdot.996\cdot2\cdot.88\,y^4
+ \int_0^{1/2}\frac{\dd t_r}{1.027(t_r^2+.00505^2)+.627 y^2} .
+\]
+This is greater than $.0012 y^3$ at $y\ge.00095$. Indeed integrate the arctangent explicitly and on each of the two intervals split at $.01$ bound $y/\sqrt{1.027\cdot.00505^2+.627 y^2}$ below at its left endpoint and the angle below at the right endpoint. This part of the trace and the outer one \emph{together} have norm at most $20.5\HH$.
+
+For smaller labels use the kernel of Lemma~\ref{recover} at zero. Retain $W$ in the measure. On the right upper quarter
+\[
+ \int_0^\infty e^{-20\xi^2}|\z|^{-2}W^{-1}\dd\xi<3.2.
+\]
+Indeed $W^{-1}\le1.04|\z|$ up to $\xi=.25$ and $\tau h_b\ge.045$ there. Above $.25$ bound $\xi^{-2}$ by $16$ and integrate the exponential using its Gaussian exponent's tangent at $.25$. Since $\ddc\ge.469 y^3$, the contribution from $v-R_E E$ is at most $11\HH$. On either contour up to $\xi=2$, $A>.000639$, by $|H_j|>.999$ on the first $.05$, then the real hyperbolic sine and the bounds on $R_{\rm r}$ on $[.05,.5]$ and $[.5,2]$. Thus $|(R_E)_j|<.123$ in this part for $y<.00095$. With the same tail estimate as in Lemma~\ref{recover}, the small-label norm $I_i=[1_{y<.00095}E_i]$ satisfies $I_i\le11\HH+.25(12\HH+I_i)$. Combining by squares gives $[E]\le29\HH$.
+
+The integral estimate in Section~\ref{commonmass} gives $\sum_\Gamma\int AU^2\dd\xi<28y$. This proves the third bound. For the last insert $.469,.028,.14$ and $29$ in the kernel bounds of Section~\ref{traces}, using $\sqrt{.015}$ in the differentiated ones. For the two estimates of $w$ in \eqref{sloww} use $23,129$ respectively without hats.
+
+
+For products one can take
+\begin{align}
+ \nz{l_X}{d}&\le66\HH_X,\qquad Z b_X\le2.5l_X,\qquad ZY a_X\le2.1l_X,\notag\\
+ \nz{Y^2k_T a_X}{d}&\le(3700\M_T+17\BB_T)\HH_X.           \label{highprod}
+\end{align}
+The first line follows by Cauchy--Schwarz, \eqref{topgain}, \eqref{hightrace} and $p/Y\le1.37$. For the second line we avoid a factor $1/\min Z$ near the horizon. Off the exterior,
+\[
+ \sum_\Gamma\int_{x>ey/204} \ddc Y^2\dd\xi
+       \le .118\,y^4\left(.05/.000639+77\log40+138/y\right)<(7.7)^2y^3 .
+\]
+Indeed $1/A\le77/\xi$ from $.05$ to $2$. Thereafter bound the integral on one contour by the integral of $1+2.34/t_r+2/t_r^2$ from $.106$ to $102/y$. Split $v=(v-R_E E)+R_E E$ and integrate the two summands from the wall to estimate $u$. Use angular Hardy on the first summand in the full measure $\ddc$, and $|R_E E|\le1.06\Sigma_E$ in the second, applying the displayed estimate and then angular Hardy in $y^3\dd\ell$. This gives an off-exterior cost in units of $\M_T\HH_X$ at most
+\[
+ 3.14\big(3\cdot6.2+(1+1.06+1.06\cdot4/3)\cdot7.7\sqrt2\cdot29\big)<3503 .
+\]
+Here $3\cdot6.2$ uses Cauchy--Schwarz on the two energy components with coefficients $2,1$, since the Hardy constant for $\ddc Y^2$ is $1$. In the exterior $Z<.043$, $|(R_E-e_o)E|\le1.45Z^2\Sigma_E$, so $\nz{v-E_o}{d,\cte}\le10\HH_X$. The argument of Lemma~\ref{prod} gives the remaining costs below $120\M_T\HH_X$ and $17\BB_T\HH_X$, using $\ddc<.060 y^4/A$ and $[U_o]\le16\HH_X$.
+
+\subsection{Differentiating with correlated angular bounds}
+Use $\M_V\le10^{-8}$ for the derivative estimates. The replacement table for Section~\ref{variation} is
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ &0&1&2&3\\\midrule
+$B_0$&4&8&27&172\\
+$R_0$&8&17&177&2201\\
+$R_1$&11&42&399&5190\\
+$B_1$&9&15&126&1485\\
+$B_0^*$&9&16&134&1540\\
+$J_s$&23&102&638&\\
+$J_r$&53&216&1317&\\
+$L_1$&5&12&71&\\\bottomrule
+\end{tabular}
+\end{center}
+For $R_0,R_1$ the $q,q_o,q_i$ derivatives cost at most $23,22,22$, respectively. Keep the end factors of $p$. In $B_1$ the $Dq,Dq_j$ derivatives cost $13,.65$ and the first three derivatives of $1/S$ cost $6.18,18,84$.
+
+Here are details for the rational calculation in \fn{analytic/borders.py}. Use
+\begin{gather*}
+ |h|^{-1}\le1.962,\quad |S|^{-1}\le2.98,\quad |G|\le3.95,\quad
+ |\be|\le.491,\qquad |\omega_c|\le.202,\\
+ |q|,|q_j|\le1.241,\qquad |r_z\qb|\le1.415,\quad |N|\le.90,\quad
+ |N'|\le1.69 .
+\end{gather*}
+These follow by continuation as in Section~\ref{top}, using $|t_D|\le4.03p$ and $|\im q|\le.01401$. Use $.278\,k!1.012^k$ for derivatives of $O$. In fact $|1-t|\le1$ since $|t|^2\le 2\re t$ by the bounds on $F$ with its small change. Hence $|s|^2\le2\re s$, so $|c|\le1$ since the end data are real and $0<adO<1$.
+
+Divide $0\le|1-t|\le1$ into forty equal intervals $[l,w_c]$. On each use
+\begin{gather*}
+ s_*=\sqrt{(1-l^2)^2+.0501^2},\quad
+ |h|^{-1}\le\min\{1.962,(1-.491s_*)^{-1}\},\\
+ |S|\le\min\{2.05,1.031(1+w_c)\},\quad |1/S|\le\min\{2.98,(1-w_c^2)^{-1}\},
+\end{gather*}
+with the last reciprocal interpreted as infinite at one. Round $s_*$ upwards at six decimal places. Use $s_*,w_c$ for $|s|,|1-t|$ in the derivatives of $t$, the geometric series and logarithmic derivative calculations of Section~\ref{variation}. The first three pure derivatives of $t$ cost at most $1.97,3.6,33.1$.
+
+\pg{Two variations}
+Now $\gamma<.327$, so that
+\[
+ |z(1-z)|\le\min\{75 A^2,.57^2\}\le1.63 Z,\qquad
+ |(r_z-R_E)E|\le2.7Z\Sigma_E.
+\]
+The contour hypothesis $|q-r_z\qb|\le Z$ need only be checked on $x\ge.0075$, since $(5.5+7.5\cdot.745)A^2<Z$ elsewhere. Under changes use $1.001Z+k_V$. Hence for $a_X=a_T=1$,
+\[
+ |(L_1)_{XT}|\le3350Z+638 k_V+102(k_X+k_T).
+\]
+Use $|\omega_c|\le2.4 Z+k_V$ and $.66Z,1.2Z,11Z$ for its three pure derivatives. For either $R_j$, the last-component estimate of Lemma~\ref{twovar} is bounded by
+\[
+ 399|\omega_c|+42(k_X+k_T+1.32Z)+13.2Z,
+                       \qquad\text{and also by }178 .
+\]
+Each $\omega_c^2/2$ term costs at most $1373|\omega_c|+42(k_X+.66Z)$, since $5190\cdot.101+798+42\cdot1.2<1373$. Use $190Z$ for the extra product. For the $Y^2$ bracket this gives
+\[
+           11250Z+3800k_V+228 k_X+144 k_T .
+\]
+For the $Z^2$ bracket the cost is at most $3600 b_X a_T$ after restoring the norms, using $2\cdot1540$ for the static part, $139$ for each quadratic term, $80$ for the last component and $100$ for the extra product. Thus
+\begin{equation}
+ |\pi_{XT}|\le33000 l_Xa_T+
+      Y^2(144k_T+3800 k_Va_T)a_X.                           \label{highvar}
+\end{equation}
+By \eqref{highprod} the change in the linearization under \eqref{thirdsmall} costs at most $(2.67\cdot10^7\M_V+2450\BB_V)\HH_X$. Absorption with $14.2/\tau<303$ gives
+\begin{equation}
+ \HH_X\le320\N(F_{\rm s}),\qquad
+ \N(\mathcal T_X)\le1.33\cdot10^7\M_X\HH_X .                \label{highpert}
+\end{equation}
+For the second estimate use \eqref{thirdsmall} along the full segment, using $k_X\le l_X$ in the term with coefficient $144$.
+
+
+\subsection{Uniform bound}
+Assume $|F_p|\le240$ on the straight strip at the trial. Under the smallness assumptions of Section~\ref{top}, with $0<\eta\le.015$ and the same domains as in Section~\ref{pressure},
+\begin{align}
+ \M_X&\le4.7\cdot10^6\eta^{-5/2}\HH_X+480\mathcal A(F_{\rm s};\sigma),\notag\\
+ \mathcal A(\mathcal T_T;\sigma)&\le(130000/\eta)\M_T^2.   \label{highpressure}
+\end{align}
+
+Indeed at the reference $|q-1/2|\le750p$ by the formula of Section~\ref{top} for $p<.1$, and by the rectangle otherwise. Use $\min(750p,.742)\le1.77 y^{1/4}$, $|N|\le2.5|q-1/2|$ and $|N'|\le9|q-1/2|$. At the changed state in the linear estimate use $.202 y,.436 y,.8 y$ for $|\omega_c|,|\omega_D|,|\omega_{DD}|$. In \eqref{pressure0}, \eqref{pressure1} take in order
+\[
+                 (33900,41800,12,14,60),\qquad(41800,5,75000).
+\]
+For example the kinetic parts of the first line cost $20,11,11,14$, using
+\[
+ 399\cdot.202^2/2+84\cdot.202\cdot.436+11(.436^2+.202\cdot.8)<20 .
+\]
+The change of the slope row uses the unweighted bound $2000\cdot12\cdot3$ by the static bound $1540$, direct load bound $71$ and the quadratic terms of \eqref{highvar} with the uniform estimates on $\omega_c$ and its derivatives.
+
+Use $11,14,5,5,5$ for the coefficients in $U_j$ with the derivative factor $65$, using radius $.016$ for the frozen state. For thawing use the majorant $1000$ for each state partial and \eqref{tinyjet} with allowance $10^{-4}$. In the notation of \eqref{T},
+\[
+ [U_j]\le14.67T_1+29T_0,\qquad
+ [U_j']\le14.67T_2+978T_1+1885T_0 .
+\]
+As in Section~\ref{uniformslow}, the first method gives $42800y^{1/4}$ for the radial terms after division in units $\eta^{-5/2}\HH_X$. For the second isolate the $R_j u'$ term. The coefficients of $y^{-3/4},y^{1/4}$ are bounded respectively by
+\begin{align*}
+ &\sqrt{2/3}\max\{11\cdot129\eta+95\cdot11\cdot23\eta^2,\
+            2.02(11\cdot129\eta+65\cdot11\cdot23\eta^2)\}<42,\\
+ &\sqrt{2/5}\max\{24\cdot164\eta+95\cdot29\cdot86\eta^2,\
+            2.02(24\cdot164\eta+65\cdot29\cdot86\eta^2)\}<123 .
+\end{align*}
+For the other terms estimated from the energy use
+\[
+ \sqrt{2/5}\left((33900\cdot4/3+41800+12)86\eta^2+
+       14\cdot(4/3)164\eta\right)+41800\cdot86\eta^2+5\cdot164\eta<1920 .
+\]
+Combining gives $42800^{3/4}42^{1/4}+123+1920<9700$. The two-root argument has multiplier $(1/\sqrt{.024}+\sqrt{10}/.198)/\sigma<479$. Absorb the term with coefficient $76000\M_V$ and use the same cut for $w$ as in Section~\ref{top}. This proves the first bound.
+
+For the second, along the segment take $|\omega_c|\le.202y^{1/4}$,
+$|(\omega_c)_T|\le4.5y^{1/4}\M_T$ and $|(\omega_c)_{TT}|\le.8\cdot64y\M_T^2$. The last-component coefficients $f_j$ in Section~\ref{pressure} cost at most $8400$ since
+\[
+ (399\cdot144\cdot.202+84\cdot12\cdot4.5+11\cdot.8\cdot64)/2<8400.
+\]
+For either other component use $160000$. The neutral term costs at most $17000$ from $|N|\le5y^{1/4}$, $|N'|\le16.1y^{1/4}$, $|N''|\le8.5$, $|N'''|\le52$. The $pB_1$ term uses $1485\cdot72$, the direct load $71\cdot9/2$. The quadratic terms use at most $18000$, by
+\[
+ (5190\cdot144\cdot.202^2/2+
+    798\cdot12\cdot.202\cdot4.5+42(4.5^2+.202\cdot.8\cdot64))/2<12620
+\]
+and a cost below $5200$ for the extra product, using $|\omega_{DDD}|\le7.4y$. The factor on the last component is at most $2.02/(.14\eta)$ as in Section~\ref{top}. This proves \eqref{highpressure}.
+
+
+\subsection{Estimates at radial infinity}
+In the norms of Section~\ref{lift} use \eqref{thirdsmall} and the same auxiliary assumptions as in Section~\ref{top}. We have $Z\le4.27\nu$, $|k_X-k_X^o|\le1.45 Z^2\Sigma_E$ on the exterior, so \eqref{nus}, \eqref{Bm} hold. In \eqref{Sinit} the factors are $.00095,.00068,1.14$. The replacements for \eqref{topflux} are
+\begin{align}
+ |\mathcal R_X^o|&\le |\widehat F|+
+         (2500\nu^2+80 k_V^o)\M_X+10^{-7}k_X^o,\notag\\
+ S_2&\le32000\M_T^2+220\M_T\XX_T,\qquad
+ S_\infty\le32000\M_T^2+220\M_T\BB_T^o,\notag\\
+ S_c&\le3\cdot10^5\M_T^2.                             \label{highflux}
+\end{align}
+
+Indeed $|C|\le14 A^2$ at the trial on $x\le e/204$. Use $|\be|\le1.35 A^2$, $|\be'|\le3 A^2$ and
+\[
+ |\omega_c|\le\min(.0015,14.01 A^2+|w_V|),\quad
+ |\omega_D|\le6A^2,\qquad |\omega_{DD}|\le11A^2,\qquad
+ |(\omega_c)_X|\le1.005\M_X.
+\]
+In the part with coefficient $\al^2/(bp)$ each static component costs $27a_X$ before normalization, the three kinetic entries $.1,.1,8.1$ times $a_X$. Thus the whole contribution costs at most $46 a_X\nu^2$. For $j_s,j_r$ of Lemma~\ref{errlim} use $|j_s|\le1.44$ with derivative costs $6.375,13.5$ respectively. Then
+\[
+ |q-r_z\qb|\le11.09 A^2+|\Delta_V|,\quad
+ |j_s-d_0|\le39 A^2+20\M_V,\quad |z(1-z)|\le7.51 A^2 .
+\]
+Here the estimate at the trial for $j_s$ uses $6.375\cdot5.5+(.507\cdot2.04)^2\cdot.745\cdot7.5/2<39$. These coefficients depend only on the three slopes. Using $|(r_z-e_o)E|\le15 A^2\M_X$ gives a load cost after subtraction below $(700\nu^2+20 k_V^o)\M_X+10^{-8}|\Delta_X|$.
+
+For $P=-R_1/16$, the bounds are
+\[
+ |P|\le.69,\qquad |P_{(1)}|\le2.63,\quad |P_{(2)}|\le25,\qquad
+ |P-d_2|\le31 A^2+32\M_V .
+\]
+The last estimate uses $|F-F_o|\le16A^2$, $|G-G_o|\le40 A^2$ and $|\mu^2-O^2|\le2.1A^2$ at the trial as in Section~\ref{top}. The radial terms $P\omega_D u+P_X\omega_c$ now cost at most $(34 A^2+32|\omega_c|)\M_X$, both terms with $\omega_c^2/2$ at most $6|\omega_c|\M_X$ together, and the extra product at most $5A^2\M_X$. This proves the linear estimate including the refinement on the last error in \eqref{topflux}. Off the exterior and still at $x\le e/204$ one can use $(2500\M_X+S_c)(1+\nu^2)$ for the whole vector by the direct load bound.
+
+For the nonlinear terms use $3600\cdot72/.88<295000$ for the coefficient of $\nu^2\M_T^2$. Use $k_T\le k_T^o+.56\nu\M_T$ and the analogous estimate for the sum along the segment. Then by the estimate preceding \eqref{highvar}, division by $16$ and the Taylor factor, the other bracket contributes at most
+\[
+       (217000\nu+17100 k_V^o)\M_T^2+141 k_T^o\M_T .
+\]
+Here the exterior load cancellation is valid also at the smaller heights. Off the exterior an unweighted second derivative bound of $3600$ works for either bracket by direct estimates with $|\omega_c|\le.0015$. These give \eqref{highflux} by \eqref{nus}.
+
+\pg{Integral and uniform estimates}
+In $\rho_c$ of Lemma~\ref{finite} use $.041$ instead of $.06$. Thus $W_c d_0\ge.041\cdot.65/1.25$ and $W_c d_2>.00746$. Take $x<10^{-6}$ in the taper, with $1-H_j^2<.00055$ throughout the exterior. Since $2500\cdot.00083+80\sqrt{2}\cdot.001<2.2$, we obtain
+\[
+ .0061 I^2\le11500M^2+(S_2+2.2M+10^{-6}I)(3I+1400M).
+\]
+Hence $I\le1700M+550(S_2+2.2M)$ and
+\begin{equation}
+             \XX_X\le3200\M_X+550 S_2 .                  \label{highXX}
+\end{equation}
+
+In the proof of \eqref{topB} use $51h_*$ in the energy estimate since $4\sqrt{10^2+6.2^2}/.938<51$, then use $\sqrt{15h_* X_*}$ in \eqref{slowJ}. With $L=128$ put
+\[
+ D_* = S_\infty+\left(\frac{2500\cdot.00059}{L^{3/2}}+
+       80\BB_V^o\right)m_*+\frac{2(2500m_*+S_c)}{L^{7/2}} .
+\]
+For loss $\delta$ at both ends of the band, using $d_0>.041$ and $d_2<.27$,
+\begin{equation}
+ \BB_X^o\le500m_*+\frac{2\sqrt{51h_* X_*}}\delta+
+       25\left(2D_*+\frac{2.2}\delta
+                 (D_*+.271\sqrt{15h_* X_*})\right).         \label{highB}
+\end{equation}
+
+
+\subsection{Iteration}
+The same deformed-boundary Fredholm proof as for \eqref{topb} applies. Use $.022/|f'|^2$ for the real-part lower bound on the lower diagonal in the principal part, since $.080\cos(.32)-.170\sin(.32)>.022$. The off-diagonal bound $.106/|f'|$ still suffices. Injectivity uses \eqref{highXX}, \eqref{highpert}. This gives the qualitative inverse with the background assumptions in that proof.
+
+Use the following starting test on the reference,
+\begin{equation}
+ \tau_0=.077,\qquad
+ \N((\Ec(D_\star),0,0))<1.8\cdot10^{-27},\qquad
+ \sup_{S_{\tau_0}}y^{-1/4}|r_D|<4\cdot10^{-17}.
+ \label{highres}
+\end{equation}
+As before, the first inequality on the error is to hold at every admissible height up to $\tau_0$. Keep $s=5/2$, the heights and the sequence $c_n$ of Section~\ref{top}. Use
+\[
+ h_n=6\cdot10^{-25}c_n,\qquad m_n=2.4\cdot10^{-13}c_n .
+\]
+Claim the same induction \eqref{topind} with $3300$ in place of $6000$, allowing $.002m_n$ on each of the first two exterior sources and $.01m_n$ on the third. After smoothing, use $1.85\cdot10^{-27}$ for the first source and $4.2\cdot10^{-17}$ in pressure, also using the indicated bounds in \eqref{Sinit}. Then $320\cdot1.85\cdot10^{-27}<h_0$ and
+\[
+  4.7\cdot10^6\eta_0^{-5/2} h_0+480\cdot4.2\cdot10^{-17}<2.24\cdot10^{-13}.
+\]
+The exterior follows from \eqref{highXX} and \eqref{highB} with $X_*=3300m_n$ and $D_*\le.0033m_n$ using $\BB_V^o\le10^{-7}$, giving $\BB_n^o\le580s^n m_n$. The series bounds in Section~\ref{top} give \eqref{thirdsmall} throughout, and the bound $16\cdot1.593 m_0/(.14\delta_0)^2<5.6\cdot10^{-5}$ for the sum of second derivative estimates leaves room for the other two terms in \eqref{tinyjet} with the stated allowance.
+
+For the next correction the exterior sources cost at most $758000s^n m_n^2<.002m_{n+1}$. By \eqref{highpert} and \eqref{highpressure},
+\begin{align*}
+ \HH_{n+1}&\le320\cdot1.33\cdot10^7 m_n h_n
+               <6.13\cdot10^{-28} c_n^2,\\
+ \M_{n+1}&\le4.7\cdot10^6\eta_{n+1}^{-5/2}\,6.13\cdot10^{-28} c_n^2+
+     480\cdot130000\eta_{n+1}^{-1}m_n^2<2.85\cdot10^{-15}\,10^n c_n^2 .
+\end{align*}
+This proves convergence on $S_{.05125}$. With the same restrictions on heights as in \eqref{toplim},
+\begin{equation}
+ \HH_{V_\infty}<6.46\cdot10^{-25},\quad
+ \M_{V_\infty}<2.6\cdot10^{-13},\quad
+ \XX_{V_\infty}<8.6\cdot10^{-10},\quad
+ \BB^o_{V_\infty}<2.9\cdot10^{-10}.
+ \label{highlim}
+\end{equation}
+For the comparison of Section~\ref{localuniq} take radius $10^{-10}$ in $M^\circ$. The quadratic estimate still holds along the segment since the term with $k_{V_\infty+sX}$ in \eqref{highvar} can use $k_{V_\infty}+l_X$. The extra cost from the latter summand is at most $3800\cdot12\cdot10^{-10}$ times $l_X a_X$. Now $320\cdot1.33\cdot10^7\cdot10^{-10}<1$. The exterior test uses $3\cdot10^{-7}$ as before. This gives continuity and the same regularity conclusions through Section~\ref{poleturn}.
+

@@ -1,0 +1,169 @@
+\section{The nonlinear error in the energy norm}\label{variation}
+An increment $X$ will include the slopes. Use subscripts $u_X,v_X,w_X,E_X$ when needed, with $w_X=yu_X'$. For estimates on $S_\tau$ set
+\begin{align}
+ \M_X&=\sup\max\left\{|u|/8,\ y^{-1/4}\max(|v|,|w|,|E_o|,|E_i|)\right\}.
+                                                            \label{supnorm}
+\end{align}
+The radial supremum includes the real line. The allowed slope weight is deliberately weak. For instance the inequality for $u$ in \eqref{supnorm} follows by integration from the wall using the one for $v$. In addition put
+\begin{align*}
+ Y&=U/4,\qquad r_z=(1-z,z),\qquad e_o=(1,0),\qquad
+ \Sigma_E=|E_o|+|E_i|,\\
+ a_X&=|u|+|v|+|w|+\Sigma_E,\qquad b_X=a_X-(1-p)\Sigma_E,\\
+ k_X&=|v-R_E E|+|w|,\qquad l_X=Z|u|+k_X+ZY\Sigma_E.
+\end{align*}
+Here $Y^2+Z^2=1$. Let the exterior of each contour at given label be
+\[
+      \cte=\{x=\exp(-\xi)\le ey/204\},\qquad
+ \BB_X=\sup_{0<y\le1}\left(\sum_\Gamma\int_{\cte}\frac yA k_X^2\dd\xi\right)^{1/2}.
+\]
+Only this last estimate involves an additional radial integral. It will be needed on a slightly smaller strip, after solving a linear equation. The use of $\BB$ permits a contour estimate at a changed background without any further loss of strip width.
+
+\begin{lem}[Products]\label{prod}
+For an increment $X$ with the bounds of Lemma~\ref{recover}, and any other increment $T$,
+\begin{align}
+ \nz{l_X}{d}&\le165\HH_X,\qquad Z b_X\le3.2 l_X,\qquad
+                           ZY a_X\le 2.1 l_X,\label{lsmall}\\
+ \nz{Y^2 k_T a_X}{d}&\le(32000 \M_T+22\BB_T)\HH_X.          \label{prod1}
+\end{align}
+\end{lem}
+\begin{proof}
+We use $p\le\min(1,2.6Y)$, $|z|+|1-z|<1.14$ and $\max(|z|,|1-z|)\le1.06$. These follow from the regular bounds and elementary metric estimates, also checked in Section~\ref{certificate}. For $1-z$ use $|\arg z|<.30$. Thus $a_T\le12\M_T$, $k_T\le3.14\M_T$. Indeed $p/Y\le(1+16\cdot.219^2/.135)^{1/2}<2.6$ and $1.06Y+p/Y<3.2$ by splitting at $Y=.4$. Equation~\eqref{lsmall} follows by substitution and \eqref{hgain}--\eqref{Eineq}.
+
+Off the exterior $Z\ge.036$. Indeed $A>.0063$ for $\xi\le2$, by the trace proof. For $x\le\exp(-2)$ use $A\ge1.25 x$ on $x>.036$ and $A\ge 1.4 x/e$ below that value (use $|xr|/e<.591$). This gives an off-exterior contribution below $30300\M_T\HH_X$ from \eqref{lsmall}. On $x\le e/204$,
+\[
+  1.95 x/e\le A\le2.02 x/e,\qquad |z|\le4.5 A^2 .
+\]
+For the first two inequalities use the two triangle inequalities on $x^2 R$ and $x r=e\exp(\iu\im\z)/2+x+ex^2\exp(-\iu\im\z)/2$. The last bound is part of the straight-strip test. Thus on the exterior $Z\le.109$, $\ddc\le.02667 y^4/A$ and
+\[
+ |(R_E-e_o)E|\le1.13Z^2\Sigma_E\le.125ZY\Sigma_E.
+\]
+For the first inequality use $A^2=Z^2\gamma^2$ with $4.5\gamma^2 Y^2$ on the inner entry, and the real part of $z$ in the outer entry as well. More precisely the outer coefficient has magnitude $Z^2+Y^2\re z$, bounded by $Z^2(1+4.5bp/16)$.
+Consequently $\nz{v-E_o}{d,\cte}\le24\HH_X$ by \eqref{Eineq}. Put $U_o=\int_0^\ell E_o(s)\dd s$. Angular Hardy then gives $\nz{u-U_o}{d,\cte}\le48\HH_X$. The three terms $|u-U_o|,|v-E_o|,|w|$ in $a_X$ thus contribute below $240\M_T\HH_X$. For the other terms integrate first in radius using
+\[
+ [U_o]+[E_o]+[\Sigma_E]\le (19+14+70\sqrt2)\HH_X,\quad
+ \sqrt{.02667}(19+14+70\sqrt2)<22.
+\]
+This proves \eqref{prod1}.
+\end{proof}
+
+\subsection{Differentiating the signed density}
+Write $\pi=\Gamma/\gamma^2$, and likewise $\pi^*$ after the null subtraction. A subscript on these maps indicating an increment denotes a state derivative. In the following formulas $\gamma$ is held fixed under state variation. Put
+\begin{align*}
+ \sigma_c&=\al^2/A^2,\qquad \omega_c=y C,\qquad
+ B_0=\frac{c^2}{2q S},\qquad
+ R_0=\frac{c^2}{h^2 q},\qquad R_1=-16\mu^2 G/q,\\
+ B_1&=q\frac{2\be-2/(2-t)}h-a\Om/q+p S a^2\Om^2/(2q),\qquad
+ B_0^*=\frac{(2q-1)^2}{2q S}+p B_1 ,\\
+ J_s&=-8\la^2(q+r_z\qb)/q^2,\qquad
+ J_r=-32\la^2 q_o q_i/q^2,\qquad
+ L_1=8\left(\mu^2/q^2-\la^2\right).
+\end{align*}
+Where $A=0$ interpret $Z^2\sigma_c=0$. With $\nabla$ in the same three variables as in \eqref{euler} the full formulas are
+\begin{align}
+ \pi&=Z^2\sigma_c\nabla(B_0+R_0\omega_c^2/2)
+       +Y^2\left(e_1 L_1+\nabla(R_1\omega_c^2/2)\right),\label{signed}\\
+ L_1&=J_s(q-r_z\qb)+J_r z(1-z).                              \label{loadcancel}
+\end{align}
+For $\pi^*$ replace $B_0$ by $B_0^*$. Equation~\eqref{loadcancel} is the cancellation at the two ends. We will use its factorization in the weak estimate and the shorter expression for $L_1$ in a uniform estimate.
+
+Here are elementary bounds to make the differentiation constants reproducible. In all of them the base state is $D_\star+V$, with signed traces changed accordingly, $\M_V\le10^{-8}$. A column $j$ majorizes the modulus of every partial derivative of order $j$ in $D,q,q_o,q_i$, including repetitions.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ &0&1&2&3\\\midrule
+$B_0$&1.5&5.5&37&360\\
+$R_0$&6.1&23&182&2260\\
+$R_1$&8&87&845&11400\\
+$B_1$&4.8&12&81&930\\
+$B_0^*$&5.4&14&93&1025\\
+$J_s$&20&90&565&\\
+$J_r$&39&158&970&\\
+$L_1$&5.5&14&86&\\\bottomrule
+\end{tabular}
+\end{center}
+In $B_0,R_0$ a partial involving an end slope has the additional factor $p$ with the same bounds. Expand $c^2$ first and replace a factor $s$ by $pS$ in the terms containing $O$. The slope dependence of $B_0^*$ already has this property.
+
+Here are details for reproducing the table. For $\M_V\le10^{-8}$,
+\begin{gather*}
+ |s|,|1-t|\le1.003,\quad |h|^{-1}\le1.48,\quad |2-t|^{-1}\le1.034,\quad
+ |S|\le2.05,\quad |S|^{-1}\le1.034,\\
+ |q|^{-1}\le2.04,\quad
+ |G|\le2.38,\quad |\mu|\le.32,\quad |\omega_c|\le.101,\quad
+ |\be'|\le.90 A .
+\end{gather*}
+For the last bound use $|r\be|<.45$. The trial has $|\mu|<.318$ by the straight-strip check. To bound $s$ use $|s|^2=(1-|1-t|^2)^2+4(\im t)^2$. The other inequalities follow by continuation from \eqref{regular} using $|t_D|=|s/h|$ and $|t_D|/p\le3.04$ while in the indicated bounds. In particular the change in $t/p$ is below $3\cdot10^{-7}$. Its effect in $C$ uses $\delta C=u'_V+\be'\delta t$, with the prefactor $y$ for $\omega_c$.
+
+The first three $D$ derivatives of $t$ are bounded by $1.50,3.1,24$. In the formulas
+\[
+ t_{DD}=2(1-t)s/h^3,\qquad
+ t_{DDD}=-2s^2/h^4+4(1-t)^2s/h^4+12\be(1-t)^2s^2/h^5
+\]
+use $|1-t|^2+|s|\le1.06$, from the same identity. For the numerical table, use positive Taylor majorants in a $D$ increment $d_1$ starting with
+\[
+ t_{\rm inc}=1.50d_1+3.1d_1^2/2+24d_1^3/6,\qquad
+ s_{\rm inc}=2.006t_{\rm inc}+t_{\rm inc}^2.
+\]
+Use a geometric series for $1/h$ with constant $1.48$ and ratio $1.48\cdot.316s_{\rm inc}$. For $S^{\pm1}$ use the logarithmic derivative majorant $2(1.003+t_{\rm inc})/h$, and reset the constant term for $G$ to $2.38$ after multiplication. Use $|q|\le1.081$, $|r_z\qb|\le1.225$, $|q_j|\le1.063$. The reciprocal of $q$ uses ratio $2.04$ times the $q$ increment. At end order $k$ the derivatives of $\la,O$ cost $.507\,k!1.012^k$ and $.270\,k!1.012^k$ by their quotient formulas. Products use the ordinary Leibniz rule, taking the maximum over end partials of the same order. For $N(q)=2q-2+1/(2q)$ the bounds on value and first derivative are $.65,1.62$ using the rectangle for $q$ and, for the derivative, $|2q-1|\,|2q+1|/(2|q|^2)$. The rational calculation is included as \fn{analytic/borders.py}.
+
+\begin{lem}[Two variations]\label{twovar}
+On the contours, for either choice of gradient and the above background,
+\begin{equation}
+ |\pi_{XT}|\ \le\ 16500\, l_X a_T+
+                    Y^2(180 k_T+6200 k_V a_T)a_X .             \label{second}
+\end{equation}
+\end{lem}
+\begin{proof}
+First, $|z(1-z)|\le10A^2\le.76Z^2$ since
+\[
+ \frac{z(1-z)}{\al^2}=2r_+\frac{r+r_+}{r-r_-},\qquad
+ |r-r_-|\ge e(1+\cosh\xi)\cos(.094).
+\]
+Use $2(1+e)(1+1/(e\cos(.094)))$ and $\gamma\le.274$. Also $|\im z|\le|z(1-z)|$ by squaring, so $|(r_z-R_E)E|\le2Z^2\Sigma_E$. The reference satisfies $|q-r_z\qb|\le Z$, checked on $x\ge.035$ and following from \eqref{referenceend} at smaller $x$. At the changed state the bound becomes $1.001 Z+k_V$. Differentiate \eqref{loadcancel} twice to get
+\[
+ |(L_1)_{XT}|\le(1700 Z+565 k_V)a_Xa_T+90(k_Xa_T+k_Ta_X).
+\]
+
+The first partials of $\omega_c$ are $\omega_D=y\be't_D$ and $1$ in $D,yD'$, with no others. Only the pure $D$ derivatives continue. We have
+\begin{align*}
+ |\omega_c|&\le .20Z+k_V,& |\omega_D|&\le.37Z,&
+ |\omega_{DD}|&\le.8Z,&|\omega_{DDD}|&\le7Z,\\
+ |(\omega_c)_X|&\le\min(a_X,k_X+.37Za_X).
+\end{align*}
+For $R_1$ the components of the quadratic gradient are
+\[
+ ( (R_1)_D\omega_c^2/2+\omega_D R_1\omega_c,\
+   (R_1)_q\omega_c^2/2,\ R_1\omega_c).
+\]
+Normalize $a_X=a_T=1$. The last component differentiated twice costs at most
+$845|\omega_c|+87(k_X+k_T+.74Z)+6.4Z$, and also at most $266$. Each term containing $\omega_c^2/2$ costs at most
+\[
+ (11400\cdot.101/2+1690+87\cdot.8)|\omega_c|+87(k_X+.37Z).
+\]
+The extra term $\omega_D R_1\omega_c$ costs at most
+$Z(.37\cdot266+1.6(87\cdot.101+8)+7\cdot8\cdot.101)$. Thus for the whole $Y^2$ bracket one may take
+$3150 Z+6200 k_V+360 k_X+180 k_T$. For the $Z^2$ term the cost before multiplication is at most $2500 b_X a_T$. Indeed the static gradient uses at most $2\cdot1025$. In the same quadratic estimates with $R_0$ use $|\omega_c|\le.101$ and $|(\omega_c)_X|\le b_X$, with the end refinement already shown. Apply \eqref{lsmall} to obtain \eqref{second}.
+\end{proof}
+
+Henceforth assume
+\begin{equation}
+          \M_V\le5\cdot10^{-12},\qquad \BB_V\le1.4\cdot10^{-7}.
+                                                              \label{small}
+\end{equation}
+Move the change from the linearization at $D_\star$ to that at $D_\star+V$ into the weak source. From \eqref{second}, with $T=V$ and $a_V\le12\M_V$, the cost in $\N$ is at most
+\[
+ (3.9\cdot10^7\M_V+4000\BB_V)\HH_X.
+\]
+Here use \eqref{prod1}, also for the term with $k_V a_V$. Thus the first estimate in \eqref{hgain} can be replaced at the changed background by
+\begin{equation}
+                     \HH_X\le265\,\N(F_{\rm s}).               \label{pert}
+\end{equation}
+This also works for an average of linearizations satisfying \eqref{small}. For a nonlinear increment define
+\[
+ \mathcal T_X=\int_0^1 (1-s)\,\Gamma''_{D_\star+V+sX}[X,X]\dd s.
+\]
+Either gradient may be used. Under \eqref{small} on the segment,
+\begin{equation}
+              \N(\mathcal T_X)\le1.7\cdot10^7 \M_X\HH_X.       \label{quadN}
+\end{equation}
+Use $k_X\le l_X$ and \eqref{prod1} for the moving base. These are estimates for linear solutions with the indicated regularity, independent of any numerical inverse.
+
