@@ -1,5 +1,5 @@
 # Builds the programs on Linux and runs every check that needs no large data file.
-# This workflow was written together with the repository and has not been run yet.
+# The result of the first run is in VERIFICATION.md.
 name: quick checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y g++ libgmp-dev
@@ -18,7 +18,7 @@ jobs:
       - run: python verify.py build
       - run: python verify.py quick
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: results
           path: |

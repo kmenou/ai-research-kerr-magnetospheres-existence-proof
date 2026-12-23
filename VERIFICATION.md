@@ -24,6 +24,8 @@ The second run used 8 processes and took about an hour and a half. The box check
 
 The instructions were also tried on a fresh copy of the repository. It built without changes and passed `quick` (44 checks). With only the data package of chart 3 it passed `chart 3` (32 checks). No result differed from the records.
 
+On 23 December 2026 the workflow in `.github/workflows` ran `quick` on one of GitHub's computers (x86-64, Ubuntu 26.04, GCC 15.2). All 44 checks passed. 43 of them have a record, and all 43 agree with it.
+
 ## What was compared
 
 | Type of check | Compared | Outcome |
@@ -71,7 +73,7 @@ Mathlib was used with its prebuilt files and was not compiled again. The project
 
 - **The analytic argument.** The programs take from the paper which inequalities are sufficient. Whether they are is a question for a reader, above all in Section 12 (solvability of the linearized equation), Section 6 (the energy) and Sections 7 to 13 (the estimates and the iteration).
 - **The interval libraries.** Arb and GMP are trusted. So are the compilers and the processors.
-- **This repository on Linux.** The original run was on Linux, but with the original scripts. The workflow in `.github/workflows` has not been run yet.
+- **The checks with large data files on Linux, in this repository.** The original run was on Linux, but with the original scripts. In its present form the repository has only been run there with `quick`.
 - **Existence in a proof assistant.** The Lean theorems start from a field that exists. The construction of the field, the estimates and the finite checks are not formalized.
 
 ## How to repeat it

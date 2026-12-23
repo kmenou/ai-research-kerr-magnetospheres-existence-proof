@@ -85,7 +85,7 @@ A check passes if all its programs end without an error. For a box check it is a
 
 ## Portability
 
-- The recorded runs were made on Linux with GCC (original run) and on macOS with Apple silicon and clang (second run).
+- The recorded runs were made on Linux with GCC (original run) and on macOS with Apple silicon and clang (second run). `quick` also passes on GitHub's Linux computers.
 - The box checks rely on IEEE double precision without fused operations. The build sets the necessary options. Do not replace them.
 - One program, `sturm.cpp`, needs the 80-bit floating-point format of x86 processors. On Apple silicon it is built for x86-64 and needs Rosetta 2. It belongs to the checks on outgoing exponents, which are not part of the paper.
 - Windows has not been tried.
